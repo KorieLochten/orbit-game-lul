@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://b2xt4etrqpkdx"]
+
+[ext_resource type="Script" uid="uid://bqm4brc366aav" path="res://ship.gd" id="1_4cq66"]
+[ext_resource type="Texture2D" uid="uid://c0u25fpvf1no" path="res://icon.svg" id="2_v4325"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5saxn"]
+size = Vector2(33, 34)
+
+[node name="Ship" type="CharacterBody2D" unique_id=720939444]
+script = ExtResource("1_4cq66")
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=1094519411]
+rotation = 1.5707964
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_v4325")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=660204960]
+position = Vector2(-0.5, 0)
+shape = SubResource("RectangleShape2D_5saxn")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=879882561]
+position_smoothing_enabled = true
+position_smoothing_speed = 4.0

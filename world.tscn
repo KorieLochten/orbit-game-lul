@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dhcj1pgq5bkcd"]
+
+[ext_resource type="PackedScene" uid="uid://b2xt4etrqpkdx" path="res://ship.tscn" id="1_f3sb7"]
+[ext_resource type="PackedScene" uid="uid://4t0xtxq0v28f" path="res://gravity_well.tscn" id="2_fj7yv"]
+
+[node name="World" type="Node2D" unique_id=217423258]
+
+[node name="Ship" parent="." unique_id=720939444 instance=ExtResource("1_f3sb7")]
+position = Vector2(53, 85)
+
+[node name="GravityWell" parent="." unique_id=852460256 instance=ExtResource("2_fj7yv")]
+position = Vector2(456, -194)
+
+[node name="GravityWell2" parent="." unique_id=380268391 instance=ExtResource("2_fj7yv")]
+position = Vector2(428, 393)
+tint = Color(0.8563883, 0.5912046, 0.55884856, 1)
