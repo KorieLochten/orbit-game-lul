@@ -1,20 +1,41 @@
 [gd_scene format=3 uid="uid://dhcj1pgq5bkcd"]
 
 [ext_resource type="PackedScene" uid="uid://b2xt4etrqpkdx" path="res://ship.tscn" id="1_f3sb7"]
-[ext_resource type="PackedScene" uid="uid://4t0xtxq0v28f" path="res://gravity_well.tscn" id="2_fj7yv"]
+[ext_resource type="PackedScene" uid="uid://cwvpy4mcl1o7j" path="res://main_scene.tscn" id="3_aqk2v"]
+[ext_resource type="Script" uid="uid://bumrpa3dxjhue" path="res://main_scene.gd" id="4_036b0"]
 
 [node name="World" type="Node2D" unique_id=217423258]
 
 [node name="Ship" parent="." unique_id=720939444 instance=ExtResource("1_f3sb7")]
 position = Vector2(53, 85)
 
-[node name="GravityWell" parent="." unique_id=852460256 instance=ExtResource("2_fj7yv")]
-position = Vector2(456, -194)
-
-[node name="GravityWell2" parent="." unique_id=380268391 instance=ExtResource("2_fj7yv")]
-position = Vector2(428, 393)
-tint = Color(0.8563883, 0.5912046, 0.55884856, 1)
-
 [node name="Camera2D" type="Camera2D" parent="." unique_id=171647819]
 position = Vector2(452, 49)
 zoom = Vector2(0.5, 0.5)
+
+[node name="MainScene" parent="." unique_id=2071860754 instance=ExtResource("3_aqk2v")]
+script = ExtResource("4_036b0")
+
+[node name="Camera2D" type="Camera2D" parent="MainScene" unique_id=1974583172]
+
+[node name="LevelMenu" type="Control" parent="." unique_id=1562263339]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 87.0
+offset_bottom = 175.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="LevelMenu" unique_id=1156307698]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="1" type="Button" parent="LevelMenu/VBoxContainer" unique_id=1860519738]
+layout_mode = 2
+text = "Level 1"
+
+[node name="2" type="Button" parent="LevelMenu/VBoxContainer" unique_id=1138404713]
+layout_mode = 2
+text = "Level 2"
+
+[connection signal="pressed" from="LevelMenu/VBoxContainer/1" to="MainScene" method="_on_1_pressed"]
+[connection signal="pressed" from="LevelMenu/VBoxContainer/2" to="MainScene" method="_on_2_pressed"]

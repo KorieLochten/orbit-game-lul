@@ -308,3 +308,7 @@ func _select_well(wells: Array[GravityWell], delta: float) -> void:
 	_challenge_time += delta
 	if _challenge_time >= switch_delay:
 		_set_active_well(best)
+
+
+func _on__pressed() -> void:
+	pass # Replace with function body.

@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bdrvvmy3ex6fv"]
+
+[ext_resource type="PackedScene" uid="uid://4t0xtxq0v28f" path="res://gravity_well.tscn" id="1_v1reh"]
+
+[node name="2" type="Node2D" unique_id=794912393]
+
+[node name="GravityWell" parent="." unique_id=852460256 instance=ExtResource("1_v1reh")]
+position = Vector2(343, 458)
+
+[node name="GravityWell2" parent="." unique_id=1537917290 instance=ExtResource("1_v1reh")]
+position = Vector2(822, 355)
+tint = Color(0.8563883, 0.5912046, 0.55884856, 1)
