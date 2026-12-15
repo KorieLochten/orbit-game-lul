@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bhvr6x1dtqp88"]
+
+[ext_resource type="Script" uid="uid://bcldv0ghjpvdh" path="res://Objects/planet.gd" id="1_mayld"]
+[ext_resource type="Script" uid="uid://k3jfxh1k3u4u" path="res://gravity_well.gd" id="2_dxpgp"]
+[ext_resource type="Texture2D" uid="uid://d4ai0dyu71l0v" path="res://assets/planet/planet_reference.png" id="3_y3ikh"]
+
+[node name="Planet" type="Node2D" unique_id=1856640381]
+script = ExtResource("1_mayld")
+
+[node name="GravityWell" type="Node2D" parent="." unique_id=326700008]
+script = ExtResource("2_dxpgp")
+metadata/_custom_type_script = "uid://k3jfxh1k3u4u"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=751531872]
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("3_y3ikh")

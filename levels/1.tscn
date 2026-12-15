@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c0pi5w7ih33u6"]
 
 [ext_resource type="PackedScene" uid="uid://4t0xtxq0v28f" path="res://gravity_well.tscn" id="1_eeclr"]
+[ext_resource type="PackedScene" uid="uid://bhvr6x1dtqp88" path="res://Objects/planet.tscn" id="2_s3oku"]
 
 [node name="1" type="Node2D" unique_id=1299369301]
 
@@ -10,3 +11,6 @@ position = Vector2(456, -194)
 [node name="GravityWell2" parent="." unique_id=1047343810 instance=ExtResource("1_eeclr")]
 position = Vector2(428, 393)
 tint = Color(0.8563883, 0.5912046, 0.55884856, 1)
+
+[node name="Planet" parent="." unique_id=1856640381 instance=ExtResource("2_s3oku")]
+position = Vector2(1120, 88)
