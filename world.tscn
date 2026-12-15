@@ -14,3 +14,7 @@ position = Vector2(456, -194)
 [node name="GravityWell2" parent="." unique_id=380268391 instance=ExtResource("2_fj7yv")]
 position = Vector2(428, 393)
 tint = Color(0.8563883, 0.5912046, 0.55884856, 1)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=171647819]
+position = Vector2(452, 49)
+zoom = Vector2(0.5, 0.5)

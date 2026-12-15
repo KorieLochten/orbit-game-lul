@@ -45,7 +45,3 @@ texture = ExtResource("3_xpsff")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=660204960]
 position = Vector2(-0.5, 0)
 shape = SubResource("RectangleShape2D_5saxn")
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=879882561]
-position_smoothing_enabled = true
-position_smoothing_speed = 4.0
