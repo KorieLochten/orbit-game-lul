@@ -6,6 +6,7 @@ extends CharacterBody2D
 
 @onready var flight_controller: FlightController = $FlightController
 @onready var facing_controller: FacingController = $FacingController
+@onready var visual_controller: VisualController = $VisualController
 @onready var _camera: Camera2D = $Camera2D
 
 var _world: OrbitWorld
@@ -17,6 +18,7 @@ func _ready() -> void:
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
 	velocity = initial_velocity
 	flight_controller.setup(self)
+	flight_controller.flight_state_updated.connect(visual_controller._on_flight_state_updated)
 
 
 func reset_for_level(spawn_transform: Transform2D) -> void:
