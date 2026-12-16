@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://qb71tgrygmqa"
-path="res://.godot/imported/PanelLeft.png-39c98cc9f23d523572e95b1051e0cfd8.ctex"
+uid="uid://qs528125a8gv"
+path="res://.godot/imported/dish_stem.png-29f9e854147c0a465a07da40340c83f5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ship/PanelLeft.png"
-dest_files=["res://.godot/imported/PanelLeft.png-39c98cc9f23d523572e95b1051e0cfd8.ctex"]
+source_file="res://player/art/dish_stem.png"
+dest_files=["res://.godot/imported/dish_stem.png-29f9e854147c0a465a07da40340c83f5.ctex"]
 
 [params]
 

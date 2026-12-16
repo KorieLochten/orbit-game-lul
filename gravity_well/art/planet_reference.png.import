@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://drumfg7o234q2"
-path="res://.godot/imported/PanelRight.png-33f00f00edea949b9afd199cc179e4dd.ctex"
+uid="uid://d4ai0dyu71l0v"
+path="res://.godot/imported/planet_reference.png-efba3b0872ba1b2c54545c053a3f0897.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ship/PanelRight.png"
-dest_files=["res://.godot/imported/PanelRight.png-33f00f00edea949b9afd199cc179e4dd.ctex"]
+source_file="res://gravity_well/art/planet_reference.png"
+dest_files=["res://.godot/imported/planet_reference.png-efba3b0872ba1b2c54545c053a3f0897.ctex"]
 
 [params]
 

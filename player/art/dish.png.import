@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b3nyruxnl780q"
-path="res://.godot/imported/Thruster.png-46083a37e32d2792258e0fe1e503080e.ctex"
+uid="uid://bebw3ip62dtym"
+path="res://.godot/imported/dish.png-5d46e04e9aa61ad4deb5928a9dfa9416.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ship/Thruster.png"
-dest_files=["res://.godot/imported/Thruster.png-46083a37e32d2792258e0fe1e503080e.ctex"]
+source_file="res://player/art/dish.png"
+dest_files=["res://.godot/imported/dish.png-5d46e04e9aa61ad4deb5928a9dfa9416.ctex"]
 
 [params]
 
@@ -24,7 +24,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 mipmaps/preserve_alpha_test_coverage=false
 mipmaps/alpha_test_threshold=0.5
