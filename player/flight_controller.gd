@@ -1,5 +1,6 @@
 class_name FlightController
 extends Node
+signal flight_state_updated(value: FlightState)
 
 @export_group("Orbit movement")
 
@@ -63,7 +64,11 @@ enum FlightState {
 	SETTLING,
 }
 
-var flight_state: FlightState = FlightState.DRIFTING
+var flight_state: FlightState = FlightState.DRIFTING:
+	set(new_value):
+		flight_state = new_value
+		flight_state_updated.emit(flight_state)
+	
 var active_well: GravityWell
 var launched_from: GravityWell
 var orbit_distance: float:
