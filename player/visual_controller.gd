@@ -27,9 +27,12 @@ func open_flaps():
 	tween.parallel().tween_property(panel_left, "rotation", 0, 1.0).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_ELASTIC)
 	pass
 
+
 func _on_flight_state_updated(state: FlightController.FlightState):
 	match state:
 		FlightController.FlightState.ORBITING:
+			open_flaps()
+		FlightController.FlightState.DRIFTING:
 			open_flaps()
 		FlightController.FlightState.CHARGING:
 			close_flaps()

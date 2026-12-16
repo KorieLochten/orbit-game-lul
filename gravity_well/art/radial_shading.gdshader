@@ -10,34 +10,36 @@ shader_type canvas_item;
 
 
 
-uniform vec2 center = vec2(0.5);
 
-uniform vec2 glow_origin = vec2(0.5);
+const vec2 glow_origin = vec2(-0.085, -0.155);
+
 
 uniform float planet_size = 0.5;
 
 uniform sampler2D color_ramp: source_color, repeat_disable;
-
+const float glow_falloff = 0.475;
 
 void fragment() {
+	vec2 pos = UV - vec2(0.5);
 	
+	float mask = 1.0 - smoothstep(
+		planet_size - 0.005, planet_size, length(pos)
+	);
 	
+	vec2 origin = glow_origin * planet_size;
+	float offset_dist = length(pos-origin) / planet_size;
 	
+	float gradient = pow(
+		clamp(1.0 - offset_dist, 0.0, 1.0),
+		glow_falloff
+	);
 	
-	float clip_mask = sqrt(pow((center.x - UV.x), 2.0)+pow((center.y-UV.y), 2.0));
-	if (clip_mask > planet_size) discard;
-	
-	float offset_dist = sqrt(pow((((planet_size + glow_origin.x)) - UV.x), 2.0)+pow(((planet_size+glow_origin.y)-UV.y), 2.0));
-	
-	
-	float gradient = 1.0 - offset_dist;
-	
-	//COLOR = vec4(vec3(gradient), 1.0);
+
 	
 	vec4 final_color = texture(color_ramp, vec2(gradient));
 	
-	COLOR = final_color;
-	
+	COLOR.rgb = final_color.rgb;
+	COLOR.a *= mask;
 	
 	
 	// Called for every pixel the material is visible on.
