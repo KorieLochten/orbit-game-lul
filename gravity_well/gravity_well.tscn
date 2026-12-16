@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://4t0xtxq0v28f"]
+
+[ext_resource type="Script" uid="uid://k3jfxh1k3u4u" path="res://gravity_well/gravity_well.gd" id="1_lm3b4"]
+[ext_resource type="Material" uid="uid://c8mqinqjkb0s4" path="res://gravity_well/art/radial_material.tres" id="2_5w3vy"]
+[ext_resource type="Texture2D" uid="uid://d4ai0dyu71l0v" path="res://gravity_well/art/planet_reference.png" id="3_5w3vy"]
+[ext_resource type="Script" uid="uid://bvcdrc1dq5ul0" path="res://gravity_well/orbit_path.gd" id="4_b8fyh"]
+
+[sub_resource type="Curve2D" id="Curve2D_b8fyh"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -120, -80, 0, 0, 0, 0, 120, -80, 0, 0, 0, 0, 120, 80, 0, 0, 0, 0, -120, 80, 0, 0, 0, 0, -120, -80)
+}
+point_count = 5
+
+[node name="GravityWell" type="Node2D" unique_id=852460256]
+script = ExtResource("1_lm3b4")
+orbit_shape = 1
+
+[node name="Fix Me" type="ColorRect" parent="." unique_id=1351864555]
+visible = false
+material = ExtResource("2_5w3vy")
+custom_minimum_size = Vector2(512, 512)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -128.0
+offset_top = -128.0
+offset_right = 128.0
+offset_bottom = 128.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="The Goal" type="TextureRect" parent="." unique_id=834364091]
+visible = false
+offset_left = 1665.0
+offset_top = -784.0
+offset_right = 3298.0
+offset_bottom = 772.0
+texture = ExtResource("3_5w3vy")
+
+[node name="OrbitPath" type="Path2D" parent="." unique_id=1400331615]
+curve = SubResource("Curve2D_b8fyh")
+script = ExtResource("4_b8fyh")

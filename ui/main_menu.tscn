@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dkh1kjrt0jc4p"]
 
-[ext_resource type="PackedScene" uid="uid://b2xt4etrqpkdx" path="res://ship.tscn" id="1_oa53l"]
+[ext_resource type="PackedScene" uid="uid://b2xt4etrqpkdx" path="res://player/player.tscn" id="1_oa53l"]
 
 [node name="MainMenu" type="Control" unique_id=1623942865]
 layout_mode = 3
@@ -83,7 +83,7 @@ text = "OPTIONS"
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Ship" parent="HBoxContainer/MarginContainer2/VBoxContainer/MarginContainer2" unique_id=720939444 instance=ExtResource("1_oa53l")]
+[node name="Player" parent="HBoxContainer/MarginContainer2/VBoxContainer/MarginContainer2" unique_id=720939444 instance=ExtResource("1_oa53l")]
 position = Vector2(222, 152)
 rotation = 0.65449846
 scale = Vector2(2, 2)

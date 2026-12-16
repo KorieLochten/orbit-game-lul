@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://c8mqinqjkb0s4"]
 
-[ext_resource type="Shader" uid="uid://tmc2yctiad7l" path="res://assets/planet/radial_shading.gdshader" id="1_fx3ui"]
+[ext_resource type="Shader" uid="uid://tmc2yctiad7l" path="res://gravity_well/art/radial_shading.gdshader" id="1_fx3ui"]
 
 [sub_resource type="Gradient" id="Gradient_fx3ui"]
 interpolation_mode = 2

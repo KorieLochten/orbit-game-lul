@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://c0a1w86ow0i5u"]
+
+[ext_resource type="PackedScene" path="res://player/player_spawner.tscn" id="1_spawner"]
+[ext_resource type="PackedScene" uid="uid://4t0xtxq0v28f" path="res://gravity_well/gravity_well.tscn" id="2_well"]
+
+[node name="Level" type="Node2D" unique_id=1430632377]
+
+[node name="PlayerSpawner" parent="." unique_id=55352057 instance=ExtResource("1_spawner")]
+position = Vector2(-666, -38)
+
+[node name="GravityWell" parent="." unique_id=852460256 instance=ExtResource("2_well")]
+position = Vector2(-47.00009, -506.00003)
+rotation = 0.6981317
+orbit_shape = 2
+triangle_size = Vector2(108.61, 200)
+
+[node name="GravityWell2" parent="." unique_id=380268391 instance=ExtResource("2_well")]
+position = Vector2(-382, 30)
+orbit_shape = 0
+tint = Color(0.8563883, 0.5912046, 0.55884856, 1)
+
+[node name="GravityWell3" parent="." unique_id=1614220586 instance=ExtResource("2_well")]
+position = Vector2(571, 323)
+orbit_shape = 4
+tint = Color(0.8563883, 0.5912046, 0.55884856, 1)
+
+[node name="GravityWell4" parent="." unique_id=1806564841 instance=ExtResource("2_well")]
+position = Vector2(590, -787)
+orbit_shape = 4
+tint = Color(0.8563883, 0.5912046, 0.55884856, 1)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=171647819]
+position = Vector2(452, 49)
+enabled = false
+zoom = Vector2(0.5, 0.5)
