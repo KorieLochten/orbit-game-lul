@@ -1,11 +1,19 @@
-[gd_scene format=3 uid="uid://4t0xtxq0v28f"]
+[gd_scene format=3 uid="uid://c78gq2atc60pw"]
 
-[ext_resource type="Script" uid="uid://k3jfxh1k3u4u" path="res://gravity_well.gd" id="1_lm3b4"]
-[ext_resource type="Material" uid="uid://c8mqinqjkb0s4" path="res://assets/planet/radial_material.tres" id="2_5w3vy"]
-[ext_resource type="Texture2D" uid="uid://d4ai0dyu71l0v" path="res://assets/planet/planet_reference.png" id="3_5w3vy"]
+[ext_resource type="Script" path="res://gravity_well.gd" id="1_lm3b4"]
+[ext_resource type="Material" path="res://assets/planet/radial_material.tres" id="2_5w3vy"]
+[ext_resource type="Texture2D" path="res://assets/planet/planet_reference.png" id="3_5w3vy"]
+[ext_resource type="Script" path="res://orbit_path.gd" id="4_b8fyh"]
+
+[sub_resource type="Curve2D" id="Curve2D_b8fyh"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -120, -80, 0, 0, 0, 0, 120, -80, 0, 0, 0, 0, 120, 80, 0, 0, 0, 0, -120, 80, 0, 0, 0, 0, -120, -80)
+}
+point_count = 5
 
 [node name="GravityWell" type="Node2D" unique_id=852460256]
 script = ExtResource("1_lm3b4")
+orbit_shape = 1
 
 [node name="Fix Me" type="ColorRect" parent="." unique_id=1351864555]
 visible = false
@@ -30,3 +38,7 @@ offset_top = -784.0
 offset_right = 3298.0
 offset_bottom = 772.0
 texture = ExtResource("3_5w3vy")
+
+[node name="OrbitPath" type="Path2D" parent="." unique_id=1400331615]
+curve = SubResource("Curve2D_b8fyh")
+script = ExtResource("4_b8fyh")

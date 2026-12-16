@@ -1,18 +1,26 @@
 [gd_scene format=3 uid="uid://b2xt4etrqpkdx"]
 
-[ext_resource type="Script" uid="uid://bqm4brc366aav" path="res://ship.gd" id="1_4cq66"]
-[ext_resource type="Texture2D" uid="uid://qs528125a8gv" path="res://assets/ship/DishStem.png" id="2_78o8j"]
-[ext_resource type="Texture2D" uid="uid://c3dga4g76i6dn" path="res://assets/ship/FullBody.png" id="3_xpsff"]
-[ext_resource type="Texture2D" uid="uid://bebw3ip62dtym" path="res://assets/ship/Dish.png" id="4_pb2vj"]
-[ext_resource type="Texture2D" uid="uid://qb71tgrygmqa" path="res://assets/ship/PanelLeft.png" id="5_78o8j"]
-[ext_resource type="Texture2D" uid="uid://drumfg7o234q2" path="res://assets/ship/PanelRight.png" id="6_xpsff"]
-[ext_resource type="Texture2D" uid="uid://b3nyruxnl780q" path="res://assets/ship/Thruster.png" id="7_pb2vj"]
+[ext_resource type="Script" uid="uid://bqm4brc366aav" path="res://player/player.gd" id="1_4cq66"]
+[ext_resource type="Texture2D" uid="uid://qs528125a8gv" path="res://player/art/dish_stem.png" id="2_78o8j"]
+[ext_resource type="Script" uid="uid://c0a76v740pmvl" path="res://player/flight_controller.gd" id="2_pmrbh"]
+[ext_resource type="Script" uid="uid://wua68aavgdgl" path="res://player/facing_controller.gd" id="3_o1dwe"]
+[ext_resource type="Texture2D" uid="uid://c3dga4g76i6dn" path="res://player/art/full_body.png" id="3_xpsff"]
+[ext_resource type="Texture2D" uid="uid://bebw3ip62dtym" path="res://player/art/dish.png" id="4_pb2vj"]
+[ext_resource type="Texture2D" uid="uid://qb71tgrygmqa" path="res://player/art/panel_left.png" id="5_78o8j"]
+[ext_resource type="Texture2D" uid="uid://drumfg7o234q2" path="res://player/art/panel_right.png" id="6_xpsff"]
+[ext_resource type="Texture2D" uid="uid://b3nyruxnl780q" path="res://player/art/thruster.png" id="7_pb2vj"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5saxn"]
 size = Vector2(33, 52)
 
-[node name="Ship" type="CharacterBody2D" unique_id=720939444]
+[node name="Player" type="CharacterBody2D" unique_id=720939444]
 script = ExtResource("1_4cq66")
+
+[node name="FlightController" type="Node" parent="." unique_id=1322823619]
+script = ExtResource("2_pmrbh")
+
+[node name="FacingController" type="Node" parent="." unique_id=882373828]
+script = ExtResource("3_o1dwe")
 
 [node name="VisualShip" type="Node2D" parent="." unique_id=1290200779]
 scale = Vector2(0.025, 0.025)
@@ -45,3 +53,5 @@ texture = ExtResource("3_xpsff")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=660204960]
 position = Vector2(-0.5, 0)
 shape = SubResource("RectangleShape2D_5saxn")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=230609153]
