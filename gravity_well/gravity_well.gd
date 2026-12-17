@@ -2,7 +2,16 @@
 class_name GravityWell
 extends Node2D
 
+
+@export_flags("Player:1", "Moon:2", "Planet:4", "Star:8")
+var affects_mask: int = (
+	GravityTypes.Layer.PLAYER
+	| GravityTypes.Layer.MOON
+)
+
 @onready var orbit_path: OrbitPath = get_node_or_null("OrbitPath") as OrbitPath
+
+var source_body: OrbitalBody
 
 var _attraction_outlines: Array[PackedVector2Array] = []
 
@@ -127,6 +136,9 @@ func _rebuild_orbit_path() -> void:
 			orbit_path.rebuild_regular_polygon(get_scaled_orbit_radius(), polygon_sides)
 	_rebuild_attraction_outlines()
 
+func get_source_velocity() -> Vector2:
+	return source_body.velocity if is_instance_valid(source_body) else Vector2.ZERO
+
 func get_scaled_attraction_range() -> float:
 	return attraction_range * scale_factor
 
@@ -163,24 +175,31 @@ func get_smoothed_orbit_normal_angle(distance: float, blend_distance: float) -> 
 func get_orbit_tangent(point: Vector2) -> Vector2:
 	return get_orbit_forward(get_nearest_orbit_distance(point)) * orbit_dir
 	
-func pull_at(point: Vector2) -> Vector2:
+func pull_at(point: Vector2, receiving_radius: float = 0.0) -> Vector2:
 	if not has_orbit_path():
 		return Vector2.ZERO
 	var distance: float = get_nearest_orbit_distance(point)
 	var nearest_point: Vector2 = get_orbit_point(distance)
-	return point.direction_to(nearest_point) * pull_strength * influence_at(point)
+	return point.direction_to(nearest_point) * pull_strength * influence_at(point, receiving_radius)
 
-func orbit_influence_at(point: Vector2) -> float:
-	return influence_at(point)
+
+func orbit_influence_at(point: Vector2, receiving_radius: float = 0.0) -> float:
+	return influence_at(point, receiving_radius)
 
 func get_distance_to_orbit(point: Vector2) -> float:
 	var nearest_point: Vector2 = get_orbit_point(get_nearest_orbit_distance(point))
 	return to_local(point).distance_to(to_local(nearest_point))
 
-func influence_at(point: Vector2) -> float:
+func influence_at(point: Vector2, receiving_radius: float = 0.0) -> float:
 	if not has_orbit_path():
 		return 0.0
-	var weight: float = clampf(1.0 - get_distance_to_orbit(point) / get_scaled_attraction_range(), 0.0, 1.0)
+
+	var center_distance: float = get_distance_to_orbit(point)
+	var edge_distance: float = maxf(center_distance - receiving_radius, 0.0)
+	var weight: float = clampf(
+		1.0 - edge_distance / get_scaled_attraction_range(),
+		0.0, 1.0
+	)
 	return weight * weight * (3.0 - 2.0 * weight)
 
 func get_attraction_outlines() -> Array[PackedVector2Array]:

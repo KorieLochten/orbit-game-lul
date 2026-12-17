@@ -11,6 +11,7 @@ point_count = 5
 
 [node name="GravityWell" type="Node2D" unique_id=852460256]
 script = ExtResource("1_lm3b4")
+affects_mask = 1
 orbit_shape = 1
 
 [node name="OrbitPath" type="Path2D" parent="." unique_id=1400331615]

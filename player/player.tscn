@@ -12,14 +12,23 @@
 [ext_resource type="Texture2D" uid="uid://drumfg7o234q2" path="res://player/art/panel_right.png" id="6_xpsff"]
 [ext_resource type="Texture2D" uid="uid://b3nyruxnl780q" path="res://player/art/thruster.png" id="7_pb2vj"]
 
+[ext_resource type="Script" uid="uid://c6l6qj72js8pc" path="res://shared/scripts/orbit_controller.gd" id="8_orbit_controller"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5saxn"]
 size = Vector2(33, 52)
 
 [node name="Player" type="CharacterBody2D" unique_id=720939444]
 script = ExtResource("1_4cq66")
+gravity_layer = 1
+mass_radius = 65.0
+initial_velocity = Vector2(150, 0)
+
+[node name="OrbitController" type="Node" parent="." unique_id=1613477097]
+script = ExtResource("8_orbit_controller")
 
 [node name="FlightController" type="Node" parent="." unique_id=1322823619]
 script = ExtResource("2_pmrbh")
+debug_flight_state = true
 
 [node name="FacingController" type="Node" parent="." unique_id=882373828]
 script = ExtResource("3_o1dwe")

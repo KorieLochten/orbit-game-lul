@@ -187,10 +187,14 @@ func smoothed_normal_angle_at(distance: float, blend_distance: float) -> float:
 		angle += corner_turns[i] * (smooth_weight - sharp_weight)
 	return angle
 
-
 func get_bounding_radius() -> float:
 	var radius: float = 0.0
 	if curve != null:
 		for point in curve.get_baked_points():
 			radius = maxf(radius, point.length())
 	return radius
+	
+	
+func _draw():
+	if not Engine.is_editor_hint():
+		return

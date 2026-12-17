@@ -26,17 +26,17 @@ func _ready() -> void:
 func update_mat():
 	if not planet_sprite:
 		return
-	
+
 	if not planet_sprite.material:
 		return
-	
+
 	planet_sprite.material = planet_sprite.material.duplicate()
-	
-	
+
+
 	planet_sprite.material.set_shader_parameter("planet_size", planet_radius)
-	
+
 	if not color_ramp:
 		color_ramp = GradientTexture1D.new()
-	
+
 	planet_sprite.material.set_shader_parameter("color_ramp", color_ramp)
 	pass
