@@ -65,6 +65,7 @@ zoom = Vector2(0.5, 0.5)
 position = Vector2(-158, 572)
 motion_mode = 1
 mass_radius = 301.0
+orbit_path_offset = 1.0
 
 [node name="CollisionShape2D" parent="CelestialBody" index="1" unique_id=633219089]
 disabled = true
@@ -75,12 +76,14 @@ orbit_shape = 0
 attraction_range = 310.785
 orbit_radius = 200.0
 rectangle_size = Vector2(500, 400)
+tint = Color(0.5521383, 0.69079936, 0.76769894, 1)
 
 [node name="CelestialBody3" parent="." unique_id=2074534189 instance=ExtResource("3_81a5f")]
 position = Vector2(477, 550)
 motion_mode = 1
 gravity_layer = 8
 mass_radius = 119.0
+orbit_path_offset = 1.0
 
 [node name="CollisionShape2D" parent="CelestialBody3" index="1" unique_id=633219089]
 disabled = true
@@ -91,11 +94,13 @@ orbit_shape = 0
 attraction_range = 310.785
 orbit_radius = 200.0
 rectangle_size = Vector2(500, 400)
+tint = Color(0.96847934, 0.5208985, 0.47733504, 1)
 
 [node name="CelestialBody2" parent="." unique_id=2070091333 instance=ExtResource("3_81a5f")]
-position = Vector2(-520, 156)
+position = Vector2(-522, 158)
 motion_mode = 1
 mass_radius = 174.0
+orbit_path_offset = 1.0
 
 [node name="CollisionShape2D" parent="CelestialBody2" index="1" unique_id=633219089]
 disabled = true

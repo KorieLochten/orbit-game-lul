@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://k3jfxh1k3u4u" path="res://gravity_well/gravity_well.gd" id="1_lm3b4"]
 [ext_resource type="Script" uid="uid://bvcdrc1dq5ul0" path="res://gravity_well/orbit_path.gd" id="4_b8fyh"]
 
-[sub_resource type="Curve2D" id="Curve2D_ve3ho"]
+[sub_resource type="Curve2D" id="Curve2D_cg1c0"]
 _data = {
 "points": PackedVector2Array(0, 0, 0, 0, -120, -80, 0, 0, 0, 0, 120, -80, 0, 0, 0, 0, 120, 80, 0, 0, 0, 0, -120, 80, 0, 0, 0, 0, -120, -80)
 }
@@ -15,5 +15,6 @@ affects_mask = 1
 orbit_shape = 1
 
 [node name="OrbitPath" type="Path2D" parent="." unique_id=1400331615]
-curve = SubResource("Curve2D_ve3ho")
+visible = false
+curve = SubResource("Curve2D_cg1c0")
 script = ExtResource("4_b8fyh")

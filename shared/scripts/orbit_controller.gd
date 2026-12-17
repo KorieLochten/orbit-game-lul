@@ -147,7 +147,12 @@ func calculate_acceleration(wells: Array[GravityWell], body_velocity: Vector2, e
 func _orbit_acceleration(well: GravityWell, body_velocity: Vector2, source_velocity: Vector2) -> Vector2:
 	var distance: float = well.get_nearest_orbit_distance(_body.global_position)
 	var lookahead: float = minf(well.base_orbit_speed * orbit_lookahead_time, well.get_orbit_length() * 0.25)
-	var target_point: Vector2 = well.get_orbit_point(distance + lookahead * well.orbit_dir)
+	var target_distance: float = distance + lookahead * well.orbit_dir
+
+	var target_point: Vector2 = well.get_orbit_point(target_distance)
+	var outward: Vector2 = well.get_orbit_outward(target_distance)
+
+	target_point += outward * _body.orbit_path_offset
 	var speed: float = target_speed if target_speed > 0.0 else well.base_orbit_speed
 	var desired_velocity: Vector2 = source_velocity + _body.global_position.direction_to(target_point) * speed
 	var speed_multiplier: float = maxf(speed / well.base_orbit_speed, 1.0)
