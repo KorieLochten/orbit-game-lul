@@ -1,8 +1,6 @@
 class_name FlightController
 extends Node
 
-signal flight_state_updated(value: FlightState)
-
 @export_group("Charging")
 
 @export var charge_amplifier_per_lap: float = 1.0:
@@ -41,9 +39,13 @@ signal flight_state_updated(value: FlightState)
 
 enum FlightState {
 	FREE_FLIGHT,
+	LIFT_OFF,
+	SETTLING,
 	ORBITING,
 	CHARGING
 }
+
+signal flight_state_updated(value: FlightState)
 
 var flight_state: FlightState = FlightState.FREE_FLIGHT
 var launched_from: GravityWell
@@ -83,20 +85,19 @@ func reset() -> void:
 	_charge_base_orbit_speed = 0.0
 	_settled_time = 0.0
 	_debug_state_log_time = 0.0
+	if is_instance_valid(_orbit_controller):
+		_orbit_controller.set_well(null)
 	_change_flight_state(FlightState.FREE_FLIGHT)
 
 func update_flight(wells: Array[GravityWell], is_thrusting: bool, delta: float) -> void:
-	launch_time_left = maxf(launch_time_left - delta, 0.0)
-	if launch_time_left > 0.0:
-		_orbit_controller.set_well(null)
-		_settled_time = 0.0
-		_change_flight_state(FlightState.FREE_FLIGHT)
-		_log_flight_state(delta)
-		return
+	var was_lifting_off: bool = flight_state == FlightState.LIFT_OFF
+	if was_lifting_off:
+		_update_state(delta, is_thrusting)
 
-	launched_from = null
-	_orbit_controller.update_well_selection(wells, delta, null, is_following_orbit())
-	_update_state(delta, is_thrusting)
+	if flight_state != FlightState.LIFT_OFF:
+		_orbit_controller.update_well_selection(wells, delta, null, is_following_orbit())
+		if not was_lifting_off:
+			_update_state(delta, is_thrusting)
 	_log_flight_state(delta)
 
 func is_following_orbit() -> bool:
@@ -117,9 +118,26 @@ func _on_well_changed(previous_well: GravityWell, well: GravityWell) -> void:
 	_charged_distance = 0.0
 	_charge_base_orbit_speed = 0.0
 	_debug_state_log_time = 0.0
-	_change_flight_state(FlightState.FREE_FLIGHT)
+
+	if flight_state == FlightState.LIFT_OFF:
+		if is_instance_valid(well):
+			_orbit_controller.set_well(null)
+		return
+	if is_instance_valid(well) and well.has_orbit_path():
+		_change_flight_state(FlightState.SETTLING)
+	else:
+		_change_flight_state(FlightState.FREE_FLIGHT)
 
 func _update_state(delta: float, is_thrusting: bool) -> void:
+	if flight_state == FlightState.LIFT_OFF:
+		launch_time_left = maxf(launch_time_left - delta, 0.0)
+		if launch_time_left <= 0.0:
+			launched_from = null
+			_change_flight_state(FlightState.FREE_FLIGHT)
+		return
+	if flight_state == FlightState.FREE_FLIGHT:
+		return
+
 	if not is_instance_valid(active_well) or not active_well.has_orbit_path():
 		_orbit_controller.set_well(null)
 		_settled_time = 0.0
@@ -127,6 +145,14 @@ func _update_state(delta: float, is_thrusting: bool) -> void:
 		return
 
 	match flight_state:
+		FlightState.SETTLING:
+			var following_orbit: bool = _is_orbiting()
+			if following_orbit:
+				_settled_time += delta
+			else:
+				_settled_time = maxf(_settled_time - delta, 0.0)
+			if following_orbit and _settled_time >= settle_duration:
+				_finish_settling()
 		FlightState.ORBITING:
 			_orbit_controller.target_speed = active_well.base_orbit_speed
 			if is_thrusting:
@@ -135,25 +161,18 @@ func _update_state(delta: float, is_thrusting: bool) -> void:
 			_update_charging()
 			if not is_thrusting:
 				_release_orbit()
-		FlightState.FREE_FLIGHT:
-			var following_orbit: bool = _is_orbiting()
-			if following_orbit:
-				_settled_time += delta
-			else:
-				_settled_time = maxf(_settled_time - delta, 0.0)
-			if following_orbit and _settled_time >= settle_duration:
-				_finish_settling()
-
 
 func _change_flight_state(next_state: FlightState) -> void:
 	if flight_state == next_state:
 		return
 	var previous_state: FlightState = flight_state
 	flight_state = next_state
+	if next_state == FlightState.LIFT_OFF:
+		_orbit_controller.set_well(null)
 	if debug_flight_state:
 		var well_name: String = str(active_well.name) if is_instance_valid(active_well) else "none"
 		print("Flight: %s -> %s | well=%s" % [FlightState.keys()[previous_state], FlightState.keys()[next_state], well_name])
-	flight_state_updated.emit(flight_state)
+	flight_state_updated.emit(next_state)
 
 func _finish_settling() -> void:
 	_orbit_controller.sync_path_progress()
@@ -179,9 +198,7 @@ func _release_orbit() -> void:
 	launched_from = active_well
 	_settled_time = 0.0
 	launch_time_left = launch_duration
-	_orbit_controller.set_well(null)
-	_change_flight_state(FlightState.FREE_FLIGHT)
-
+	_change_flight_state(FlightState.LIFT_OFF)
 
 func _is_orbiting() -> bool:
 	if not is_instance_valid(active_well) or not active_well.has_orbit_path():
