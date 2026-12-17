@@ -3,6 +3,7 @@ class_name Player
 extends OrbitalBody
 
 @onready var flight_controller: FlightController = $FlightController
+@onready var visual_controller: VisualController = $VisualController
 @onready var _camera: Camera2D = $Camera2D
 
 func _ready() -> void:
@@ -10,6 +11,8 @@ func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
 	flight_controller.setup(self, orbit_controller)
+	flight_controller.flight_state_updated.connect(visual_controller._on_flight_state_updated)
+	visual_controller._on_flight_state_updated(flight_controller.flight_state)
 
 
 func reset_for_level(spawn_transform: Transform2D) -> void:

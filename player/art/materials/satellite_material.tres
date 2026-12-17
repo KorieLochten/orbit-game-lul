@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cf5b3y6i5ys4a"]
+
+[ext_resource type="Shader" uid="uid://cs4gd2b8wbc2e" path="res://player/art/materials/sat_shader.gdshader" id="1_v6at6"]
+
+[sub_resource type="Gradient" id="Gradient_v6at6"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.50731707, 1)
+colors = PackedColorArray(0.111497946, 0.11531017, 0.33690766, 1, 0.21960784, 0.43137255, 0.89411765, 1, 0.31838888, 0.7647471, 0.923303, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_2ieo8"]
+gradient = SubResource("Gradient_v6at6")
+
+[resource]
+shader = ExtResource("1_v6at6")
+shader_parameter/mask = PackedColorArray(0.39215687, 0.16078432, 0.015686275, 1, 0.4862745, 0.25490198, 0.10980392, 1, 0.8, 0.28235295, 0.1254902, 1, 0.89411765, 0.3764706, 0.21960784, 1, 0.95686275, 0.7490196, 0.6862745, 1)
+shader_parameter/color_ramp = SubResource("GradientTexture1D_2ieo8")
+shader_parameter/threshold = 0.01

@@ -1,6 +1,8 @@
 class_name FlightController
 extends Node
 
+signal flight_state_updated(value: FlightState)
+
 @export_group("Charging")
 
 @export var charge_amplifier_per_lap: float = 1.0:
@@ -75,14 +77,13 @@ func setup(body: OrbitalBody, controller: OrbitController) -> void:
 
 
 func reset() -> void:
-	flight_state = FlightState.FREE_FLIGHT
 	launched_from = null
 	launch_time_left = 0.0
 	_charged_distance = 0.0
 	_charge_base_orbit_speed = 0.0
 	_settled_time = 0.0
 	_debug_state_log_time = 0.0
-
+	_change_flight_state(FlightState.FREE_FLIGHT)
 
 func update_flight(wells: Array[GravityWell], is_thrusting: bool, delta: float) -> void:
 	launch_time_left = maxf(launch_time_left - delta, 0.0)
@@ -152,7 +153,7 @@ func _change_flight_state(next_state: FlightState) -> void:
 	if debug_flight_state:
 		var well_name: String = str(active_well.name) if is_instance_valid(active_well) else "none"
 		print("Flight: %s -> %s | well=%s" % [FlightState.keys()[previous_state], FlightState.keys()[next_state], well_name])
-
+	flight_state_updated.emit(flight_state)
 
 func _finish_settling() -> void:
 	_orbit_controller.sync_path_progress()
