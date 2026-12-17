@@ -5,11 +5,10 @@ extends Node2D
 @onready var _level: Node2D = $Level
 
 func _ready() -> void:
-	_player.setup(self)
+	_setup_orbital_bodies()
 	var spawners: Array[PlayerSpawner] = _get_player_spawners(_level)
 	assert(spawners.size() == 1, "A level needs exactly one PlayerSpawner.")
 	spawners[0].spawn(_player)
-
 
 func get_player() -> Player:
 	return _player
@@ -46,6 +45,7 @@ func load_level(scene: PackedScene) -> bool:
 	_level = next_level
 	_level.name = "Level"
 	add_child(_level)
+	_setup_orbital_bodies()
 	spawners[0].spawn(_player)
 	return true
 
@@ -55,3 +55,13 @@ func _get_player_spawners(level: Node2D) -> Array[PlayerSpawner]:
 		if node is PlayerSpawner:
 			spawners.append(node)
 	return spawners
+	
+func _setup_orbital_bodies() -> void:
+	for node in get_tree().get_nodes_in_group("orbital_bodies"):
+		var body := node as OrbitalBody
+		
+		if body == null or body.is_queued_for_deletion():
+			continue
+			
+		if body == _player or _level.is_ancestor_of(body):
+			body.setup(self)

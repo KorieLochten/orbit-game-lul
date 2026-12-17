@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://d4ai0dyu71l0v" path="res://gravity_well/art/planet_reference.png" id="3_5w3vy"]
 [ext_resource type="Script" uid="uid://bvcdrc1dq5ul0" path="res://gravity_well/orbit_path.gd" id="4_b8fyh"]
 
-[sub_resource type="Curve2D" id="Curve2D_b8fyh"]
+[sub_resource type="Curve2D" id="Curve2D_ve3ho"]
 _data = {
 "points": PackedVector2Array(0, 0, 0, 0, -120, -80, 0, 0, 0, 0, 120, -80, 0, 0, 0, 0, 120, 80, 0, 0, 0, 0, -120, 80, 0, 0, 0, 0, -120, -80)
 }
@@ -13,6 +13,7 @@ point_count = 5
 
 [node name="GravityWell" type="Node2D" unique_id=852460256]
 script = ExtResource("1_lm3b4")
+affects_mask = 1
 orbit_shape = 1
 
 [node name="Fix Me" type="ColorRect" parent="." unique_id=1351864555]
@@ -40,5 +41,5 @@ offset_bottom = 772.0
 texture = ExtResource("3_5w3vy")
 
 [node name="OrbitPath" type="Path2D" parent="." unique_id=1400331615]
-curve = SubResource("Curve2D_b8fyh")
+curve = SubResource("Curve2D_ve3ho")
 script = ExtResource("4_b8fyh")

@@ -11,3 +11,4 @@ script = ExtResource("1_tlwt5")
 position = Vector2(-666, -38)
 
 [node name="Level" parent="." unique_id=2099284221 instance=ExtResource("2_level")]
+position = Vector2(194, 58)

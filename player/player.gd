@@ -1,50 +1,32 @@
+@tool
 class_name Player
-extends CharacterBody2D
-
-
-@export var initial_velocity: Vector2 = Vector2(150.0, 0.0)
+extends OrbitalBody
 
 @onready var flight_controller: FlightController = $FlightController
-@onready var facing_controller: FacingController = $FacingController
 @onready var _camera: Camera2D = $Camera2D
 
-var _world: OrbitWorld
-
-func setup(world: OrbitWorld) -> void:
-	_world = world
-
 func _ready() -> void:
-	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
-	velocity = initial_velocity
-	flight_controller.setup(self)
+	super._ready()
+	if Engine.is_editor_hint():
+		return
+	flight_controller.setup(self, orbit_controller)
 
 
 func reset_for_level(spawn_transform: Transform2D) -> void:
-	global_position = spawn_transform.origin
-	global_rotation = spawn_transform.get_rotation()
-	velocity = initial_velocity
+	super.reset_for_level(spawn_transform)
 	flight_controller.reset()
-	facing_controller.reset()
 	_camera.reset_smoothing()
 
+func _update_orbit(wells: Array[GravityWell], delta: float) -> void:
+	flight_controller.update_flight(wells, Input.is_action_pressed("thrust"), delta)
 
-func _physics_process(delta: float) -> void:
-	var wells: Array[GravityWell] = []
-	if is_instance_valid(_world):
-		wells = _world.get_gravity_wells()
-	var is_thrusting: bool = Input.is_action_pressed("thrust")
 
-	flight_controller.update_flight(wells, is_thrusting, delta)
+func _uses_exclusive_orbit() -> bool:
+	return flight_controller.is_following_orbit()
 
-	var previous_position: Vector2 = global_position
-	velocity += flight_controller.calculate_acceleration(wells) * delta
-	move_and_slide()
-	flight_controller.record_movement(previous_position)
+func _should_align_to_orbit() -> bool:
+	return flight_controller.is_following_orbit()
 
-	global_rotation = facing_controller.calculate_rotation(
-		self,
-		flight_controller.active_well,
-		flight_controller.orbit_distance,
-		flight_controller.is_following_orbit(),
-		delta
-	)
+
+func _record_orbit_travel(distance: float) -> void:
+	flight_controller.record_orbit_travel(distance)
