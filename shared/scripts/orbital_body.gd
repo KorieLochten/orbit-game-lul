@@ -10,6 +10,8 @@ var gravity_layer: int = GravityTypes.Layer.PLANET
 		mass_radius = maxf(value, 0.0)
 		queue_redraw()
 
+@export_range(0.0, 1000.0, 1.0, "or_greater") var orbit_path_offset: float = 1.0;
+
 @export var initial_velocity: Vector2 = Vector2.ZERO
 
 @onready var orbit_controller: OrbitController = $OrbitController
@@ -41,7 +43,6 @@ func reset_for_level(spawn_transform: Transform2D) -> void:
 	orbit_controller.reset()
 	if facing_controller != null:
 		facing_controller.reset()
-
 
 func _physics_process(delta: float) -> void:
 	if Engine.is_editor_hint():

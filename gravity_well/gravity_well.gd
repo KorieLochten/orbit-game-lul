@@ -44,7 +44,6 @@ enum OrbitShape {
 		orbit_radius = maxf(value, 1.0)
 		_rebuild_orbit_path()
 
-
 @export var rectangle_size: Vector2 = Vector2(240.0, 160.0):
 	set(value):
 		rectangle_size = Vector2(maxf(value.x, 1.0), maxf(value.y, 1.0))
@@ -230,8 +229,8 @@ func _draw() -> void:
 		#return
 
 	for outline in _attraction_outlines:
-		draw_polyline(outline, Color(tint, 0.2), 1.0, true)
+		draw_polyline(outline, Color(tint, 0.5), 1.0, true)
 	if is_instance_valid(orbit_path) and orbit_path.curve != null:
 		var points: PackedVector2Array = orbit_path.transform * orbit_path.curve.get_baked_points()
 		if points.size() >= 2:
-			draw_polyline(points, Color(tint, 0.7), 1.0, true)
+			draw_polyline(points, Color(tint, 1), 1.0, true)
