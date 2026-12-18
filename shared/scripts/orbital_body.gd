@@ -10,7 +10,7 @@ var gravity_layer: int = GravityTypes.Layer.PLANET
 		mass_radius = maxf(value, 0.0)
 		queue_redraw()
 
-@export_range(0.0, 1000.0, 1.0, "or_greater") var orbit_path_offset: float = 1.0;
+@export_range(-1000.0, 1000.0, 1.0, "or_less", "or_greater") var orbit_path_offset: float = 1.0
 
 @export var initial_velocity: Vector2 = Vector2.ZERO
 
@@ -18,6 +18,7 @@ var gravity_layer: int = GravityTypes.Layer.PLANET
 @onready var facing_controller: FacingController = get_node_or_null("FacingController") as FacingController
 @onready var gravity_well: GravityWell = get_node_or_null("GravityWell") as GravityWell
 
+var current_direction: float = 1.0
 var _world: OrbitWorld
 
 func _ready() -> void:
@@ -59,7 +60,7 @@ func _physics_process(delta: float) -> void:
 		source_velocity = well.get_source_velocity()
 	velocity += orbit_controller.calculate_acceleration(wells, velocity, _uses_exclusive_orbit(), source_velocity) * delta
 	move_and_slide()
-	_record_orbit_travel(orbit_controller.record_movement())
+	_record_orbit_travel(orbit_controller.record_movement(current_direction))
 
 	if facing_controller != null:
 		var target_up := Vector2.ZERO

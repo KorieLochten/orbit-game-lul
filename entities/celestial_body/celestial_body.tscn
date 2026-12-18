@@ -8,7 +8,6 @@
 
 [node name="CelestialBody" type="CharacterBody2D" unique_id=603614431]
 script = ExtResource("1_xg7jo")
-orbit_path_offset = null
 
 [node name="OrbitController" type="Node" parent="." unique_id=570380811]
 script = ExtResource("2_q57ts")
