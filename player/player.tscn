@@ -90,7 +90,7 @@ color = Color(0.80859375, 0.80859375, 0.80859375, 1)
 
 [node name="Fire" type="CPUParticles2D" parent="VisualController" unique_id=622964441]
 show_behind_parent = true
-position = Vector2(0, 1800)
+position = Vector2(0, 1700)
 scale = Vector2(39.99998, 39.99998)
 amount = 500
 lifetime = 0.09
