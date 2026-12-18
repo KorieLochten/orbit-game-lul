@@ -98,7 +98,7 @@ func update_flight(wells: Array[GravityWell], is_thrusting: bool, delta: float) 
 		_orbit_controller.update_well_selection(wells, delta, null, is_following_orbit())
 		if not was_lifting_off:
 			_update_state(delta, is_thrusting)
-	_log_flight_state(delta)
+
 
 func is_following_orbit() -> bool:
 	return is_instance_valid(active_well) and flight_state in [FlightState.ORBITING, FlightState.CHARGING]
@@ -225,8 +225,3 @@ func _is_orbiting() -> bool:
 		and alignment >= cos(deg_to_rad(settle_max_drift_angle))
 		and relative_velocity.dot(tangent) > settle_min_orbit_speed
 	)
-
-func _log_flight_state(delta: float) -> void:
-	if not debug_flight_state:
-		return
-	
