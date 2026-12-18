@@ -43,6 +43,7 @@ var _challenger: GravityWell
 var _challenge_time: float = 0.0
 var _orbit_distance: float = 0.0
 var _orbit_path_revision: int = 0
+var _last_path_position := Vector2.ZERO
 
 
 func setup(body: OrbitalBody) -> void:
@@ -124,18 +125,19 @@ func calculate_acceleration(wells: Array[GravityWell], body_velocity: Vector2, e
 	if not _is_usable_well(well):
 		well = null
 	if exclusive_orbit and well != null:
-		return well.pull_at(_body.global_position, _body.mass_radius).lerp(_orbit_acceleration(well, body_velocity, source_velocity), orbit_guidance)
+		return well.pull_at(_body.global_position, _body.mass_radius, _body.orbit_path_offset, _orbit_distance).lerp(_orbit_acceleration(well, body_velocity, source_velocity), orbit_guidance)
 
 	var acceleration := Vector2.ZERO
 	var included_source: bool = false
 	for candidate in wells:
 		if not _is_usable_well(candidate):
 			continue
-		acceleration += candidate.pull_at(_body.global_position, _body.mass_radius)
+		var tracked_distance: float = _orbit_distance if candidate == well else NAN
+		acceleration += candidate.pull_at(_body.global_position, _body.mass_radius, _body.orbit_path_offset, tracked_distance)
 		if candidate == well:
 			included_source = true
 	if well != null:
-		var pull: Vector2 = well.pull_at(_body.global_position, _body.mass_radius)
+		var pull: Vector2 = well.pull_at(_body.global_position, _body.mass_radius, _body.orbit_path_offset, _orbit_distance)
 		
 		if not included_source:
 			acceleration += pull
@@ -144,15 +146,14 @@ func calculate_acceleration(wells: Array[GravityWell], body_velocity: Vector2, e
 	return acceleration
 
 
+
+
+#TODO change all gravity well direction logic 
 func _orbit_acceleration(well: GravityWell, body_velocity: Vector2, source_velocity: Vector2) -> Vector2:
-	var distance: float = well.get_nearest_orbit_distance(_body.global_position)
-	var lookahead: float = minf(well.base_orbit_speed * orbit_lookahead_time, well.get_orbit_length() * 0.25)
-	var target_distance: float = distance + lookahead * well.orbit_dir
-
-	var target_point: Vector2 = well.get_orbit_point(target_distance)
-	var outward: Vector2 = well.get_orbit_outward(target_distance)
-
-	target_point += outward * _body.orbit_path_offset
+	if _orbit_path_revision != well.get_orbit_revision(_body.orbit_path_offset):
+		sync_path_progress()
+	var lookahead: float = minf(well.base_orbit_speed * orbit_lookahead_time, well.get_orbit_length(_body.orbit_path_offset) * 0.25)
+	var target_point: Vector2 = well.get_orbit_point(_orbit_distance + lookahead * _body.current_direction, _body.orbit_path_offset)
 	var speed: float = target_speed if target_speed > 0.0 else well.base_orbit_speed
 	var desired_velocity: Vector2 = source_velocity + _body.global_position.direction_to(target_point) * speed
 	var speed_multiplier: float = maxf(speed / well.base_orbit_speed, 1.0)
@@ -160,29 +161,30 @@ func _orbit_acceleration(well: GravityWell, body_velocity: Vector2, source_veloc
 	var acceleration_limit: float = max_orbit_acceleration * speed_multiplier * speed_multiplier
 	return ((desired_velocity - body_velocity) * response).limit_length(acceleration_limit)
 
-
 func sync_path_progress() -> void:
 	if not _is_usable_well(active_well):
 		_orbit_distance = 0.0
 		_orbit_path_revision = 0
 		return
-	_orbit_distance = active_well.get_nearest_orbit_distance(_body.global_position)
-	_orbit_path_revision = active_well.get_orbit_revision()
+	_orbit_distance = active_well.get_nearest_orbit_distance(_body.global_position, _body.orbit_path_offset)
+	_orbit_path_revision = active_well.get_orbit_revision(_body.orbit_path_offset)
+	_last_path_position = active_well.orbit_path.to_local(_body.global_position)
 
-
-func record_movement() -> float:
+func record_movement(body_dir: float) -> float:
 	if not _is_usable_well(active_well):
 		return 0.0
-	if _orbit_path_revision != active_well.get_orbit_revision():
+	if _orbit_path_revision != active_well.get_orbit_revision(_body.orbit_path_offset):
 		sync_path_progress()
 		return 0.0
-	var length: float = active_well.get_orbit_length()
-	var nearest_distance: float = active_well.get_nearest_orbit_distance(_body.global_position)
-	var previous_distance: float = fposmod(_orbit_distance, length)
-	var travelled: float = wrapf(nearest_distance - previous_distance, -length * 0.5, length * 0.5)
-	_orbit_distance += travelled
-	return travelled * active_well.orbit_dir
-
+	var local_position: Vector2 = active_well.orbit_path.to_local(_body.global_position)
+	var movement: float = local_position.distance_to(_last_path_position)
+	_last_path_position = local_position
+	var bake_interval: float = active_well.orbit_path.curve.bake_interval
+	var window: float = maxf(movement * 2.0 + bake_interval, bake_interval * 2.0)
+	var nearest: float = active_well.orbit_path.nearest_distance_near(_body.global_position, _orbit_distance, window, _body.orbit_path_offset)
+	var travelled: float = nearest - _orbit_distance
+	_orbit_distance = nearest
+	return travelled * body_dir
 
 func get_facing_direction() -> Vector2:
 	var well: GravityWell = active_well
@@ -199,9 +201,9 @@ func get_facing_spin() -> float:
 	var relative_velocity: Vector2 = _body.velocity - well.get_source_velocity()
 	
 	var local_velocity: Vector2 = path.to_local(path.global_position + relative_velocity)
-	var local_tangent: Vector2 = path.to_local(path.global_position + well.get_orbit_forward(_orbit_distance)).normalized()
+	var local_tangent: Vector2 = path.to_local(path.global_position + well.get_orbit_forward(_orbit_distance, _body.orbit_path_offset)).normalized()
 	var along_speed: float = local_velocity.dot(local_tangent)
-	var sample_distance: float = minf(maxf(path.curve.bake_interval, 0.001), well.get_orbit_length() * 0.125)
+	var sample_distance: float = minf(maxf(path.curve.bake_interval, 0.001), well.get_orbit_length(_body.orbit_path_offset) * 0.125)
 	var before: float = _sample_facing_angle(well, _orbit_distance - sample_distance)
 	var after: float = _sample_facing_angle(well, _orbit_distance + sample_distance)
 	return (after - before) / (2.0 * sample_distance) * along_speed
@@ -215,15 +217,15 @@ func get_speed_multiplier() -> float:
 
 
 func _sample_facing_angle(well: GravityWell, distance: float) -> float:
-	return well.get_smoothed_orbit_normal_angle(distance, well.base_orbit_speed * orbit_lookahead_time) + float(well.orbit_dir) * PI / 2.0
+	return well.get_smoothed_orbit_normal_angle(distance, well.base_orbit_speed * orbit_lookahead_time, _body.orbit_path_offset) + float(_body.current_direction) * PI / 2.0
 
 func _is_usable_well(well: GravityWell) -> bool:
 	return (
 		is_instance_valid(_body)
 		and is_instance_valid(well)
 		and not well.is_queued_for_deletion()
-		and well.has_orbit_path()
 		and well != _body
 		and not _body.is_ancestor_of(well)
 		and (well.affects_mask & _body.gravity_layer) != 0
+		and well.has_orbit_path(_body.orbit_path_offset)
 	)

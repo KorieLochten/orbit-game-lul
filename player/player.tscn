@@ -11,7 +11,6 @@
 [ext_resource type="Texture2D" uid="uid://qb71tgrygmqa" path="res://player/art/panel_left.png" id="5_78o8j"]
 [ext_resource type="Texture2D" uid="uid://drumfg7o234q2" path="res://player/art/panel_right.png" id="6_xpsff"]
 [ext_resource type="Texture2D" uid="uid://b3nyruxnl780q" path="res://player/art/thruster.png" id="7_pb2vj"]
-
 [ext_resource type="Script" uid="uid://c6l6qj72js8pc" path="res://shared/scripts/orbit_controller.gd" id="8_orbit_controller"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5saxn"]
