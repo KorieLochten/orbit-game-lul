@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://cwv38gq7h3qwm"]
+
+[ext_resource type="Script" uid="uid://ceoa6xngi4mq6" path="res://levels/tutorial/tutorial.gd" id="1_0it2b"]
+[ext_resource type="Material" uid="uid://cf5b3y6i5ys4a" path="res://player/art/materials/satellite_material.tres" id="1_qrm0w"]
+[ext_resource type="Script" uid="uid://cobv3fs62cw5x" path="res://player/visual_controller.gd" id="2_d1nxt"]
+[ext_resource type="Texture2D" uid="uid://qs528125a8gv" path="res://player/art/dish_stem.png" id="3_0it2b"]
+[ext_resource type="Texture2D" uid="uid://bebw3ip62dtym" path="res://player/art/dish.png" id="4_uu4pn"]
+[ext_resource type="Texture2D" uid="uid://qb71tgrygmqa" path="res://player/art/panel_left.png" id="5_8ah21"]
+[ext_resource type="Texture2D" uid="uid://drumfg7o234q2" path="res://player/art/panel_right.png" id="6_lwgpe"]
+[ext_resource type="Texture2D" uid="uid://b3nyruxnl780q" path="res://player/art/thruster.png" id="7_8i3dv"]
+[ext_resource type="Texture2D" uid="uid://c3dga4g76i6dn" path="res://player/art/full_body.png" id="8_le3jl"]
+[ext_resource type="Texture2D" uid="uid://cr337vlifrtwd" path="res://levels/tutorial/earth.png" id="10_uu4pn"]
+[ext_resource type="Texture2D" uid="uid://dhq82yeqfej28" path="res://levels/tutorial/sunbase.png" id="11_8ah21"]
+[ext_resource type="Texture2D" uid="uid://sgxnl24n6ai4" path="res://levels/tutorial/planetbase.png" id="12_lwgpe"]
+
+[node name="Tutorial" type="Node2D" unique_id=1107933604]
+script = ExtResource("1_0it2b")
+
+[node name="VisualController" type="Node2D" parent="." unique_id=1738181328]
+material = ExtResource("1_qrm0w")
+position = Vector2(378, 590)
+scale = Vector2(0.01, 0.01)
+script = ExtResource("2_d1nxt")
+metadata/_edit_group_ = true
+
+[node name="DishStem" type="Sprite2D" parent="VisualController" unique_id=745393067]
+use_parent_material = true
+position = Vector2(0, -1160.221)
+texture = ExtResource("3_0it2b")
+
+[node name="Dish" type="Sprite2D" parent="VisualController" unique_id=32284462]
+use_parent_material = true
+position = Vector2(1.02, -1360)
+rotation = 6.274459
+texture = ExtResource("4_uu4pn")
+offset = Vector2(289.905, -256.2)
+
+[node name="PanelLeft" type="Sprite2D" parent="VisualController" unique_id=1457397896]
+unique_name_in_owner = true
+use_parent_material = true
+texture = ExtResource("5_8ah21")
+offset = Vector2(-1300, 250)
+
+[node name="PanelRight" type="Sprite2D" parent="VisualController" unique_id=222738113]
+unique_name_in_owner = true
+use_parent_material = true
+texture = ExtResource("6_lwgpe")
+offset = Vector2(1300, -500)
+
+[node name="Thruster" type="Sprite2D" parent="VisualController" unique_id=128901455]
+use_parent_material = true
+position = Vector2(0, 1240)
+texture = ExtResource("7_8i3dv")
+
+[node name="Body" type="Sprite2D" parent="VisualController" unique_id=1898124300]
+use_parent_material = true
+texture = ExtResource("8_le3jl")
+
+[node name="earth" type="Node2D" parent="." unique_id=993662095]
+position = Vector2(466.00006, 374)
+scale = Vector2(0.658, 0.658)
+
+[node name="Sprite2D" type="Sprite2D" parent="earth" unique_id=1741657959]
+position = Vector2(4.559204, -4.5592804)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("10_uu4pn")
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="earth" unique_id=1003983779]
+position = Vector2(-127.65967, -1.5197525)
+remote_path = NodePath("../../VisualController")
+update_position = false
+update_rotation = false
+update_scale = false
+
+[node name="sun" type="Node2D" parent="." unique_id=1879446364]
+position = Vector2(846, 485)
+
+[node name="Sprite2D" type="Sprite2D" parent="sun" unique_id=391748589]
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("11_8ah21")
+
+[node name="neptune" type="Node2D" parent="sun" unique_id=938040568]
+position = Vector2(155, -5)
+
+[node name="Sprite2D" type="Sprite2D" parent="sun/neptune" unique_id=644860596]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("12_lwgpe")
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="sun/neptune" unique_id=2079515699]
+position = Vector2(44, 6)
+remote_path = NodePath("../../../VisualController")
+update_position = false
+update_rotation = false
+update_scale = false
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1863411285]
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=1902096291]
+offset_left = 14.0
+offset_top = 614.0
+offset_right = 305.0
+offset_bottom = 701.0
+text = "Hi"
