@@ -3,7 +3,8 @@ extends Node2D
 
 @onready var panel_left: Node2D = %PanelLeft
 @onready var panel_right: Node2D = %PanelRight
-
+@onready var particles: CPUParticles2D = $Smoke
+@onready var particles2: CPUParticles2D = $Fire
 var sprite_segments: Array[Sprite2D]
 var _flap_tween: Tween
 
@@ -19,6 +20,12 @@ func close_flaps() -> void:
 func open_flaps() -> void:
 	_tween_flaps(0.0, 0.0)
 
+func thrust_on() -> void:
+	particles.emitting = true
+	particles2.emitting = true
+func thrust_off() -> void:
+	particles.emitting = false
+	particles2.emitting = false 
 
 func _tween_flaps(left_angle: float, right_angle: float) -> void:
 	if is_instance_valid(_flap_tween):
@@ -32,5 +39,7 @@ func _tween_flaps(left_angle: float, right_angle: float) -> void:
 func _on_flight_state_updated(state: FlightController.FlightState) -> void:
 	if state == FlightController.FlightState.CHARGING:
 		close_flaps()
+		thrust_on()
 	else:
 		open_flaps()
+		thrust_off()
