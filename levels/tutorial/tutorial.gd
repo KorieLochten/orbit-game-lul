@@ -4,6 +4,7 @@ extends Node2D
 @onready var magnet1 = $earth/RemoteTransform2D
 @onready var magnet2 = $sun/neptune/RemoteTransform2D
 @onready var label = $CanvasLayer/Label
+@onready var door = $Background/door
 
 #rotation speeds
 var e_speed = 2
@@ -17,23 +18,23 @@ var n_speed = 2
 func _ready() -> void:
 	
 	await wait(2.0)
-	label.text = "Before you begin your journey, you must undergo some training"
+	label.text = "Before you begin your journey,\nyou must undergo some training"
 	await wait(4.0)
 	label.text = "Welcome to our hyperrealistic space simulator"
 	await wait(2.0)
 	label.text = "Ready..."
-	await wait(1.0)
+	await wait(0.9)
 	label.text = "Ready... Go!"
 	
 	
 	#spring launcher to first magnet
-	fly(Vector2(0, -1000), 0.2)
+	fly(Vector2(0, -700), 0.3)
 	attach(magnet1)
 	#Spin
 	e_speed += 2
 	
 	await wait(1.0)
-	label.text = "Nice work not hitting the moon"
+	label.text = "Nice work!"
 	await wait(2.0)
 	label.text = "Stay in orbit before launching to the next planet"
 	e_speed += 2
@@ -73,11 +74,16 @@ func _ready() -> void:
 	await wait(1)
 	#crash into ceiling
 	detach(magnet2)
-	fly(Vector2(300, -1000), 0.3)
+	#fly(Vector2(300, -1000), 0.3)
+	fly_to(Vector2(1010, 35.7), 0.3)
+	#(1010.14, 35.72208)
 	label.text = "..."
 	#crash onto platform
 	await wait(0.3)
-	fly(Vector2(300, 1000), 0.3)
+	#fly(Vector2(350, 1000), 0.3)
+	fly_to(Vector2(1129, 340), 0.3)
+	#(1128.844, 339.8054)
+
 	label.text = "You're a natural! or something..."
 	e_speed -= 2
 	s_speed -= 2
@@ -88,6 +94,9 @@ func _ready() -> void:
 	s_speed -= 2
 	n_speed -= 2
 	#eject
+	var tween := create_tween()
+	tween.tween_property(door, "global_position", door.global_position + Vector2(0, -125), 0.3)
+	await wait(1)
 	fly(Vector2(200, 0), 2)
 	pass # Replace with function body.
 
@@ -96,6 +105,13 @@ func _ready() -> void:
 func fly(velocity : Vector2, sec : float) -> void:
 	var tween := create_tween()
 	tween.tween_property(player, "global_position", player.global_position + velocity*sec, sec)
+	pass
+
+#ok... need this to really hack it.
+#apparently it's non-deterministic when just using fly
+func fly_to(pos : Vector2, sec : float) -> void:
+	var tween := create_tween()
+	tween.tween_property(player, "global_position", pos, sec)
 	pass
 
 func attach(magnet : RemoteTransform2D) -> void:
