@@ -17,9 +17,9 @@ func _ready() -> void:
 func close_flaps() -> void:
 	_tween_flaps(deg_to_rad(-74.0), deg_to_rad(103.0))
 
-func _process(delta: float) -> void:
-	total_time += delta
-	dish.rotation_degrees = sin(total_time * 20) * 45 - 45
+#func _process(delta: float) -> void:
+#	total_time += delta
+#	dish.rotation_degrees = sin(total_time * 20) * 45 - 45
 	
 func open_flaps() -> void:
 	_tween_flaps(0.0, 0.0)
