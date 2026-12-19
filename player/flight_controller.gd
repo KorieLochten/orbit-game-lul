@@ -46,9 +46,13 @@ enum FlightState {
 }
 
 signal flight_state_updated(value: FlightState)
+signal orbit_changed(previous_well: GravityWell, well: GravityWell)
 
 var flight_state: FlightState = FlightState.FREE_FLIGHT
 var launched_from: GravityWell
+var orbit_well: GravityWell:
+	get:
+		return _orbit_well if is_instance_valid(_orbit_well) else null
 var active_well: GravityWell:
 	get:
 		return _orbit_controller.active_well if is_instance_valid(_orbit_controller) else null
@@ -61,6 +65,7 @@ var orbit_distance: float:
 
 var _body: OrbitalBody
 var _orbit_controller: OrbitController
+var _orbit_well: GravityWell
 var _charged_distance: float = 0.0
 var _charge_base_orbit_speed: float = 0.0
 var _settled_time: float = 0.0
@@ -79,6 +84,7 @@ func setup(body: OrbitalBody, controller: OrbitController) -> void:
 
 
 func reset() -> void:
+	_set_orbit_well(null)
 	launched_from = null
 	launch_time_left = 0.0
 	_charged_distance = 0.0
@@ -110,20 +116,26 @@ func record_orbit_travel(forward_distance: float) -> void:
 		_charged_distance += forward_distance
 
 func _on_well_changed(previous_well: GravityWell, well: GravityWell) -> void:
-	if debug_flight_state:
-		var previous_name: String = str(previous_well.name) if is_instance_valid(previous_well) else "none"
-		var next_name: String = str(well.name) if is_instance_valid(well) else "none"
-		print("Guidance well: %s -> %s" % [previous_name, next_name])
 	_settled_time = 0.0
 	_charged_distance = 0.0
 	_charge_base_orbit_speed = 0.0
 	_debug_state_log_time = 0.0
+	if debug_flight_state and previous_well != well:
+		var previous_path: String = str(previous_well.get_path()) if is_instance_valid(previous_well) else "none"
+		var next_path: String = str(well.get_path()) if is_instance_valid(well) else "none"
+		print("Guidance well: %s -> %s" % [previous_path, next_path])
 
 	if flight_state == FlightState.LIFT_OFF:
 		if is_instance_valid(well):
 			_orbit_controller.set_well(null)
 		return
 	if is_instance_valid(well) and well.has_orbit_path():
+		if well != orbit_well:
+			var forward: Vector2 = well.get_orbit_forward(orbit_distance, _body.orbit_path_offset)
+			var relative_velocity: Vector2 = _body.velocity - well.get_source_velocity()
+			var along_speed: float = relative_velocity.dot(forward)
+			if not is_zero_approx(along_speed):
+				_body.current_direction = -1.0 if along_speed < 0.0 else 1.0
 		_change_flight_state(FlightState.SETTLING)
 	else:
 		_change_flight_state(FlightState.FREE_FLIGHT)
@@ -169,17 +181,7 @@ func _change_flight_state(next_state: FlightState) -> void:
 	flight_state = next_state
 	if next_state == FlightState.LIFT_OFF:
 		_orbit_controller.set_well(null)
-		
-		var curr_dir_norm = _body.velocity.normalized()
-		
-		if (curr_dir_norm.x < 0 and curr_dir_norm.y < 0) or (curr_dir_norm.x > 0 and curr_dir_norm.y > 0):
-			_body.current_direction = -1.0
-			print("Yay counter clockwise")
-		else:
-			_body.current_direction = 1.0
-			print("Yay clockwise")
-			
-		
+
 	if debug_flight_state:
 		var well_name: String = str(active_well.name) if is_instance_valid(active_well) else "none"
 		print("Flight: %s -> %s | well=%s" % [FlightState.keys()[previous_state], FlightState.keys()[next_state], well_name])
@@ -189,7 +191,20 @@ func _finish_settling() -> void:
 	_orbit_controller.sync_path_progress()
 	_orbit_controller.target_speed = active_well.base_orbit_speed
 	launched_from = null
+	_set_orbit_well(active_well)
+
 	_change_flight_state(FlightState.ORBITING)
+
+func _set_orbit_well(well: GravityWell) -> void:
+	if orbit_well == well:
+		return
+	var previous_well: GravityWell = orbit_well
+	_orbit_well = well
+	if debug_flight_state:
+		var previous_path: String = str(previous_well.get_path()) if is_instance_valid(previous_well) else "none"
+		var next_path: String = str(well.get_path()) if is_instance_valid(well) else "none"
+		print("Established orbit: %s -> %s" % [previous_path, next_path])
+	orbit_changed.emit(previous_well, well)
 
 
 func _begin_charging() -> void:
