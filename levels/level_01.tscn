@@ -29,7 +29,7 @@ gradient = SubResource("Gradient_gg43x")
 [node name="Level" type="Node2D" unique_id=1430632377]
 
 [node name="PlayerSpawner" parent="." unique_id=55352057 instance=ExtResource("1_spawner")]
-position = Vector2(-810, 424)
+position = Vector2(-2178, 501)
 initial_velocity = Vector2(100, 0)
 
 [node name="GravityWell" parent="." unique_id=852460256 instance=ExtResource("2_well")]
