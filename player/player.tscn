@@ -13,6 +13,9 @@
 [ext_resource type="Texture2D" uid="uid://b3nyruxnl780q" path="res://player/art/thruster.png" id="7_pb2vj"]
 [ext_resource type="Script" uid="uid://c6l6qj72js8pc" path="res://shared/scripts/orbit_controller.gd" id="8_orbit_controller"]
 [ext_resource type="Script" uid="uid://drey1oouapa31" path="res://shared/scripts/well_controller.gd" id="9_well_controller"]
+[ext_resource type="Script" uid="uid://0rfcs3wxc2je" path="res://player/charge_audio_controller.gd" id="charge_audio_script"]
+[ext_resource type="AudioStream" uid="uid://d001juw2sre8s" path="res://shared/audio/charge.wav" id="charge_audio_stream"]
+[ext_resource type="AudioStream" uid="uid://c7c1ddiwxlo6l" path="res://shared/audio/launch.wav" id="launch_audio_stream"]
 
 [sub_resource type="Gradient" id="Gradient_ebec5"]
 offsets = PackedFloat32Array(0, 0, 0.17261904, 0.39285713, 0.66071427, 0.875)
@@ -40,6 +43,14 @@ charge_amplifier_per_lap = 2.055
 max_charge_amplifier = 6.72
 launch_duration = 0.5
 debug_flight_state = true
+
+[node name="ChargeAudioController" type="AudioStreamPlayer" parent="." unique_id=219225436]
+stream = ExtResource("charge_audio_stream")
+script = ExtResource("charge_audio_script")
+
+[node name="LaunchAudio" type="AudioStreamPlayer" parent="." unique_id=1431344868]
+stream = ExtResource("launch_audio_stream")
+volume_db = -12.0
 
 [node name="FacingController" type="Node" parent="." unique_id=882373828]
 script = ExtResource("3_o1dwe")

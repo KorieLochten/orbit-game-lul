@@ -2,9 +2,11 @@
 class_name Player
 extends OrbitalBody
 
-signal died(cause: StringName, impact_velocity: Vector2)
+signal died(impact_velocity: Vector2)
 
 @onready var flight_controller: FlightController = $FlightController
+@onready var charge_audio_controller: ChargeAudioController = $ChargeAudioController
+@onready var _launch_audio: AudioStreamPlayer = $LaunchAudio
 @onready var visual_controller: VisualController = $VisualController
 @onready var _collision_shape: CollisionShape2D = $CollisionShape2D
 
@@ -16,12 +18,15 @@ func _ready() -> void:
 		return
 
 	flight_controller.setup(self, well_controller, orbit_controller)
+	charge_audio_controller.setup(self, flight_controller)
 	visual_controller.setup(self, flight_controller)
 	flight_controller.flight_state_updated.connect(visual_controller._on_flight_state_updated)
+	flight_controller.flight_state_updated.connect(_on_flight_state_updated)
 	visual_controller._on_flight_state_updated(flight_controller.flight_state)
 
 func reset_for_level(spawn_transform: Transform2D) -> void:
 	super.reset_for_level(spawn_transform)
+	_launch_audio.stop()
 	flight_controller.reset()
 	if is_dead:
 		is_dead = false
@@ -29,17 +34,29 @@ func reset_for_level(spawn_transform: Transform2D) -> void:
 		show()
 		set_physics_process(true)
 
-func die(cause: StringName = &"hazard", impact_velocity: Vector2 = Vector2.ZERO) -> void:
+func die(impact_velocity: Vector2 = Vector2.ZERO) -> void:
 	if is_dead:
 		return
 	if impact_velocity.is_zero_approx():
 		impact_velocity = velocity
 	is_dead = true
 	velocity = Vector2.ZERO
+	_launch_audio.stop()
 	set_physics_process(false)
 	_collision_shape.set_deferred("disabled", true)
 	hide()
-	died.emit(cause, impact_velocity)
+	died.emit(impact_velocity)
+
+func _on_flight_state_updated(state: FlightController.FlightState) -> void:
+	if state == FlightController.FlightState.LIFT_OFF and not is_dead:
+		_launch_audio.play()
+
+func set_orbit_direction(direction: float) -> void:
+	if not is_dead:
+		flight_controller.set_orbit_direction(direction)
+
+func reverse_orbit_direction() -> void:
+	set_orbit_direction(-current_direction)
 
 func _physics_process(delta: float) -> void:
 	var incoming_velocity := velocity
@@ -49,10 +66,14 @@ func _physics_process(delta: float) -> void:
 	for index in get_slide_collision_count():
 		var asteroid := get_slide_collision(index).get_collider() as BeltObject
 		if asteroid != null:
-			die(asteroid.object_id, incoming_velocity)
+			die(incoming_velocity)
 			return
 
 func _update_orbit(delta: float) -> void:
+	if Input.is_action_just_pressed("orbit_left"):
+		set_orbit_direction(-1.0)
+	elif Input.is_action_just_pressed("orbit_right"):
+		set_orbit_direction(1.0)
 	flight_controller.update_flight(
 		Input.is_action_pressed("thrust"),
 		Input.is_action_just_released("thrust"),

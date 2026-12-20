@@ -2,6 +2,13 @@ class_name OrbitWorld
 extends Node2D
 
 const FRAGMENT_SCENE: PackedScene = preload("res://player/effects/orbital_fragment.tscn")
+const EXPLOSION_SFX: AudioStream = preload("res://shared/audio/explosion.wav")
+const MUSIC_TRACK: AudioStream = preload("res://shared/audio/horrible_song_man.wav")
+
+signal level_sequence_finished(level: OrbitLevel)
+
+@export_group("Orbit preview")
+@export_range(100.0, 10000.0, 100.0, "or_greater") var nearby_well_range: float = 4000.0
 
 @export_group("Death")
 
@@ -10,19 +17,26 @@ const FRAGMENT_SCENE: PackedScene = preload("res://player/effects/orbital_fragme
 @export_range(0.0, 1000.0, 10.0, "or_greater") var fragment_burst_speed: float = 220.0
 
 @export_range(0.0, 20.0, 0.1, "or_greater") var fragment_spin_speed: float = 3.0
+@export_range(1, 10, 1) var max_death_bodies: int = 3
+
+@export_group("Audio")
+@export_range(-40.0, 0.0, 1.0) var music_volume_db: float = -6.0
 
 @onready var _player: Player = $Player
-@onready var _level: Node2D = $Level
+@onready var _levels: Node2D = $Levels
+@onready var _current_level: OrbitLevel = $Levels/Level
+@onready var _initial_spawner: PlayerSpawner = $Levels/Level/PlayerSpawner
 @onready var _camera_controller: CameraController = $CameraController
+@onready var _indicator_manager: IndicatorManager = $Indicators
 @onready var _death_overlay: ColorRect = $DeathFeedback/Overlay
 @onready var _death_label: Label = $DeathFeedback/Overlay/Label
 @onready var _fragments: Node2D = $Fragments
 
 var cached_wells = null
-var _player_spawner: PlayerSpawner
+var _sequence_finished: bool = false
 
 func _ready() -> void:
-	_setup_orbital_bodies()
+	_setup_orbital_bodies(_current_level)
 	var flight: FlightController = _player.flight_controller
 
 	flight.flight_state_updated.connect(
@@ -31,51 +45,96 @@ func _ready() -> void:
 	_player.orbit_controller.orbit_changed.connect(
 		_camera_controller.on_orbit_changed
 	)
+	_player.orbit_controller.orbit_changed.connect(_on_orbit_changed)
 
 	_camera_controller.on_flight_state_updated(flight.flight_state)
-	_camera_controller.setup(_player)
+	_camera_controller.setup(_player, self)
 	_player.died.connect(_on_player_died)
-	var spawners: Array[PlayerSpawner] = _get_player_spawners(_level)
-	assert(spawners.size() == 1, "A level needs exactly one PlayerSpawner.")
-	_player_spawner = spawners[0]
-	_player_spawner.spawn(_player)
+	_initial_spawner.spawn(_player)
+	_indicator_manager.setup(self, _player)
+	Sound.play_music(MUSIC_TRACK, music_volume_db)
+
+func _exit_tree() -> void:
+	if is_instance_valid(Sound):
+		Sound.stop_music()
+
+func _input(event: InputEvent) -> void:
+	var key := event as InputEventKey
+	if key != null and key.is_action_pressed("reset") and not key.echo:
+		_player.die()
+		get_viewport().set_input_as_handled()
+
+func _process(_delta: float) -> void:
+	for death_body in _fragments.get_children():
+		if death_body.get_child_count() == 0:
+			death_body.queue_free()
 
 func get_player() -> Player:
 	return _player
 
-func get_current_level() -> Node2D:
-	return _level
+func get_current_level() -> OrbitLevel:
+	return _current_level
 
 func get_gravity_wells() -> Array[GravityWell]:
 	if cached_wells != null:
 		return cached_wells
 	var wells: Array[GravityWell] = []
-	for node in get_tree().get_nodes_in_group("gravity_wells"):
-		var well := node as GravityWell
-		if is_instance_valid(well) and not well.is_queued_for_deletion() and _level.is_ancestor_of(well):
-			wells.append(well)
+	for level in _levels.get_children():
+		if level is OrbitLevel:
+			wells.append_array(level.get_gravity_wells())
 	cached_wells = wells
 	return wells
 
-func _get_player_spawners(level: Node2D) -> Array[PlayerSpawner]:
-	var spawners: Array[PlayerSpawner] = []
-	for node in level.find_children("*", "", true, false):
-		if node is PlayerSpawner:
-			spawners.append(node)
-	return spawners
+func get_nearby_wells(body: Player, current_well: GravityWell, max_distance: float) -> Array[GravityWell]:
+	var nearby: Array[GravityWell] = []
+	for well in get_gravity_wells():
+		if well == current_well or not is_instance_valid(well):
+			continue
+		if not body.well_controller.can_affect_body(well):
+			continue
+		if current_well.global_position.distance_to(well.global_position) <= max_distance:
+			nearby.append(well)
+	return nearby
 
-func _on_player_died(cause: StringName, impact_velocity: Vector2) -> void:
+func _on_orbit_changed(_previous_well: GravityWell, well: GravityWell) -> void:
+	if _sequence_finished or not is_instance_valid(well) or not well.end_orbit:
+		return
+	if not _current_level.is_ancestor_of(well):
+		return
+	if _current_level.next_level_scene == null:
+		_sequence_finished = true
+		level_sequence_finished.emit(_current_level)
+		return
+	var next_level := _current_level.next_level_scene.instantiate() as OrbitLevel
+	if next_level == null:
+		push_error("The next level scene must have an OrbitLevel root.")
+		return
+	_levels.add_child(next_level)
+	next_level.place_after(well.global_position)
+	cached_wells = null
+	_setup_orbital_bodies(next_level)
+	_current_level = next_level
+
+func _on_player_died(impact_velocity: Vector2) -> void:
 	_spawn_fragments(impact_velocity)
-	_death_label.text = "DESTROYED\n%s" % cause
+	Sound.play_sfx(EXPLOSION_SFX)
+	_death_label.text = "DESTROYED"
 	_death_overlay.show()
 	_camera_controller.shake(18.0)
 	await get_tree().create_timer(respawn_delay).timeout
-	if not is_instance_valid(_player) or not is_instance_valid(_player_spawner):
+	if not is_instance_valid(_player) or not is_instance_valid(_initial_spawner):
 		return
-	_player_spawner.spawn(_player)
+	_initial_spawner.spawn(_player)
 	_death_overlay.hide()
 
 func _spawn_fragments(impact_velocity: Vector2) -> void:
+	while _fragments.get_child_count() >= max_death_bodies:
+		var oldest: Node = _fragments.get_child(0)
+		_fragments.remove_child(oldest)
+		oldest.queue_free()
+	var death_body := Node2D.new()
+	death_body.name = "DeathBody"
+	_fragments.add_child(death_body)
 	var visual := _player.visual_controller
 	var count := visual.sprite_segments.size()
 	for index in count:
@@ -95,7 +154,7 @@ func _spawn_fragments(impact_velocity: Vector2) -> void:
 		fragment.gravity_layer = _player.gravity_layer
 		fragment.orbit_path_offset = _player.orbit_path_offset
 		fragment.angular_velocity = randf_range(-fragment_spin_speed, fragment_spin_speed)
-		_fragments.add_child(fragment)
+		death_body.add_child(fragment)
 		fragment.global_position = center
 		fragment.setup(self)
 
@@ -106,12 +165,12 @@ func _spawn_fragments(impact_velocity: Vector2) -> void:
 		image.material = source.material if source.material != null else visual.material
 		fragment.set_visual(image)
 
-func _setup_orbital_bodies() -> void:
+func _setup_orbital_bodies(level: OrbitLevel) -> void:
 	for node in get_tree().get_nodes_in_group("orbital_bodies"):
 		var body := node as OrbitalBody
 		
 		if body == null or body.is_queued_for_deletion():
 			continue
 			
-		if body == _player or _level.is_ancestor_of(body):
+		if body == _player or level.is_ancestor_of(body):
 			body.setup(self)

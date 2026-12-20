@@ -79,11 +79,35 @@ func update_flight(is_thrusting: bool, thrust_just_released: bool, delta: float)
 func is_following_orbit() -> bool:
 	return is_instance_valid(active_well) and flight_state in [FlightState.ORBITING, FlightState.CHARGING]
 
+func get_charge_fraction() -> float:
+	if flight_state != FlightState.CHARGING or max_charge_amplifier <= 1.0:
+		return 0.0
+	return (get_charge_amplifier() - 1.0) / (max_charge_amplifier - 1.0)
+
+func get_charge_amplifier() -> float:
+	if not is_instance_valid(active_well) or not is_instance_valid(_body):
+		return 1.0
+	var orbit_length: float = active_well.get_orbit_length(_body.orbit_path_offset)
+	if orbit_length <= 0.0:
+		return 1.0
+	var laps_charged: float = maxf(_charged_distance, 0.0) / orbit_length
+	return minf(1.0 + charge_amplifier_per_lap * laps_charged, max_charge_amplifier)
+
+func set_orbit_direction(direction: float) -> void:
+	if flight_state != FlightState.ORBITING or not is_instance_valid(active_well) or is_zero_approx(direction):
+		return
+	var next_direction: float = -1.0 if direction < 0.0 else 1.0
+	if _body.current_direction == next_direction:
+		return
+	_body.current_direction = next_direction
+	_charged_distance = 0.0
+	_orbit_controller.target_speed = active_well.base_orbit_speed
+
 func record_orbit_travel(forward_distance: float) -> void:
 	if flight_state != FlightState.CHARGING or not is_instance_valid(active_well):
 		return
 	if active_well.get_distance_to_orbit(_body.global_position, _body.orbit_path_offset) <= _orbit_controller.settle_path_tolerance:
-		_charged_distance += forward_distance
+		_charged_distance = maxf(_charged_distance + forward_distance, 0.0)
 
 func on_orbit_candidate_changed(previous_well: GravityWell, well: GravityWell) -> void:
 	if flight_state == FlightState.LIFT_OFF:
@@ -164,9 +188,7 @@ func _begin_charging() -> void:
 	_change_flight_state(FlightState.CHARGING)
 
 func _update_charging() -> void:
-	var laps_charged: float = maxf(_charged_distance, 0.0) / active_well.get_orbit_length(_body.orbit_path_offset)
-	var charge_amplifier: float = minf(1.0 + charge_amplifier_per_lap * laps_charged, max_charge_amplifier)
-	_orbit_controller.target_speed = _charge_base_orbit_speed * charge_amplifier
+	_orbit_controller.target_speed = _charge_base_orbit_speed * get_charge_amplifier()
 
 func _release_orbit() -> void:
 	launched_from = active_well

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cm37iq7v5mss"
-path="res://.godot/imported/itslefthand.png-65836b9079605fb80a9ec1316586776b.ctex"
+uid="uid://cy3vg4x23sjko"
+path="res://.godot/imported/m.png-d641ed1d988ce1e57ac45ec65d363c02.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://levels/juggler/itslefthand.png"
-dest_files=["res://.godot/imported/itslefthand.png-65836b9079605fb80a9ec1316586776b.ctex"]
+source_file="res://shared/art/handwritten_digits/m.png"
+dest_files=["res://.godot/imported/m.png-d641ed1d988ce1e57ac45ec65d363c02.ctex"]
 
 [params]
 

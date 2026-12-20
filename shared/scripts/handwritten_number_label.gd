@@ -14,6 +14,7 @@ const DIGITS = [
 	preload("res://shared/art/handwritten_digits/8.png"),
 	preload("res://shared/art/handwritten_digits/9.png"),
 ]
+const METERS_GLYPH: Texture2D = preload("res://shared/art/handwritten_digits/m.png")
 const INK_SHADER: Shader = preload("res://shared/art/handwritten_digits/digit_ink.gdshader")
 const GLYPH_SIZE := 48.0
 const DIGIT_ADVANCE := 34.0
@@ -47,9 +48,9 @@ func _layout_glyphs() -> void:
 		if character == ".":
 			_dots.append(cursor + DOT_ADVANCE * 0.5)
 			cursor += DOT_ADVANCE
-		elif character.is_valid_int():
+		elif character.is_valid_int() or character == "m":
 			var glyph := _get_glyph(glyph_count)
-			glyph.texture = DIGITS[character.to_int()]
+			glyph.texture = METERS_GLYPH if character == "m" else DIGITS[character.to_int()]
 			glyph.position = Vector2(cursor + GLYPH_SIZE * 0.5, 0.0)
 			glyph.scale = Vector2.ONE * (GLYPH_SIZE / 32.0)
 			glyph.visible = true

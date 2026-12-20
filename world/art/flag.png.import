@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dapdjke6xrwxt"
-path="res://.godot/imported/sun.png-5363934d7da133d1eb458972b90b2de4.ctex"
+uid="uid://blhqradfhf332"
+path="res://.godot/imported/flag.png-b75982a0c36262eaff3d1a53d638a94e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://levels/tutorial/sun.png"
-dest_files=["res://.godot/imported/sun.png-5363934d7da133d1eb458972b90b2de4.ctex"]
+source_file="res://world/art/flag.png"
+dest_files=["res://.godot/imported/flag.png-b75982a0c36262eaff3d1a53d638a94e.ctex"]
 
 [params]
 

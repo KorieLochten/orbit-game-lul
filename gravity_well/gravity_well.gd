@@ -148,6 +148,12 @@ func get_source_velocity() -> Vector2:
 func get_attraction_reach() -> float:
 	return attraction_range * maxf(global_transform.x.length(), 0.001)
 
+func get_focus_bounds(path_offset: float = 0.0) -> Rect2:
+	if has_orbit_path(path_offset):
+		return orbit_path.get_world_bounds(path_offset).expand(global_position)
+	var reach: float = get_attraction_reach()
+	return Rect2(global_position - Vector2.ONE * reach, Vector2.ONE * reach * 2.0)
+
 func has_boost() -> bool:
 	return boost_multiplier > 0.0 and (not is_equal_approx(boost_multiplier, 1.0) or not boost_direction.is_zero_approx())
 
@@ -272,12 +278,18 @@ func _draw() -> void:
 		return
 	for outline in _attraction_outlines:
 		draw_polyline(outline, Color(tint, 0.5), 1.0, true)
-	if debug_show_orbit_bounds and has_orbit_path(debug_bounds_path_offset):
-		_draw_world_bounds(orbit_path.get_world_bounds(debug_bounds_path_offset), Color(0.1, 1.0, 0.85, 0.95))
+	if debug_show_orbit_bounds:
+		if has_orbit_path(debug_bounds_path_offset):
+			_draw_world_bounds(orbit_path.get_world_bounds(debug_bounds_path_offset), Color(0.1, 1.0, 0.85, 0.95))
+		else:
+			_draw_world_bounds(_get_attraction_outline_world_bounds(), Color(0.1, 1.0, 0.85, 0.95))
 	if debug_show_attraction_bounds:
 		_draw_world_bounds(_get_attraction_outline_world_bounds(), Color(1.0, 0.65, 0.1, 0.95))
 
 func _get_attraction_outline_world_bounds() -> Rect2:
+	if not has_orbit_path():
+		var reach: float = get_attraction_reach()
+		return Rect2(global_position - Vector2.ONE * reach, Vector2.ONE * reach * 2.0)
 	var bounds := Rect2()
 	var has_point := false
 	for outline in _attraction_outlines:

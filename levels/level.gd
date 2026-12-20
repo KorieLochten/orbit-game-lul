@@ -1,11 +1,12 @@
 class_name OrbitLevel
 extends Node2D
 
-@onready var _player_spawn: Marker2D = $PlayerSpawn
+@export var next_level_scene: PackedScene
 
-func get_spawn_transform() -> Transform2D:
-	return _player_spawn.global_transform
+@export var offset_from_previous_end: Vector2 = Vector2.ZERO
 
+func place_after(previous_end_position: Vector2) -> void:
+	global_position = previous_end_position + offset_from_previous_end
 
 func get_gravity_wells() -> Array[GravityWell]:
 	var wells: Array[GravityWell] = []

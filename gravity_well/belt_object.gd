@@ -1,3 +1,4 @@
+@tool
 class_name BeltObject
 extends StaticBody2D
 

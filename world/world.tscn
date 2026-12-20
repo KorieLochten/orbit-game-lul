@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://c0a1w86ow0i5u" path="res://levels/level_01.tscn" id="2_level"]
 [ext_resource type="Shader" uid="uid://srd4npc8ocyg" path="res://world/space.gdshader" id="2_space"]
 [ext_resource type="Script" uid="uid://bfpabcn5oghx1" path="res://world/world.gd" id="3_orbit_world"]
+[ext_resource type="Script" path="res://world/indicator_manager.gd" id="4_indicator_manager"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_h5o24"]
 shader = ExtResource("2_space")
@@ -28,6 +29,10 @@ script = ExtResource("3_orbit_world")
 script = ExtResource("2_camera")
 orbit_padding = 250.0
 charging_shake_intensity = 4.0
+
+[node name="Indicators" type="CanvasLayer" parent="."]
+layer = 5
+script = ExtResource("4_indicator_manager")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1584479402]
 layer = -1
@@ -79,7 +84,9 @@ position = Vector2(-1478, 349)
 [node name="Fragments" type="Node2D" parent="."]
 z_index = 100
 
-[node name="Level" parent="." unique_id=2099284221 instance=ExtResource("2_level")]
+[node name="Levels" type="Node2D" parent="."]
+
+[node name="Level" parent="Levels" unique_id=2099284221 instance=ExtResource("2_level")]
 position = Vector2(12, -13)
 
 [editable path="Player"]
