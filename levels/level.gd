@@ -5,6 +5,8 @@ extends Node2D
 
 @export var offset_from_previous_end: Vector2 = Vector2.ZERO
 
+@export var last_level: bool = false
+
 func place_after(previous_end_position: Vector2) -> void:
 	global_position = previous_end_position + offset_from_previous_end
 

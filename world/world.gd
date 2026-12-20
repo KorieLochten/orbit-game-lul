@@ -29,11 +29,15 @@ signal level_sequence_finished(level: OrbitLevel)
 @onready var _camera_controller: CameraController = $CameraController
 @onready var _indicator_manager: IndicatorManager = $Indicators
 @onready var _death_overlay: ColorRect = $DeathFeedback/Overlay
+@onready var _victory_overlay: ColorRect = $Victory/ColorRect
 @onready var _death_label: Label = $DeathFeedback/Overlay/Label
 @onready var _fragments: Node2D = $Fragments
 
 var cached_wells = null
 var _sequence_finished: bool = false
+
+var current_level: OrbitLevel
+var previous_level: OrbitLevel
 
 func _ready() -> void:
 	_setup_orbital_bodies(_current_level)
@@ -109,6 +113,20 @@ func _on_orbit_changed(_previous_well: GravityWell, well: GravityWell) -> void:
 	if next_level == null:
 		push_error("The next level scene must have an OrbitLevel root.")
 		return
+	
+	var _previous_level
+	if not current_level:
+		current_level = next_level
+	else:
+		_previous_level = current_level
+		if current_level.last_level:
+			_victory_overlay.show()
+			return
+		
+	if _previous_level and previous_level:
+		previous_level.queue_free()
+		previous_level = _previous_level
+		
 	_levels.add_child(next_level)
 	next_level.place_after(well.global_position)
 	cached_wells = null

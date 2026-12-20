@@ -7,6 +7,9 @@
 [ext_resource type="Script" uid="uid://bfpabcn5oghx1" path="res://world/world.gd" id="3_orbit_world"]
 [ext_resource type="Script" uid="uid://2y1nvaqh675j" path="res://world/indicator_manager.gd" id="4_indicator_manager"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_fn3g3"]
+font_size = 144
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_h5o24"]
 shader = ExtResource("2_space")
 shader_parameter/background_color = Color(0.02, 0.04, 0.12, 1)
@@ -33,6 +36,33 @@ charging_shake_intensity = 4.0
 [node name="Indicators" type="CanvasLayer" parent="." unique_id=1965602471]
 layer = 5
 script = ExtResource("4_indicator_manager")
+
+[node name="Victory" type="CanvasLayer" parent="." unique_id=1210443530]
+
+[node name="ColorRect" type="ColorRect" parent="Victory" unique_id=39119507]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.07450981, 0.019607844, 0.22745098, 0.61960787)
+
+[node name="CenterContainer" type="CenterContainer" parent="Victory/ColorRect" unique_id=1924270197]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Victory/ColorRect/CenterContainer" unique_id=990702493]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Victory/ColorRect/CenterContainer/VBoxContainer" unique_id=162588064]
+layout_mode = 2
+text = "You Did It!"
+label_settings = SubResource("LabelSettings_fn3g3")
 
 [node name="SpaceBackground" type="CanvasLayer" parent="." unique_id=1584479402]
 layer = -1
