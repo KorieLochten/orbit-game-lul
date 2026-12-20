@@ -5,6 +5,21 @@
 [ext_resource type="PackedScene" uid="uid://c0a1w86ow0i5u" path="res://levels/level_01.tscn" id="2_level"]
 [ext_resource type="Script" uid="uid://bfpabcn5oghx1" path="res://world/world.gd" id="3_orbit_world"]
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h5o24"]
+shader = ExtResource("2_h5o24")
+shader_parameter/background_color = Color(0.02, 0.04, 0.12, 1)
+shader_parameter/aspect_ratio = 1.0
+shader_parameter/density = 0.27439999305768
+shader_parameter/layer_parascale = 4
+shader_parameter/star_speed = Vector2(0, 0)
+shader_parameter/star_wave = Vector2(0, 0)
+shader_parameter/star_size = 3.0
+shader_parameter/star_rotate_speed = 0.5
+shader_parameter/twinkle_effect = 0.6
+shader_parameter/twinkle_speed = 0.3
+shader_parameter/pixelate_enabled = false
+shader_parameter/pixelate_count = 1000.0
+
 [node name="World" type="Node2D" unique_id=217423258]
 script = ExtResource("3_orbit_world")
 
