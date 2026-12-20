@@ -16,7 +16,7 @@ func setup(player: Player):
 	if _player_spawner:
 		_player_spawner.spawn(player);
 	elif player.init_well:
-		var well = player.init_wellQ
+		var well = player.init_well
 		if well:
 			var well_position = well.global_position + Vector2.RIGHT * well.orbit_path.get_bounding_radius()
 			var well_transform : Transform2D = well.global_transform
