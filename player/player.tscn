@@ -1,16 +1,16 @@
 [gd_scene format=3 uid="uid://b2xt4etrqpkdx"]
 
 [ext_resource type="Script" uid="uid://bqm4brc366aav" path="res://player/player.gd" id="1_4cq66"]
-[ext_resource type="Texture2D" uid="uid://qs528125a8gv" path="res://player/art/dish_stem.png" id="2_78o8j"]
+[ext_resource type="Texture2D" uid="uid://dmo6xckopqi68" path="res://player/art/dish_stem.png" id="2_78o8j"]
 [ext_resource type="Script" uid="uid://c0a76v740pmvl" path="res://player/flight_controller.gd" id="2_pmrbh"]
 [ext_resource type="Script" uid="uid://wua68aavgdgl" path="res://player/facing_controller.gd" id="3_o1dwe"]
-[ext_resource type="Texture2D" uid="uid://c3dga4g76i6dn" path="res://player/art/full_body.png" id="3_xpsff"]
+[ext_resource type="Texture2D" uid="uid://d3ovvaxd6ayp5" path="res://player/art/full_body.png" id="3_xpsff"]
 [ext_resource type="Material" uid="uid://cf5b3y6i5ys4a" path="res://player/art/materials/satellite_material.tres" id="4_2ieo8"]
 [ext_resource type="Script" uid="uid://cobv3fs62cw5x" path="res://player/visual_controller.gd" id="4_8t03j"]
-[ext_resource type="Texture2D" uid="uid://bebw3ip62dtym" path="res://player/art/dish.png" id="4_pb2vj"]
-[ext_resource type="Texture2D" uid="uid://qb71tgrygmqa" path="res://player/art/panel_left.png" id="5_78o8j"]
-[ext_resource type="Texture2D" uid="uid://drumfg7o234q2" path="res://player/art/panel_right.png" id="6_xpsff"]
-[ext_resource type="Texture2D" uid="uid://b3nyruxnl780q" path="res://player/art/thruster.png" id="7_pb2vj"]
+[ext_resource type="Texture2D" uid="uid://dxgbvdx0l5j2b" path="res://player/art/dish.png" id="4_pb2vj"]
+[ext_resource type="Texture2D" uid="uid://nvabetxugx6i" path="res://player/art/panel_left.png" id="5_78o8j"]
+[ext_resource type="Texture2D" uid="uid://dhsjqgmh38se3" path="res://player/art/panel_right.png" id="6_xpsff"]
+[ext_resource type="Texture2D" uid="uid://cdeqd3itpiseq" path="res://player/art/thruster.png" id="7_pb2vj"]
 [ext_resource type="Script" uid="uid://c6l6qj72js8pc" path="res://shared/scripts/orbit_controller.gd" id="8_orbit_controller"]
 [ext_resource type="Script" uid="uid://drey1oouapa31" path="res://shared/scripts/well_controller.gd" id="9_well_controller"]
 [ext_resource type="Script" uid="uid://0rfcs3wxc2je" path="res://player/charge_audio_controller.gd" id="charge_audio_script"]
@@ -89,13 +89,13 @@ offset = Vector2(1300, -500)
 
 [node name="Thruster" type="Sprite2D" parent="VisualController" unique_id=2090747580]
 use_parent_material = true
-position = Vector2(0, 1240)
+position = Vector2(0, 1100)
 texture = ExtResource("7_pb2vj")
 
 [node name="Smoke" type="CPUParticles2D" parent="VisualController" unique_id=1841118198]
 unique_name_in_owner = true
 show_behind_parent = true
-position = Vector2(0, 2000)
+position = Vector2(0, 1600)
 scale = Vector2(39.99999, 39.99999)
 emitting = false
 amount = 80
@@ -112,7 +112,7 @@ color = Color(0.80859375, 0.80859375, 0.80859375, 1)
 [node name="Fire" type="CPUParticles2D" parent="VisualController" unique_id=622964441]
 unique_name_in_owner = true
 show_behind_parent = true
-position = Vector2(0, 1700)
+position = Vector2(0, 1560)
 scale = Vector2(39.99998, 39.99998)
 emitting = false
 amount = 500

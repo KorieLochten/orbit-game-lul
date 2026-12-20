@@ -1,0 +1,110 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/tutorial/tutorial.gd" id="1_script"]
+[ext_resource type="Material" path="res://player/art/materials/satellite_material.tres" id="2_material"]
+[ext_resource type="Texture2D" path="res://player/art/dish_stem.png" id="3_stem"]
+[ext_resource type="Texture2D" path="res://player/art/dish.png" id="4_dish"]
+[ext_resource type="Texture2D" path="res://player/art/panel_left.png" id="5_left"]
+[ext_resource type="Texture2D" path="res://player/art/panel_right.png" id="6_right"]
+[ext_resource type="Texture2D" path="res://player/art/thruster.png" id="7_thruster"]
+[ext_resource type="Texture2D" path="res://player/art/full_body.png" id="8_body"]
+[ext_resource type="Texture2D" path="res://levels/tutorial/earth.png" id="9_earth"]
+[ext_resource type="Texture2D" path="res://levels/tutorial/sun.png" id="10_sun"]
+[ext_resource type="Texture2D" path="res://levels/tutorial/planetbase.png" id="11_neptune"]
+[ext_resource type="Texture2D" path="res://levels/tutorial/spring.png" id="12_spring"]
+
+[node name="Tutorial" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Background" type="Node2D" parent="."]
+z_index = -10
+
+[node name="Backdrop" type="Polygon2D" parent="Background"]
+color = Color(0.87, 0.9, 0.95, 1)
+polygon = PackedVector2Array(0, 0, 1280, 0, 1280, 720, 0, 720)
+
+[node name="Spring" type="Sprite2D" parent="Background"]
+position = Vector2(130, 625)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("12_spring")
+
+[node name="Door" type="Polygon2D" parent="Background"]
+position = Vector2(1140, 500)
+color = Color(0.3, 0.42, 0.58, 1)
+polygon = PackedVector2Array(0, 0, 110, 0, 110, 130, 0, 130)
+
+[node name="Ship" type="Node2D" parent="."]
+z_index = 5
+material = ExtResource("2_material")
+position = Vector2(130, 555)
+scale = Vector2(0.025, 0.025)
+
+[node name="DishStem" type="Sprite2D" parent="Ship"]
+use_parent_material = true
+position = Vector2(0, -1160.221)
+texture = ExtResource("3_stem")
+
+[node name="Dish" type="Sprite2D" parent="Ship"]
+use_parent_material = true
+position = Vector2(1.02, -1360)
+texture = ExtResource("4_dish")
+offset = Vector2(289.905, -256.2)
+
+[node name="PanelLeft" type="Sprite2D" parent="Ship"]
+use_parent_material = true
+texture = ExtResource("5_left")
+offset = Vector2(-1300, 250)
+
+[node name="PanelRight" type="Sprite2D" parent="Ship"]
+use_parent_material = true
+texture = ExtResource("6_right")
+offset = Vector2(1300, -500)
+
+[node name="Thruster" type="Sprite2D" parent="Ship"]
+use_parent_material = true
+position = Vector2(0, 1100)
+texture = ExtResource("7_thruster")
+
+[node name="Body" type="Sprite2D" parent="Ship"]
+use_parent_material = true
+texture = ExtResource("8_body")
+
+[node name="Earth" type="Node2D" parent="."]
+position = Vector2(360, 365)
+scale = Vector2(0.5, 0.5)
+
+[node name="Art" type="Sprite2D" parent="Earth"]
+texture = ExtResource("9_earth")
+
+[node name="OrbitAnchor" type="RemoteTransform2D" parent="Earth"]
+position = Vector2(280, 0)
+
+[node name="Sun" type="Node2D" parent="."]
+position = Vector2(870, 345)
+scale = Vector2(0.5, 0.5)
+
+[node name="Art" type="Sprite2D" parent="Sun"]
+texture = ExtResource("10_sun")
+
+[node name="Neptune" type="Node2D" parent="Sun"]
+position = Vector2(280, 0)
+
+[node name="Art" type="Sprite2D" parent="Sun/Neptune"]
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("11_neptune")
+
+[node name="OrbitAnchor" type="RemoteTransform2D" parent="Sun/Neptune"]
+position = Vector2(160, 0)
+
+[node name="Captions" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="Label" type="Label" parent="Captions"]
+offset_left = 100.0
+offset_top = 20.0
+offset_right = 1180.0
+offset_bottom = 125.0
+theme_override_colors/font_color = Color(0.06, 0.09, 0.14, 1)
+theme_override_font_sizes/font_size = 30
+horizontal_alignment = 1
+vertical_alignment = 1

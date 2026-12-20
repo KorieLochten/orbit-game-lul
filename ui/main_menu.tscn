@@ -1,6 +1,26 @@
 [gd_scene format=3 uid="uid://dkh1kjrt0jc4p"]
 
+[ext_resource type="Script" uid="uid://dn35td0svlm3l" path="res://ui/main_menu.gd" id="1_0dkrt"]
 [ext_resource type="PackedScene" uid="uid://b2xt4etrqpkdx" path="res://player/player.tscn" id="1_oa53l"]
+[ext_resource type="PackedScene" path="res://levels/tutorial/tutorial.tscn" id="2_wk0pr"]
+[ext_resource type="Shader" uid="uid://srd4npc8ocyg" path="res://world/space.gdshader" id="4_rmr83"]
+
+[sub_resource type="Theme" id="Theme_rmr83"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8uxxo"]
+shader = ExtResource("4_rmr83")
+shader_parameter/background_color = Color(0.02, 0.04, 0.12, 1)
+shader_parameter/aspect_ratio = 1.0
+shader_parameter/density = 0.27439999305768
+shader_parameter/layer_parascale = 4
+shader_parameter/star_speed = Vector2(0, 0)
+shader_parameter/star_wave = Vector2(0, 0)
+shader_parameter/star_size = 3.0
+shader_parameter/star_rotate_speed = 0.5
+shader_parameter/twinkle_effect = 0.6
+shader_parameter/twinkle_speed = 0.3
+shader_parameter/pixelate_enabled = false
+shader_parameter/pixelate_count = 1000.0
 
 [node name="MainMenu" type="Control" unique_id=1623942865]
 layout_mode = 3
@@ -9,6 +29,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_0dkrt")
+game = ExtResource("2_wk0pr")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1116997637]
 layout_mode = 1
@@ -46,18 +68,37 @@ theme_override_constants/margin_top = 120
 theme_override_constants/margin_right = 60
 theme_override_constants/margin_bottom = 120
 
-[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/MarginContainer/VBoxContainer/MarginContainer2" unique_id=255358307]
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/MarginContainer/VBoxContainer/MarginContainer2" unique_id=1265803834]
 layout_mode = 2
 
-[node name="Button" type="Button" parent="HBoxContainer/MarginContainer/VBoxContainer/MarginContainer2/HBoxContainer" unique_id=817264799]
+[node name="MarginContainer2" type="MarginContainer" parent="HBoxContainer/MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer" unique_id=1478017813]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer" unique_id=255358307]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PlayButton" type="Button" parent="HBoxContainer/MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer/HBoxContainer" unique_id=817264799]
 layout_mode = 2
 size_flags_horizontal = 3
+theme = SubResource("Theme_rmr83")
 text = "PLAY"
 
-[node name="Button2" type="Button" parent="HBoxContainer/MarginContainer/VBoxContainer/MarginContainer2/HBoxContainer" unique_id=653560335]
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer/HBoxContainer" unique_id=224173969]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ExitButton" type="Button" parent="HBoxContainer/MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer/HBoxContainer" unique_id=653560335]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "EXIT"
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer" unique_id=97139850]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.5
 
 [node name="MarginContainer2" type="MarginContainer" parent="HBoxContainer" unique_id=116563003]
 layout_mode = 2
@@ -71,6 +112,7 @@ layout_mode = 2
 size_flags_vertical = 3
 
 [node name="CenterContainer" type="CenterContainer" parent="HBoxContainer/MarginContainer2/VBoxContainer/MarginContainer" unique_id=567914480]
+visible = false
 layout_mode = 2
 
 [node name="Button" type="Button" parent="HBoxContainer/MarginContainer2/VBoxContainer/MarginContainer/CenterContainer" unique_id=1460383653]
@@ -88,3 +130,21 @@ position = Vector2(222, 152)
 rotation = 0.65449846
 scale = Vector2(2, 2)
 initial_velocity = Vector2(0, 0)
+
+[node name="SpaceBackground" type="CanvasLayer" parent="." unique_id=557693108]
+layer = -1
+
+[node name="ColorRect" type="ColorRect" parent="SpaceBackground" unique_id=579769983]
+material = SubResource("ShaderMaterial_8uxxo")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.003921569, 0.003921569, 0.003921569, 1)
+
+[connection signal="pressed" from="HBoxContainer/MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer/HBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="HBoxContainer/MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer/HBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]
+
+[editable path="HBoxContainer/MarginContainer2/VBoxContainer/MarginContainer2/Player"]

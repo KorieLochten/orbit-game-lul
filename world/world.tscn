@@ -34,16 +34,17 @@ charging_shake_intensity = 4.0
 layer = 5
 script = ExtResource("4_indicator_manager")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1584479402]
+[node name="SpaceBackground" type="CanvasLayer" parent="." unique_id=1584479402]
 layer = -1
 
-[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1680478084]
+[node name="ColorRect" type="ColorRect" parent="SpaceBackground" unique_id=1680478084]
 material = SubResource("ShaderMaterial_h5o24")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 color = Color(0.003921569, 0.003921569, 0.003921569, 1)
 
 [node name="DeathFeedback" type="CanvasLayer" parent="."]
