@@ -14,7 +14,6 @@ extends Node
 var _angular_velocity: float = 0.0
 var _spin_direction: float = 1.0
 
-
 func reset() -> void:
 	_angular_velocity = 0.0
 	_spin_direction = 1.0

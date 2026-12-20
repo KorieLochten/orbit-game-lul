@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bvieaa10u40w8" path="res://entities/celestial_body/celestial_body.gd" id="1_xg7jo"]
 [ext_resource type="Script" uid="uid://c6l6qj72js8pc" path="res://shared/scripts/orbit_controller.gd" id="2_q57ts"]
+[ext_resource type="Script" uid="uid://drey1oouapa31" path="res://shared/scripts/well_controller.gd" id="4_well_controller"]
 [ext_resource type="PackedScene" uid="uid://4t0xtxq0v28f" path="res://gravity_well/gravity_well.tscn" id="3_mp3vi"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mp3vi"]
@@ -12,6 +13,9 @@ script = ExtResource("1_xg7jo")
 [node name="OrbitController" type="Node" parent="." unique_id=570380811]
 script = ExtResource("2_q57ts")
 metadata/_custom_type_script = "uid://c6l6qj72js8pc"
+
+[node name="WellController" type="Node" parent="."]
+script = ExtResource("4_well_controller")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=633219089]
 shape = SubResource("RectangleShape2D_mp3vi")

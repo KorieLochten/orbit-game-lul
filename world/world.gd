@@ -14,7 +14,7 @@ func _ready() -> void:
 	flight.flight_state_updated.connect(
 		_camera_controller.on_flight_state_updated
 	)
-	flight.orbit_changed.connect(
+	_player.orbit_controller.orbit_changed.connect(
 		_camera_controller.on_orbit_changed
 	)
 
