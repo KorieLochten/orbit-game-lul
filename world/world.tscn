@@ -1,4 +1,4 @@
-[gd_scene format=4 uid="uid://dhcj1pgq5bkcd"]
+[gd_scene format=3 uid="uid://dhcj1pgq5bkcd"]
 
 [ext_resource type="PackedScene" uid="uid://b2xt4etrqpkdx" path="res://player/player.tscn" id="1_f3sb7"]
 [ext_resource type="Script" uid="uid://davlybioeu8yl" path="res://world/camera_controller.gd" id="2_camera"]
@@ -84,6 +84,10 @@ z_index = 100
 position = Vector2(-1478, 349)
 launch_volume_variation_db = 0.0
 launch_pitch_variation = 0.0
+
+[node name="FlightController" parent="Player" index="2" unique_id=1322823619]
+charge_amplifier_per_lap = 2.0
+max_charge_amplifier = 6.0
 
 [node name="Fragments" type="Node2D" parent="." unique_id=795202268]
 z_index = 100

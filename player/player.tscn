@@ -41,8 +41,6 @@ script = ExtResource("9_well_controller")
 
 [node name="FlightController" type="Node" parent="." unique_id=1322823619]
 script = ExtResource("2_pmrbh")
-charge_amplifier_per_lap = 2.055
-max_charge_amplifier = 6.72
 launch_duration = 0.5
 debug_flight_state = true
 

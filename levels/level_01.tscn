@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://cb0gkp4hk0j3j" path="res://gravity_well/orbit_path_settings.gd" id="2_path_settings"]
 [ext_resource type="PackedScene" uid="uid://4t0xtxq0v28f" path="res://gravity_well/gravity_well.tscn" id="2_well"]
 [ext_resource type="PackedScene" uid="uid://cyxa45mrshep7" path="res://entities/celestial_body/celestial_body.tscn" id="3_81a5f"]
+[ext_resource type="Script" uid="uid://bvcdrc1dq5ul0" path="res://gravity_well/orbit_path.gd" id="6_j0sdw"]
 [ext_resource type="Script" uid="uid://dudt3dmrn7aso" path="res://gravity_well/belt.gd" id="8_j0sdw"]
 [ext_resource type="Script" uid="uid://cl2aij3wcydi6" path="res://levels/level.gd" id="level_script"]
 [ext_resource type="PackedScene" path="res://gravity_well/belt.tscn" id="main_belt"]
@@ -19,7 +20,14 @@ triangle_size = Vector2(500, 500)
 polygon_sides = 9
 lissajous_radii = Vector2(150, 125)
 
+[sub_resource type="Curve2D" id="Curve2D_jy02f"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, -250, 0, 0, 0, 0, 250, 250, 0, 0, 0, 0, -250, 250, 0, 0, 0, 0, 0, -250)
+}
+point_count = 4
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cg8v6"]
+size = Vector2(378, 363)
 
 [sub_resource type="Resource" id="PathSettings_large_circle"]
 resource_local_to_scene = true
@@ -28,11 +36,23 @@ radius = 130.64
 rectangle_size = Vector2(500, 500)
 lissajous_radii = Vector2(1, 1)
 
+[sub_resource type="Curve2D" id="Curve2D_5dxk1"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 130.64, 0, 0, 0, 0, 0, 130.01093, 12.804959, 0, 0, 0, 0, 128.12979, 25.486599, 0, 0, 0, 0, 125.01469, 37.922787, 0, 0, 0, 0, 120.69562, 49.993767, 0, 0, 0, 0, 115.214195, 61.583267, 0, 0, 0, 0, 108.623184, 72.5797, 0, 0, 0, 0, 100.98609, 82.87714, 0, 0, 0, 0, 92.37643, 92.37643, 0, 0, 0, 0, 82.87714, 100.986084, 0, 0, 0, 0, 72.5797, 108.623184, 0, 0, 0, 0, 61.583275, 115.21419, 0, 0, 0, 0, 49.993763, 120.69562, 0, 0, 0, 0, 37.922783, 125.01469, 0, 0, 0, 0, 25.486603, 128.12979, 0, 0, 0, 0, 12.804958, 130.01093, 0, 0, 0, 0, -5.7104558e-06, 130.64, 0, 0, 0, 0, -12.804955, 130.01093, 0, 0, 0, 0, -25.486599, 128.12979, 0, 0, 0, 0, -37.922794, 125.01468, 0, 0, 0, 0, -49.99376, 120.695625, 0, 0, 0, 0, -61.583256, 115.214195, 0, 0, 0, 0, -72.57969, 108.62319, 0, 0, 0, 0, -82.87714, 100.98609, 0, 0, 0, 0, -92.37643, 92.37643, 0, 0, 0, 0, -100.98609, 82.87714, 0, 0, 0, 0, -108.62319, 72.57969, 0, 0, 0, 0, -115.21419, 61.583282, 0, 0, 0, 0, -120.69562, 49.99377, 0, 0, 0, 0, -125.01469, 37.922794, 0, 0, 0, 0, -128.12979, 25.486597, 0, 0, 0, 0, -130.01093, 12.804954, 0, 0, 0, 0, -130.64, -1.14209115e-05, 0, 0, 0, 0, -130.01093, -12.804945, 0, 0, 0, 0, -128.12979, -25.48659, 0, 0, 0, 0, -125.01469, -37.922783, 0, 0, 0, 0, -120.69562, -49.993763, 0, 0, 0, 0, -115.21419, -61.583275, 0, 0, 0, 0, -108.62318, -72.579704, 0, 0, 0, 0, -100.9861, -82.87713, 0, 0, 0, 0, -92.376434, -92.37642, 0, 0, 0, 0, -82.877144, -100.986084, 0, 0, 0, 0, -72.57972, -108.62317, 0, 0, 0, 0, -61.583263, -115.214195, 0, 0, 0, 0, -49.993782, -120.69562, 0, 0, 0, 0, -37.92277, -125.01469, 0, 0, 0, 0, -25.486609, -128.12979, 0, 0, 0, 0, -12.804932, -130.01093, 0, 0, 0, 0, 1.5578664e-06, -130.64, 0, 0, 0, 0, 12.8049345, -130.01093, 0, 0, 0, 0, 25.486612, -128.12979, 0, 0, 0, 0, 37.922775, -125.01469, 0, 0, 0, 0, 49.993786, -120.69561, 0, 0, 0, 0, 61.583267, -115.214195, 0, 0, 0, 0, 72.57967, -108.6232, 0, 0, 0, 0, 82.877144, -100.986084, 0, 0, 0, 0, 92.37641, -92.37644, 0, 0, 0, 0, 100.9861, -82.87712, 0, 0, 0, 0, 108.623184, -72.579704, 0, 0, 0, 0, 115.2142, -61.583244, 0, 0, 0, 0, 120.695625, -49.993763, 0, 0, 0, 0, 125.01468, -37.922813, 0, 0, 0, 0, 128.12979, -25.486588, 0, 0, 0, 0, 130.01093, -12.804973, 0, 0, 0, 0, 130.64, 0)
+}
+point_count = 65
+
 [sub_resource type="Resource" id="Resource_jy02f"]
 script = ExtResource("2_path_settings")
 shape = 3
 ellipse_size = Vector2(1500, 20)
 metadata/_custom_type_script = "uid://cb0gkp4hk0j3j"
+
+[sub_resource type="Curve2D" id="Curve2D_kjd3d"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 750, 0, 0, 0, 0, 0, 746.38855, 0.9801714, 0, 0, 0, 0, 735.589, 1.9509032, 0, 0, 0, 0, 717.70526, 2.9028468, 0, 0, 0, 0, 692.90967, 3.8268344, 0, 0, 0, 0, 661.4409, 4.7139673, 0, 0, 0, 0, 623.60223, 5.555702, 0, 0, 0, 0, 579.7578, 6.3439326, 0, 0, 0, 0, 530.3301, 7.071068, 0, 0, 0, 0, 475.79495, 7.7301044, 0, 0, 0, 0, 416.67767, 8.314696, 0, 0, 0, 0, 353.54755, 8.819213, 0, 0, 0, 0, 287.01257, 9.238795, 0, 0, 0, 0, 217.7135, 9.569404, 0, 0, 0, 0, 146.31775, 9.807853, 0, 0, 0, 0, 73.512856, 9.951847, 0, 0, 0, 0, 4.5922738e-14, 10, 0, 0, 0, 0, -73.512856, 9.951847, 0, 0, 0, 0, -146.31775, 9.807853, 0, 0, 0, 0, -217.7135, 9.569404, 0, 0, 0, 0, -287.01257, 9.238795, 0, 0, 0, 0, -353.54755, 8.819213, 0, 0, 0, 0, -416.67767, 8.314696, 0, 0, 0, 0, -475.79495, 7.7301044, 0, 0, 0, 0, -530.3301, 7.071068, 0, 0, 0, 0, -579.7578, 6.3439326, 0, 0, 0, 0, -623.60223, 5.555702, 0, 0, 0, 0, -661.4409, 4.7139673, 0, 0, 0, 0, -692.90967, 3.8268344, 0, 0, 0, 0, -717.70526, 2.9028468, 0, 0, 0, 0, -735.589, 1.9509032, 0, 0, 0, 0, -746.38855, 0.9801714, 0, 0, 0, 0, -750, 1.2246064e-15, 0, 0, 0, 0, -746.38855, -0.9801714, 0, 0, 0, 0, -735.589, -1.9509032, 0, 0, 0, 0, -717.70526, -2.9028468, 0, 0, 0, 0, -692.90967, -3.8268344, 0, 0, 0, 0, -661.4409, -4.7139673, 0, 0, 0, 0, -623.60223, -5.555702, 0, 0, 0, 0, -579.7578, -6.3439326, 0, 0, 0, 0, -530.3301, -7.071068, 0, 0, 0, 0, -475.79495, -7.7301044, 0, 0, 0, 0, -416.67767, -8.314696, 0, 0, 0, 0, -353.54755, -8.819213, 0, 0, 0, 0, -287.01257, -9.238795, 0, 0, 0, 0, -217.7135, -9.569404, 0, 0, 0, 0, -146.31775, -9.807853, 0, 0, 0, 0, -73.512856, -9.951847, 0, 0, 0, 0, -1.3776821e-13, -10, 0, 0, 0, 0, 73.512856, -9.951847, 0, 0, 0, 0, 146.31775, -9.807853, 0, 0, 0, 0, 217.7135, -9.569404, 0, 0, 0, 0, 287.01257, -9.238795, 0, 0, 0, 0, 353.54755, -8.819213, 0, 0, 0, 0, 416.67767, -8.314696, 0, 0, 0, 0, 475.79495, -7.7301044, 0, 0, 0, 0, 530.3301, -7.071068, 0, 0, 0, 0, 579.7578, -6.3439326, 0, 0, 0, 0, 623.60223, -5.555702, 0, 0, 0, 0, 661.4409, -4.7139673, 0, 0, 0, 0, 692.90967, -3.8268344, 0, 0, 0, 0, 717.70526, -2.9028468, 0, 0, 0, 0, 735.589, -1.9509032, 0, 0, 0, 0, 746.38855, -0.9801714, 0, 0, 0, 0, 750, 0)
+}
+point_count = 65
 
 [node name="Level" type="Node2D" unique_id=1430632377]
 script = ExtResource("level_script")
@@ -48,7 +68,7 @@ scale = Vector2(0.885, 0.885)
 attraction_range = 300.0
 tint = Color(0.7636799, 0.5499978, 1, 1)
 boost_multiplier = 1.2
-boost_direction = Vector2(-0.6608175, -0.7505466)
+boost_direction = Vector2(-0.66081756, -0.75054663)
 
 [node name="CelestialBody3" parent="." unique_id=2074534189 instance=ExtResource("3_81a5f")]
 position = Vector2(-3678, -1468)
@@ -69,6 +89,10 @@ affects_mask = 1
 orbit_path_settings = SubResource("PathSettings_lissajous_2")
 attraction_range = 702.0
 tint = Color(0.96847934, 0.5208985, 0.47733504, 1)
+
+[node name="OrbitPath" type="Path2D" parent="CelestialBody3/GravityWell" index="0" unique_id=1184226296]
+curve = SubResource("Curve2D_jy02f")
+script = ExtResource("6_j0sdw")
 
 [node name="CelestialBody2" parent="." unique_id=2070091333 instance=ExtResource("3_81a5f")]
 position = Vector2(-3673, 630)
@@ -93,6 +117,10 @@ base_orbit_speed = 157.95
 attraction_range = 112.71
 pull_strength = 50.27
 
+[node name="OrbitPath" type="Path2D" parent="CelestialBody2/GravityWell" index="0" unique_id=424850791]
+curve = SubResource("Curve2D_5dxk1")
+script = ExtResource("6_j0sdw")
+
 [node name="AsteroidBelt" parent="CelestialBody2" unique_id=1232062340 node_paths=PackedStringArray("well") instance=ExtResource("main_belt")]
 position = Vector2(-13, 10)
 well = NodePath("../GravityWell")
@@ -106,6 +134,10 @@ position = Vector2(-3795, -280)
 
 [node name="GravityWell" parent="CelestialBody" index="4" unique_id=852460256]
 orbit_path_settings = SubResource("Resource_jy02f")
+
+[node name="OrbitPath" type="Path2D" parent="CelestialBody/GravityWell" index="0" unique_id=1500230650]
+curve = SubResource("Curve2D_kjd3d")
+script = ExtResource("6_j0sdw")
 
 [node name="AsteroidBelt" type="Node2D" parent="CelestialBody" unique_id=1946010081 node_paths=PackedStringArray("well")]
 script = ExtResource("8_j0sdw")

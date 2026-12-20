@@ -21,6 +21,7 @@ visible = false
 texture = ExtResource("5_celestial_sheet")
 hframes = 4
 vframes = 4
+metadata/_edit_lock_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=633219089]
 metadata/_edit_lock_ = true

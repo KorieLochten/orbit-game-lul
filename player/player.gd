@@ -21,6 +21,7 @@ signal died(impact_velocity: Vector2, cause: DeathCause)
 @onready var _collision_shape: CollisionShape2D = $CollisionShape2D
 
 var is_dead: bool = false
+var init_well: GravityWell
 
 func _ready() -> void:
 	super._ready()
@@ -31,12 +32,14 @@ func _ready() -> void:
 	free_flight_timeout.setup(self)
 	charge_audio_controller.setup(self, flight_controller)
 	visual_controller.setup(self, flight_controller)
+	well_controller.well_entered.connect(_on_well_entered)
 	flight_controller.flight_state_updated.connect(visual_controller._on_flight_state_updated)
 	flight_controller.flight_state_updated.connect(_on_flight_state_updated)
 	visual_controller._on_flight_state_updated(flight_controller.flight_state)
 
 func reset_for_level(spawn_transform: Transform2D) -> void:
 	super.reset_for_level(spawn_transform)
+	init_well = null
 	_launch_audio.stop()
 	free_flight_timeout.reset()
 	flight_controller.reset()
@@ -65,6 +68,11 @@ func _on_flight_state_updated(state: FlightController.FlightState) -> void:
 		_launch_audio.volume_db = _launch_base_volume_db + randf_range(-launch_volume_variation_db, launch_volume_variation_db)
 		_launch_audio.pitch_scale = 1.0 + randf_range(-launch_pitch_variation, launch_pitch_variation)
 		_launch_audio.play()
+		
+func _on_well_entered(well: GravityWell):
+	super(well)
+	if not init_well:
+		init_well = well
 
 func set_orbit_direction(direction: float) -> void:
 	if not is_dead:
@@ -79,8 +87,9 @@ func _physics_process(delta: float) -> void:
 	if Engine.is_editor_hint() or is_dead:
 		return
 	for index in get_slide_collision_count():
-		var asteroid := get_slide_collision(index).get_collider() as BeltObject
-		if asteroid != null:
+		var collider := get_slide_collision(index).get_collider()
+		print(collider)
+		if collider != null:
 			die(incoming_velocity)
 			return
 

@@ -124,6 +124,7 @@ func _on_player_died(impact_velocity: Vector2, cause: int) -> void:
 	await get_tree().create_timer(respawn_delay).timeout
 	if not is_instance_valid(_player) or not is_instance_valid(_initial_spawner):
 		return
+	
 	_initial_spawner.spawn(_player)
 	_death_overlay.hide()
 
