@@ -85,9 +85,9 @@ func update_well_selection(wells: Array[GravityWell], delta: float, excluded_wel
 	var well: GravityWell = active_well
 	if not _is_usable_well(well) or not wells.has(well) or well == excluded_well:
 		set_well(null)
-	elif hold_current and well.influence_at(_body.global_position, _body.mass_radius) >= 0.002:
+	elif hold_current and well.influence_at(_body.global_position, _body.mass_radius, _body.orbit_path_offset) >= 0.002:
 		return
-	elif well.influence_at(_body.global_position, _body.mass_radius) < 0.002:
+	elif well.influence_at(_body.global_position, _body.mass_radius, _body.orbit_path_offset) < 0.002:
 		set_well(null)
 
 	var best: GravityWell
@@ -95,7 +95,7 @@ func update_well_selection(wells: Array[GravityWell], delta: float, excluded_wel
 	for candidate in wells:
 		if not _is_usable_well(candidate) or candidate == excluded_well:
 			continue
-		var score: float = candidate.influence_at(_body.global_position, _body.mass_radius)
+		var score: float = candidate.influence_at(_body.global_position, _body.mass_radius, _body.orbit_path_offset)
 		if score > best_score:
 			best = candidate
 			best_score = score
@@ -106,7 +106,7 @@ func update_well_selection(wells: Array[GravityWell], delta: float, excluded_wel
 		_challenger = null
 		_challenge_time = 0.0
 		return
-	if best_score <= active_well.influence_at(_body.global_position, _body.mass_radius) * switch_ratio:
+	if best_score <= active_well.influence_at(_body.global_position, _body.mass_radius, _body.orbit_path_offset) * switch_ratio:
 		_challenger = null
 		_challenge_time = 0.0
 		return
@@ -141,14 +141,13 @@ func calculate_acceleration(wells: Array[GravityWell], body_velocity: Vector2, e
 		
 		if not included_source:
 			acceleration += pull
-		var blend: float = orbit_guidance * well.orbit_influence_at(_body.global_position, _body.mass_radius)
+		var blend: float = orbit_guidance * well.orbit_influence_at(_body.global_position, _body.mass_radius, _body.orbit_path_offset)
 		acceleration += (_orbit_acceleration(well, body_velocity, source_velocity) - pull) * blend
 	return acceleration
 
 
 
 
-#TODO change all gravity well direction logic 
 func _orbit_acceleration(well: GravityWell, body_velocity: Vector2, source_velocity: Vector2) -> Vector2:
 	if _orbit_path_revision != well.get_orbit_revision(_body.orbit_path_offset):
 		sync_path_progress()
