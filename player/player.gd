@@ -32,7 +32,7 @@ func _ready() -> void:
 	free_flight_timeout.setup(self)
 	charge_audio_controller.setup(self, flight_controller)
 	visual_controller.setup(self, flight_controller)
-	well_controller.well_entered.connect(_on_well_entered)
+	well_controller.well_entered.connect(_on_player_well_entered)
 	flight_controller.flight_state_updated.connect(visual_controller._on_flight_state_updated)
 	flight_controller.flight_state_updated.connect(_on_flight_state_updated)
 	visual_controller._on_flight_state_updated(flight_controller.flight_state)
@@ -69,8 +69,7 @@ func _on_flight_state_updated(state: FlightController.FlightState) -> void:
 		_launch_audio.pitch_scale = 1.0 + randf_range(-launch_pitch_variation, launch_pitch_variation)
 		_launch_audio.play()
 		
-func _on_well_entered(well: GravityWell):
-	super(well)
+func _on_player_well_entered(well: GravityWell):
 	if not init_well:
 		init_well = well
 
