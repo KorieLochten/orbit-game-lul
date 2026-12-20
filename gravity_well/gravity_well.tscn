@@ -1,13 +1,9 @@
 [gd_scene format=3 uid="uid://4t0xtxq0v28f"]
 
 [ext_resource type="Script" uid="uid://k3jfxh1k3u4u" path="res://gravity_well/gravity_well.gd" id="1_lm3b4"]
-[ext_resource type="Script" uid="uid://cb0gkp4hk0j3j" path="res://gravity_well/orbit_path_settings.gd" id="2_settings"]
-
-[sub_resource type="Resource" id="Resource_kpggx"]
-script = ExtResource("2_settings")
-metadata/_custom_type_script = "uid://cb0gkp4hk0j3j"
 
 [node name="GravityWell" type="Node2D" unique_id=852460256]
 script = ExtResource("1_lm3b4")
 affects_mask = 1
-orbit_path_settings = SubResource("Resource_kpggx")
+orbit_line_width = 0.5
+debug_show_orbit_bounds = true
