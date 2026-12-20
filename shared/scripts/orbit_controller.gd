@@ -130,7 +130,7 @@ func calculate_acceleration(wells: Array[GravityWell], body_velocity: Vector2, e
 	var acceleration := Vector2.ZERO
 	var included_source: bool = false
 	for candidate in wells:
-		if not _is_usable_well(candidate):
+		if not _can_affect_body(candidate):
 			continue
 		var tracked_distance: float = _orbit_distance if candidate == well else NAN
 		acceleration += candidate.pull_at(_body.global_position, _body.mass_radius, _body.orbit_path_offset, tracked_distance)
@@ -219,6 +219,9 @@ func _sample_facing_angle(well: GravityWell, distance: float) -> float:
 	return well.get_smoothed_orbit_normal_angle(distance, well.base_orbit_speed * orbit_lookahead_time, _body.orbit_path_offset) + float(_body.current_direction) * PI / 2.0
 
 func _is_usable_well(well: GravityWell) -> bool:
+	return _can_affect_body(well) and well.has_orbit_path(_body.orbit_path_offset)
+
+func _can_affect_body(well: GravityWell) -> bool:
 	return (
 		is_instance_valid(_body)
 		and is_instance_valid(well)
@@ -226,5 +229,4 @@ func _is_usable_well(well: GravityWell) -> bool:
 		and well != _body
 		and not _body.is_ancestor_of(well)
 		and (well.affects_mask & _body.gravity_layer) != 0
-		and well.has_orbit_path(_body.orbit_path_offset)
 	)

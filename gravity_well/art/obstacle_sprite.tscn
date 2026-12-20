@@ -6,7 +6,7 @@
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_so1e1"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_km0cl"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_so1e1"]
 resource_local_to_scene = true
 shader = ExtResource("2_km0cl")
 shader_parameter/planet_size = 0.5
@@ -19,6 +19,6 @@ color_ramp = SubResource("GradientTexture1D_so1e1")
 
 [node name="Planet" type="Sprite2D" parent="." unique_id=850125652]
 unique_name_in_owner = true
-material = SubResource("ShaderMaterial_km0cl")
+material = SubResource("ShaderMaterial_so1e1")
 scale = Vector2(5, 5)
 texture = ExtResource("2_so1e1")

@@ -1,9 +1,6 @@
 @tool
 extends Node2D
 
-
-
-
 @export var planet_sprite: Sprite2D
 @export var color_ramp: GradientTexture1D:
 	set(new_value):
@@ -31,7 +28,6 @@ func update_mat():
 		return
 
 	planet_sprite.material = planet_sprite.material.duplicate()
-
 
 	planet_sprite.material.set_shader_parameter("planet_size", planet_radius)
 

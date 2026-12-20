@@ -7,6 +7,24 @@ var _source_curve: Curve2D
 var _basis_metric := Vector4.ZERO
 var _shape_revision: int = 0
 
+func rebuild_from_settings(settings: OrbitPathSettings, scale_factor: float = 1.0) -> void:
+	if settings == null:
+		curve = null
+		return
+	match settings.shape:
+		OrbitPathSettings.Shape.CIRCLE:
+			rebuild_circle(settings.radius * scale_factor)
+		OrbitPathSettings.Shape.RECTANGLE:
+			rebuild_rectangle(settings.rectangle_size * scale_factor)
+		OrbitPathSettings.Shape.TRIANGLE:
+			rebuild_triangle(settings.triangle_size * scale_factor)
+		OrbitPathSettings.Shape.ELLIPSE:
+			rebuild_ellipse(settings.ellipse_size * scale_factor)
+		OrbitPathSettings.Shape.POLYGON:
+			rebuild_regular_polygon(settings.radius * scale_factor, settings.polygon_sides)
+		OrbitPathSettings.Shape.LISSAJOUS:
+			rebuild_lissajous(settings.lissajous_radii * scale_factor)
+
 func rebuild_circle(radius: float, segments: int = 64) -> void:
 	curve = Curve2D.new()
 
@@ -98,7 +116,6 @@ func get_path_length(path_offset: float = 0.0) -> float:
 	var route: Curve2D = _get_curve(path_offset)
 	return route.get_baked_length() if route != null else 0.0
 
-
 func get_path_revision(path_offset: float = 0.0) -> int:
 	_get_curve(path_offset)
 	return hash([curve.get_instance_id(), _shape_revision, path_offset]) if curve != null else 0
@@ -108,7 +125,6 @@ func nearest_distance(world_point: Vector2, path_offset: float = 0.0) -> float:
 	if route == null or route.get_baked_length() <= 0.0:
 		return 0.0
 	return route.get_closest_offset(to_local(world_point))
-
 
 func nearest_distance_near(world_point: Vector2, reference: float, search_distance: float, path_offset: float = 0.0) -> float:
 	var route: Curve2D = _get_curve(path_offset)

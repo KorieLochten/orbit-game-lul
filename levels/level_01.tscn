@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://douihspa40nwp" path="res://player/player_spawner.tscn" id="1_spawner"]
 [ext_resource type="PackedScene" uid="uid://4t0xtxq0v28f" path="res://gravity_well/gravity_well.tscn" id="2_well"]
+[ext_resource type="Script" uid="uid://cb0gkp4hk0j3j" path="res://gravity_well/orbit_path_settings.gd" id="2_path_settings"]
 [ext_resource type="PackedScene" uid="uid://cyxa45mrshep7" path="res://entities/celestial_body/celestial_body.tscn" id="3_81a5f"]
 [ext_resource type="PackedScene" uid="uid://bhiwbtkfms5xk" path="res://gravity_well/art/obstacle_sprite.tscn" id="main_obstacle"]
 
@@ -26,19 +27,64 @@ colors = PackedColorArray(0.033643324, 0, 0.6237968, 1, 0.6237968, 0, 0.07218148
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_ebec5"]
 gradient = SubResource("Gradient_gg43x")
 
+[sub_resource type="Resource" id="PathSettings_goal"]
+resource_local_to_scene = true
+script = ExtResource("2_path_settings")
+shape = 2
+triangle_size = Vector2(108.61, 200)
+lissajous_radii = Vector2(1, 1)
+
+[sub_resource type="Resource" id="PathSettings_circle"]
+resource_local_to_scene = true
+script = ExtResource("2_path_settings")
+lissajous_radii = Vector2(1, 1)
+
+[sub_resource type="Resource" id="PathSettings_polygon_1"]
+resource_local_to_scene = true
+script = ExtResource("2_path_settings")
+shape = 4
+lissajous_radii = Vector2(1, 1)
+
+[sub_resource type="Resource" id="PathSettings_polygon_2"]
+resource_local_to_scene = true
+script = ExtResource("2_path_settings")
+shape = 4
+lissajous_radii = Vector2(1, 1)
+
+[sub_resource type="Resource" id="PathSettings_lissajous_1"]
+resource_local_to_scene = true
+script = ExtResource("2_path_settings")
+shape = 5
+radius = 200.0
+rectangle_size = Vector2(500, 400)
+lissajous_radii = Vector2(75, 50)
+
+[sub_resource type="Resource" id="PathSettings_lissajous_2"]
+resource_local_to_scene = true
+script = ExtResource("2_path_settings")
+shape = 5
+radius = 200.0
+rectangle_size = Vector2(500, 400)
+lissajous_radii = Vector2(150, 125)
+
+[sub_resource type="Resource" id="PathSettings_large_circle"]
+resource_local_to_scene = true
+script = ExtResource("2_path_settings")
+radius = 130.64
+rectangle_size = Vector2(500, 500)
+lissajous_radii = Vector2(1, 1)
+
 [node name="Level" type="Node2D" unique_id=1430632377]
 
 [node name="PlayerSpawner" parent="." unique_id=55352057 instance=ExtResource("1_spawner")]
-position = Vector2(-810, 424)
-initial_velocity = Vector2(100, 0)
+position = Vector2(-2467, 469)
+initial_velocity = Vector2(300, 0)
 
 [node name="GravityWell" parent="." unique_id=852460256 instance=ExtResource("2_well")]
 position = Vector2(5632.9995, 728.99976)
 rotation = 0.6981317
 end_orbit = true
-orbit_shape = 2
-triangle_size = Vector2(108.61, 200)
-lissajous_radii = Vector2(1, 1)
+orbit_path_settings = SubResource("PathSettings_goal")
 
 [node name="ObstacleSprite2" parent="GravityWell" unique_id=20039636 instance=ExtResource("main_obstacle")]
 position = Vector2(2907.9958, -1394.4669)
@@ -49,8 +95,7 @@ planet_radius = 0.03
 
 [node name="GravityWell2" parent="." unique_id=380268391 instance=ExtResource("2_well")]
 position = Vector2(3041, 1068)
-orbit_shape = 0
-lissajous_radii = Vector2(1, 1)
+orbit_path_settings = SubResource("PathSettings_circle")
 tint = Color(0.8563883, 0.5912046, 0.55884856, 1)
 
 [node name="ObstacleSprite" parent="GravityWell2" unique_id=869193628 instance=ExtResource("main_obstacle")]
@@ -60,9 +105,8 @@ planet_radius = 0.08
 
 [node name="GravityWell3" parent="." unique_id=1614220586 instance=ExtResource("2_well")]
 position = Vector2(4679, -279)
-orbit_shape = 4
+orbit_path_settings = SubResource("PathSettings_polygon_1")
 attraction_range = 1.0
-lissajous_radii = Vector2(1, 1)
 tint = Color(0.8563883, 0.5912046, 0.55884856, 1)
 
 [node name="ObstacleSprite" parent="GravityWell3" unique_id=1875492971 instance=ExtResource("main_obstacle")]
@@ -71,8 +115,7 @@ planet_radius = 0.04
 
 [node name="GravityWell4" parent="." unique_id=1806564841 instance=ExtResource("2_well")]
 position = Vector2(2994, -942)
-orbit_shape = 4
-lissajous_radii = Vector2(1, 1)
+orbit_path_settings = SubResource("PathSettings_polygon_2")
 tint = Color(0.8563883, 0.5912046, 0.55884856, 1)
 
 [node name="CelestialBody" parent="." unique_id=603614431 instance=ExtResource("3_81a5f")]
@@ -86,11 +129,8 @@ disabled = true
 
 [node name="GravityWell" parent="CelestialBody" index="2" unique_id=852460256]
 affects_mask = 1
-orbit_shape = 5
+orbit_path_settings = SubResource("PathSettings_lissajous_1")
 attraction_range = 10.0
-orbit_radius = 200.0
-rectangle_size = Vector2(500, 400)
-lissajous_radii = Vector2(75, 50)
 tint = Color(0.5521383, 0.69079936, 0.76769894, 1)
 
 [node name="CelestialBody3" parent="." unique_id=2074534189 instance=ExtResource("3_81a5f")]
@@ -105,11 +145,8 @@ disabled = true
 
 [node name="GravityWell" parent="CelestialBody3" index="2" unique_id=852460256]
 affects_mask = 1
-orbit_shape = 5
+orbit_path_settings = SubResource("PathSettings_lissajous_2")
 attraction_range = 53.765
-orbit_radius = 200.0
-rectangle_size = Vector2(500, 400)
-lissajous_radii = Vector2(150, 125)
 tint = Color(0.96847934, 0.5208985, 0.47733504, 1)
 
 [node name="CelestialBody2" parent="." unique_id=2070091333 instance=ExtResource("3_81a5f")]
@@ -122,11 +159,8 @@ disabled = true
 
 [node name="GravityWell" parent="CelestialBody2" index="2" unique_id=852460256]
 affects_mask = 1
-orbit_shape = 0
+orbit_path_settings = SubResource("PathSettings_large_circle")
 attraction_range = 37.57
-orbit_radius = 130.64
-rectangle_size = Vector2(500, 500)
-lissajous_radii = Vector2(1, 1)
 base_orbit_speed = 157.95
 pull_strength = 50.27
 scale_factor = 3.0

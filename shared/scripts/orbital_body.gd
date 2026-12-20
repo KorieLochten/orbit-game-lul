@@ -35,7 +35,6 @@ func _ready() -> void:
 		gravity_well.source_body = self
 	add_to_group("orbital_bodies")
 
-
 func setup(world: OrbitWorld) -> void:
 	_world = world
 
