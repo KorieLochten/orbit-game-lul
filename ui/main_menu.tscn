@@ -80,6 +80,10 @@ size_flags_stretch_ratio = 0.5
 layout_mode = 2
 size_flags_vertical = 3
 
+[node name="MarginContainer2" type="MarginContainer" parent="HBoxContainer/MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer/HBoxContainer" unique_id=1990479129]
+layout_mode = 2
+size_flags_horizontal = 3
+
 [node name="PlayButton" type="Button" parent="HBoxContainer/MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer/HBoxContainer" unique_id=817264799]
 layout_mode = 2
 size_flags_horizontal = 3
@@ -89,11 +93,6 @@ text = "PLAY"
 [node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer/HBoxContainer" unique_id=224173969]
 layout_mode = 2
 size_flags_horizontal = 3
-
-[node name="ExitButton" type="Button" parent="HBoxContainer/MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer/HBoxContainer" unique_id=653560335]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "EXIT"
 
 [node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer" unique_id=97139850]
 layout_mode = 2
@@ -145,6 +144,5 @@ mouse_filter = 2
 color = Color(0.003921569, 0.003921569, 0.003921569, 1)
 
 [connection signal="pressed" from="HBoxContainer/MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer/HBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
-[connection signal="pressed" from="HBoxContainer/MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer/HBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]
 
 [editable path="HBoxContainer/MarginContainer2/VBoxContainer/MarginContainer2/Player"]
