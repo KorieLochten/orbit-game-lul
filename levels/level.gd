@@ -15,6 +15,16 @@ func _ready() -> void:
 func setup(player: Player):
 	if _player_spawner:
 		_player_spawner.spawn(player);
+	elif player.init_well:
+		var well = player.init_wellQ
+		if well:
+			var well_position = well.global_position + Vector2.RIGHT * well.orbit_path.get_bounding_radius()
+			var well_transform : Transform2D = well.global_transform
+			well_transform.origin = well_position
+			player.reset_for_level(well_transform)
+		else:
+			player.reset_for_level(global_transform)
+	
 
 func get_player_spawner() -> PlayerSpawner:
 	for child in get_children():
