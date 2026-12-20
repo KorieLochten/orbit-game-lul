@@ -107,8 +107,8 @@ func _on_fader_layer_fade_started() -> void:
 	print("started")
 	pass # Replace with function body.
 
-func _on_fader_layer_fade_ended() -> void:
 
+func _on_fader_layer_fade_ended() -> void:
 	print("ended")
 	pass # Replace with function body.
 
@@ -125,7 +125,7 @@ func _on_button_2_pressed() -> void:
 	pass # Replace with function body.
 
 func _on_well_changed(_prev: GravityWell, cur: GravityWell):
-	if cur and cur.end_orbit:
+	if cur.end_orbit:
 		_current_level = (_current_level + 1) % len(levels) 
 		change_current_level(levels[_current_level])
 	pass

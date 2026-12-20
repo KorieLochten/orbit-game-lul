@@ -1,10 +1,7 @@
 @tool
 class_name GravityWell
 extends Node2D
-var points: PackedVector2Array
 
-
-@export var orbit_gradient: Gradient
 
 @export_flags("Player:1", "Moon:2", "Planet:4", "Star:8")
 var affects_mask: int = (
@@ -236,9 +233,7 @@ func _rebuild_attraction_outlines() -> void:
 	queue_redraw()
 	if not has_orbit_path():
 		return
-	points = orbit_path.transform * orbit_path.curve.tessellate()
-	
-	
+	var points: PackedVector2Array = orbit_path.transform * orbit_path.curve.get_baked_points()
 	if points.size() > 1 and points[0].is_equal_approx(points[points.size() - 1]):
 		points.remove_at(points.size() - 1)
 	if points.size() < 3:
@@ -260,7 +255,7 @@ func _draw() -> void:
 	for outline in _attraction_outlines:
 		draw_polyline(outline, Color(tint, 0.5), 1.0, true)
 	if is_instance_valid(orbit_path) and orbit_path.curve != null:
-		points = orbit_path.transform * orbit_path.curve.tessellate()
+		var points: PackedVector2Array = orbit_path.transform * orbit_path.curve.get_baked_points()
 		if points.size() >= 2:
 			draw_polyline(points, Color(tint, 1), 1.0, true)
 
