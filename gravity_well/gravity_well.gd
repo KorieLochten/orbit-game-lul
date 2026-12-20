@@ -137,7 +137,8 @@ func _rebuild_orbit_path() -> void:
 	if not is_instance_valid(orbit_path):
 		orbit_path = OrbitPath.new()
 		orbit_path.name = "OrbitPath"
-		add_child(orbit_path, false, Node.INTERNAL_MODE_BACK)
+		add_child(orbit_path)
+		orbit_path.owner = get_tree().edited_scene_root
 
 	orbit_path.rebuild_from_settings(orbit_path_settings)
 	_rebuild_attraction_outlines()
