@@ -24,6 +24,8 @@ var _world: OrbitWorld
 func _ready() -> void:
 	if Engine.is_editor_hint():
 		queue_redraw()
+		if get_parent() != null and get_tree().edited_scene_root != self:
+			get_parent().set_editable_instance(self, true)
 		return
 
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
@@ -86,7 +88,6 @@ func _should_align_to_orbit() -> bool:
 
 func _record_orbit_travel(_distance: float) -> void:
 	pass
-
 
 func _draw() -> void:
 	if not Engine.is_editor_hint() or mass_radius <= 0.0:

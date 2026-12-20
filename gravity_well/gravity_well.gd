@@ -67,6 +67,10 @@ enum OrbitShape {
 		ellipse_size = Vector2(maxf(value.x, 1.0), maxf(value.y, 1.0))
 		_rebuild_orbit_path()
 
+@export var lissajous_radii: Vector2 = Vector2(160.0, 80.0):
+	set(value):
+		lissajous_radii = Vector2(maxf(value.x, 1.0), maxf(value.y, 1.0))
+		_rebuild_orbit_path()
 
 @export_range(3, 32, 1) var polygon_sides: int = 6:
 	set(value):
@@ -93,6 +97,22 @@ enum OrbitShape {
 		scale_factor = maxf(value, 0.01)
 		_rebuild_orbit_path()
 
+@export_group("Debug Bounds")
+@export var debug_show_orbit_bounds: bool = false:
+	set(value):
+		debug_show_orbit_bounds = value
+		queue_redraw()
+
+@export var debug_bounds_path_offset: float = 0.0:
+	set(value):
+		debug_bounds_path_offset = value
+		queue_redraw()
+
+@export var debug_show_attraction_bounds: bool = false:
+	set(value):
+		debug_show_attraction_bounds = value
+		queue_redraw()
+
 func _validate_property(property: Dictionary) -> void:
 	if property["name"] == "orbit_radius" and orbit_shape not in [OrbitShape.CIRCLE, OrbitShape.POLYGON]:
 		property["usage"] &= ~PROPERTY_USAGE_EDITOR
@@ -102,12 +122,20 @@ func _validate_property(property: Dictionary) -> void:
 		property["usage"] &= ~PROPERTY_USAGE_EDITOR
 	elif property["name"] == "ellipse_size" and orbit_shape != OrbitShape.ELLIPSE:
 		property["usage"] &= ~PROPERTY_USAGE_EDITOR
+	elif property["name"] == "lissajous_radii" and orbit_shape != OrbitShape.LISSAJOUS:
+		property["usage"] &= ~PROPERTY_USAGE_EDITOR
 	elif property["name"] == "polygon_sides" and orbit_shape != OrbitShape.POLYGON:
 		property["usage"] &= ~PROPERTY_USAGE_EDITOR
 
 func _ready() -> void:
 	add_to_group("gravity_wells")
+	set_notify_transform(true)
 	_rebuild_orbit_path()
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSFORM_CHANGED and Engine.is_editor_hint():
+		if debug_show_orbit_bounds or debug_show_attraction_bounds:
+			queue_redraw()
 
 func _rebuild_orbit_path() -> void:
 	queue_redraw()
@@ -127,7 +155,7 @@ func _rebuild_orbit_path() -> void:
 		OrbitShape.ELLIPSE:
 			orbit_path.rebuild_ellipse(ellipse_size * scale_factor)
 		OrbitShape.LISSAJOUS:
-			orbit_path.rebuild_lissajous(Vector2(160.0, 80.0) * scale_factor)
+			orbit_path.rebuild_lissajous(lissajous_radii * scale_factor)
 		OrbitShape.POLYGON:
 			orbit_path.rebuild_regular_polygon(get_scaled_orbit_radius(), polygon_sides)
 	_rebuild_attraction_outlines()
@@ -176,20 +204,20 @@ func pull_at(point: Vector2, receiving_radius: float = 0.0, path_offset: float =
 		return Vector2.ZERO
 	var distance: float = get_nearest_orbit_distance(point, path_offset) if is_nan(tracked_distance) else tracked_distance
 	var nearest_point: Vector2 = get_orbit_point(distance, path_offset)
-	return point.direction_to(nearest_point) * pull_strength * influence_at(point, receiving_radius)
+	return point.direction_to(nearest_point) * pull_strength * influence_at(point, receiving_radius, path_offset)
 
-func orbit_influence_at(point: Vector2, receiving_radius: float = 0.0) -> float:
-	return influence_at(point, receiving_radius)
+func orbit_influence_at(point: Vector2, receiving_radius: float = 0.0, path_offset: float = 0.0) -> float:
+	return influence_at(point, receiving_radius, path_offset)
 
 func get_distance_to_orbit(point: Vector2, path_offset: float = 0.0) -> float:
 	var nearest_point: Vector2 = get_orbit_point(get_nearest_orbit_distance(point, path_offset), path_offset)
 	return to_local(point).distance_to(to_local(nearest_point))
 
-func influence_at(point: Vector2, receiving_radius: float = 0.0) -> float:
-	if not has_orbit_path():
+func influence_at(point: Vector2, receiving_radius: float = 0.0, path_offset: float = 0.0) -> float:
+	if not has_orbit_path(path_offset):
 		return 0.0
 
-	var center_distance: float = get_distance_to_orbit(point)
+	var center_distance: float = get_distance_to_orbit(point, path_offset)
 	var edge_distance: float = maxf(center_distance - receiving_radius, 0.0)
 	var weight: float = clampf(
 		1.0 - edge_distance / get_scaled_attraction_range(),
@@ -211,7 +239,6 @@ func _rebuild_attraction_outlines() -> void:
 	if points.size() < 3:
 		return
 	var reach: float = get_scaled_attraction_range()
-	# Buffer both sides of the closed path, including self-crossing shapes.
 	var boundaries: Array[PackedVector2Array] = Geometry2D.offset_polyline(
 		points, reach, Geometry2D.JOIN_ROUND, Geometry2D.END_JOINED
 	)
@@ -231,3 +258,36 @@ func _draw() -> void:
 		var points: PackedVector2Array = orbit_path.transform * orbit_path.curve.get_baked_points()
 		if points.size() >= 2:
 			draw_polyline(points, Color(tint, 1), 1.0, true)
+
+	if not Engine.is_editor_hint():
+		return
+	if debug_show_orbit_bounds and is_instance_valid(orbit_path):
+		_draw_world_bounds(orbit_path.get_world_bounds(debug_bounds_path_offset), Color(0.1, 1.0, 0.85, 0.95))
+	if debug_show_attraction_bounds:
+		_draw_world_bounds(_get_attraction_outline_world_bounds(), Color(1.0, 0.65, 0.1, 0.95))
+
+func _get_attraction_outline_world_bounds() -> Rect2:
+	var bounds := Rect2()
+	var has_point := false
+	for outline in _attraction_outlines:
+		for point in outline:
+			var world_point: Vector2 = to_global(point)
+			if not has_point:
+				bounds = Rect2(world_point, Vector2.ZERO)
+				has_point = true
+			else:
+				bounds = bounds.expand(world_point)
+	return bounds
+
+func _draw_world_bounds(bounds: Rect2, color: Color) -> void:
+	if not bounds.has_area():
+		return
+	var corners := PackedVector2Array([
+		to_local(bounds.position),
+		to_local(Vector2(bounds.end.x, bounds.position.y)),
+		to_local(bounds.end),
+		to_local(Vector2(bounds.position.x, bounds.end.y)),
+		to_local(bounds.position),
+	])
+	draw_polyline(corners, color, 2.0, true)
+	draw_circle(to_local(bounds.get_center()), 3.0, color)

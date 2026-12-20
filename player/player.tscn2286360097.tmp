@@ -1,0 +1,115 @@
+[gd_scene format=3 uid="uid://b2xt4etrqpkdx"]
+
+[ext_resource type="Script" uid="uid://bqm4brc366aav" path="res://player/player.gd" id="1_4cq66"]
+[ext_resource type="Texture2D" uid="uid://qs528125a8gv" path="res://player/art/dish_stem.png" id="2_78o8j"]
+[ext_resource type="Script" uid="uid://c0a76v740pmvl" path="res://player/flight_controller.gd" id="2_pmrbh"]
+[ext_resource type="Script" uid="uid://wua68aavgdgl" path="res://player/facing_controller.gd" id="3_o1dwe"]
+[ext_resource type="Texture2D" uid="uid://c3dga4g76i6dn" path="res://player/art/full_body.png" id="3_xpsff"]
+[ext_resource type="Material" uid="uid://cf5b3y6i5ys4a" path="res://player/art/materials/satellite_material.tres" id="4_2ieo8"]
+[ext_resource type="Script" uid="uid://cobv3fs62cw5x" path="res://player/visual_controller.gd" id="4_8t03j"]
+[ext_resource type="Texture2D" uid="uid://bebw3ip62dtym" path="res://player/art/dish.png" id="4_pb2vj"]
+[ext_resource type="Texture2D" uid="uid://qb71tgrygmqa" path="res://player/art/panel_left.png" id="5_78o8j"]
+[ext_resource type="Texture2D" uid="uid://drumfg7o234q2" path="res://player/art/panel_right.png" id="6_xpsff"]
+[ext_resource type="Texture2D" uid="uid://b3nyruxnl780q" path="res://player/art/thruster.png" id="7_pb2vj"]
+[ext_resource type="Script" uid="uid://c6l6qj72js8pc" path="res://shared/scripts/orbit_controller.gd" id="8_orbit_controller"]
+
+[sub_resource type="Gradient" id="Gradient_ebec5"]
+offsets = PackedFloat32Array(0, 0, 0, 0.30952382, 0.60714287, 0.85119045)
+colors = PackedColorArray(0.036, 0, 1.398, 1, 0, 0.20000005, 1, 1, 0.358, 0, 1.375, 1, 0.295, 0, 1.391, 1, 0, 1.3978741, 1.2601607, 1, 0.036, 0, 1.398, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5saxn"]
+size = Vector2(33, 52)
+
+[node name="Player" type="CharacterBody2D" unique_id=720939444]
+script = ExtResource("1_4cq66")
+gravity_layer = 1
+mass_radius = 65.0
+initial_velocity = Vector2(150, 0)
+
+[node name="OrbitController" type="Node" parent="." unique_id=1613477097]
+script = ExtResource("8_orbit_controller")
+
+[node name="FlightController" type="Node" parent="." unique_id=1322823619]
+script = ExtResource("2_pmrbh")
+debug_flight_state = true
+
+[node name="FacingController" type="Node" parent="." unique_id=882373828]
+script = ExtResource("3_o1dwe")
+
+[node name="VisualController" type="Node2D" parent="." unique_id=1290200779]
+material = ExtResource("4_2ieo8")
+scale = Vector2(0.025, 0.025)
+script = ExtResource("4_8t03j")
+metadata/_edit_group_ = true
+metadata/_edit_lock_ = true
+
+[node name="DishStem" type="Sprite2D" parent="VisualController" unique_id=1094519411]
+use_parent_material = true
+position = Vector2(0, -1160.221)
+texture = ExtResource("2_78o8j")
+
+[node name="Dish" type="Sprite2D" parent="VisualController" unique_id=1291530559]
+use_parent_material = true
+position = Vector2(1.02, -1360)
+rotation = 6.274459
+texture = ExtResource("4_pb2vj")
+offset = Vector2(289.905, -256.2)
+
+[node name="PanelLeft" type="Sprite2D" parent="VisualController" unique_id=70955369]
+unique_name_in_owner = true
+use_parent_material = true
+texture = ExtResource("5_78o8j")
+offset = Vector2(-1300, 250)
+
+[node name="PanelRight" type="Sprite2D" parent="VisualController" unique_id=20942677]
+unique_name_in_owner = true
+use_parent_material = true
+texture = ExtResource("6_xpsff")
+offset = Vector2(1300, -500)
+
+[node name="Thruster" type="Sprite2D" parent="VisualController" unique_id=2090747580]
+use_parent_material = true
+position = Vector2(0, 1240)
+texture = ExtResource("7_pb2vj")
+
+[node name="Smoke" type="CPUParticles2D" parent="VisualController" unique_id=1841118198]
+show_behind_parent = true
+position = Vector2(0, 2000)
+scale = Vector2(39.99999, 39.99999)
+amount = 80
+lifetime = 1.5
+direction = Vector2(0, 1)
+spread = 20.55
+gravity = Vector2(0, 0)
+initial_velocity_min = 80.0
+initial_velocity_max = 80.0
+scale_amount_min = 3.0
+scale_amount_max = 13.0
+color = Color(0.80859375, 0.80859375, 0.80859375, 1)
+
+[node name="Fire" type="CPUParticles2D" parent="VisualController" unique_id=622964441]
+show_behind_parent = true
+position = Vector2(0, 1700)
+scale = Vector2(39.99998, 39.99998)
+amount = 500
+lifetime = 0.09
+speed_scale = 1.5
+lifetime_randomness = 1.0
+direction = Vector2(0, 1)
+spread = 93.54
+gravity = Vector2(0, 0)
+initial_velocity_min = 20.0
+initial_velocity_max = 400.0
+scale_amount_max = 10.8
+color_ramp = SubResource("Gradient_ebec5")
+
+[node name="Body" type="Sprite2D" parent="VisualController" unique_id=1036403463]
+use_parent_material = true
+texture = ExtResource("3_xpsff")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=660204960]
+visible = false
+position = Vector2(-0.5, 0)
+shape = SubResource("RectangleShape2D_5saxn")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=230609153]

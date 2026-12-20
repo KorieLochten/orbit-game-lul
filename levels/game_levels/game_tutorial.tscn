@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://3f1vwlu77kld"]
+
+[ext_resource type="PackedScene" uid="uid://c306gx4d4e58l" path="res://levels/game_levels/level.tscn" id="1_n0qhl"]
+[ext_resource type="PackedScene" uid="uid://douihspa40nwp" path="res://player/player_spawner.tscn" id="2_bhah4"]
+[ext_resource type="PackedScene" uid="uid://4t0xtxq0v28f" path="res://gravity_well/gravity_well.tscn" id="3_s320s"]
+
+[node name="Level" unique_id=574488648 node_paths=PackedStringArray("_player_spawn") instance=ExtResource("1_n0qhl")]
+_player_spawn = NodePath("PlayerSpawner")
+
+[node name="PlayerSpawner" parent="." index="0" unique_id=916073081 instance=ExtResource("2_bhah4")]
+position = Vector2(86, 369)
+
+[node name="GravityWell" parent="." index="1" unique_id=852460256 instance=ExtResource("3_s320s")]
+position = Vector2(617, 356)

@@ -11,13 +11,9 @@ config_version=5
 [application]
 
 config/name="orbit_game_lul"
-run/main_scene="uid://csk6mnorvb0ee"
+run/main_scene="uid://dkh1kjrt0jc4p"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
-
-[autoload]
-
-CameraManager="*uid://dskmp6yjosy1c"
 
 [display]
 

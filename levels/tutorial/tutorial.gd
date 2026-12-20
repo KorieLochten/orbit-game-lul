@@ -16,7 +16,7 @@ var n_speed = 2
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	
+
 	await wait(2.0)
 	label.text = "Before you begin your journey,\nyou must undergo some training"
 	await wait(4.0)
@@ -25,14 +25,14 @@ func _ready() -> void:
 	label.text = "Ready..."
 	await wait(0.9)
 	label.text = "Ready... Go!"
-	
-	
+
+
 	#spring launcher to first magnet
 	fly(Vector2(0, -700), 0.3)
 	attach(magnet1)
 	#Spin
 	e_speed += 2
-	
+
 	await wait(1.0)
 	label.text = "Nice work!"
 	await wait(2.0)
@@ -49,7 +49,7 @@ func _ready() -> void:
 	detach(magnet1)
 	fly(Vector2(520, 220), 0.9)
 
-	
+
 	#launch to second magnet
 	await wait(1.35)
 	label.text = "close enough, I guess that works"
