@@ -8,7 +8,7 @@
 [ext_resource type="Script" uid="uid://dudt3dmrn7aso" path="res://gravity_well/belt.gd" id="8_j0sdw"]
 [ext_resource type="Script" uid="uid://cl2aij3wcydi6" path="res://levels/level.gd" id="level_script"]
 [ext_resource type="PackedScene" path="res://gravity_well/belt.tscn" id="main_belt"]
-[ext_resource type="PackedScene" path="res://levels/level_02.tscn" id="next_level"]
+[ext_resource type="PackedScene" uid="uid://com7y7o74ts7h" path="res://levels/level_02.tscn" id="next_level"]
 
 [sub_resource type="Resource" id="PathSettings_lissajous_2"]
 resource_local_to_scene = true
@@ -87,6 +87,8 @@ disabled = true
 [node name="GravityWell" parent="CelestialBody3" index="4" unique_id=852460256]
 affects_mask = 1
 orbit_path_settings = SubResource("PathSettings_lissajous_2")
+end_orbit = true
+base_orbit_speed = 200.0
 attraction_range = 702.0
 tint = Color(0.96847934, 0.5208985, 0.47733504, 1)
 
@@ -97,13 +99,13 @@ script = ExtResource("6_j0sdw")
 [node name="CelestialBody2" parent="." unique_id=2070091333 instance=ExtResource("3_81a5f")]
 position = Vector2(-3673, 630)
 motion_mode = 1
-art_index = 11
+art_index = 2
 mass_radius = 174.0
 
 [node name="Art" parent="CelestialBody2" index="2" unique_id=99560857]
 visible = true
 position = Vector2(0, 8)
-frame = 11
+frame = 2
 
 [node name="CollisionShape2D" parent="CelestialBody2" index="3" unique_id=633219089]
 shape = SubResource("RectangleShape2D_cg8v6")
@@ -113,7 +115,7 @@ disabled = true
 scale = Vector2(3, 3)
 affects_mask = 1
 orbit_path_settings = SubResource("PathSettings_large_circle")
-base_orbit_speed = 157.95
+base_orbit_speed = 200.0
 attraction_range = 112.71
 pull_strength = 50.27
 

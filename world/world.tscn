@@ -27,6 +27,7 @@ shader_parameter/pixelate_count = 1000.0
 
 [node name="World" type="Node2D" unique_id=217423258]
 script = ExtResource("3_orbit_world")
+current_level = ExtResource("2_level")
 
 [node name="CameraController" type="Node" parent="." unique_id=2006552574]
 script = ExtResource("2_camera")
@@ -122,9 +123,6 @@ max_charge_amplifier = 6.0
 [node name="Fragments" type="Node2D" parent="." unique_id=795202268]
 z_index = 100
 
-[node name="Levels" type="Node2D" parent="." unique_id=882917734]
-
-[node name="Level" parent="Levels" unique_id=2099284221 instance=ExtResource("2_level")]
-position = Vector2(12, -13)
+[node name="Levels" type="Node2D" parent="." unique_id=135113295]
 
 [editable path="Player"]

@@ -7,6 +7,22 @@ extends Node2D
 
 @export var last_level: bool = false
 
+var _player_spawner: PlayerSpawner
+
+func _ready() -> void:
+	_player_spawner = get_player_spawner()
+	
+func setup(player: Player):
+	if _player_spawner:
+		_player_spawner.spawn(player);
+
+func get_player_spawner() -> PlayerSpawner:
+	for child in get_children():
+		if child is PlayerSpawner:
+			return child
+		
+	return null;
+
 func place_after(previous_end_position: Vector2) -> void:
 	global_position = previous_end_position + offset_from_previous_end
 

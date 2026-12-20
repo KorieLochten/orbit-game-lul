@@ -7,6 +7,8 @@ const MUSIC_TRACK: AudioStream = preload("res://shared/audio/horrible_song_man.w
 
 signal level_sequence_finished(level: OrbitLevel)
 
+@export var current_level: PackedScene
+
 @export_group("Orbit preview")
 @export_range(100.0, 10000.0, 100.0, "or_greater") var nearby_well_range: float = 4000.0
 
@@ -24,8 +26,6 @@ signal level_sequence_finished(level: OrbitLevel)
 
 @onready var _player: Player = $Player
 @onready var _levels: Node2D = $Levels
-@onready var _current_level: OrbitLevel = $Levels/Level
-@onready var _initial_spawner: PlayerSpawner = $Levels/Level/PlayerSpawner
 @onready var _camera_controller: CameraController = $CameraController
 @onready var _indicator_manager: IndicatorManager = $Indicators
 @onready var _death_overlay: ColorRect = $DeathFeedback/Overlay
@@ -36,10 +36,12 @@ signal level_sequence_finished(level: OrbitLevel)
 var cached_wells = null
 var _sequence_finished: bool = false
 
-var current_level: OrbitLevel
-var previous_level: OrbitLevel
+var _current_level: OrbitLevel
+var _previous_level: OrbitLevel
 
 func _ready() -> void:
+	var level = current_level.instantiate() as OrbitLevel
+	_setup_level(level)
 	_setup_orbital_bodies(_current_level)
 	var flight: FlightController = _player.flight_controller
 
@@ -53,8 +55,8 @@ func _ready() -> void:
 
 	_camera_controller.on_flight_state_updated(flight.flight_state)
 	_camera_controller.setup(_player, self)
+	level.setup(_player)
 	_player.died.connect(_on_player_died)
-	_initial_spawner.spawn(_player)
 	_indicator_manager.setup(self, _player)
 	Sound.play_music(MUSIC_TRACK, music_volume_db)
 
@@ -78,6 +80,26 @@ func get_player() -> Player:
 
 func get_current_level() -> OrbitLevel:
 	return _current_level
+
+func _setup_level(next_level: OrbitLevel, position: Vector2 = Vector2.ZERO):
+	var previous_level
+	if not _current_level:
+		_current_level = next_level
+	else:
+		previous_level = current_level
+		if _current_level.last_level:
+			_victory_overlay.show()
+			return
+		
+	if _previous_level and previous_level:
+		previous_level.queue_free()
+		previous_level = _previous_level
+		
+	_levels.add_child(next_level)
+	next_level.place_after(position)
+	cached_wells = null
+	_setup_orbital_bodies(next_level)
+	_current_level = next_level
 
 func get_gravity_wells() -> Array[GravityWell]:
 	if cached_wells != null:
@@ -114,24 +136,7 @@ func _on_orbit_changed(_previous_well: GravityWell, well: GravityWell) -> void:
 		push_error("The next level scene must have an OrbitLevel root.")
 		return
 	
-	var _previous_level
-	if not current_level:
-		current_level = next_level
-	else:
-		_previous_level = current_level
-		if current_level.last_level:
-			_victory_overlay.show()
-			return
-		
-	if _previous_level and previous_level:
-		previous_level.queue_free()
-		previous_level = _previous_level
-		
-	_levels.add_child(next_level)
-	next_level.place_after(well.global_position)
-	cached_wells = null
-	_setup_orbital_bodies(next_level)
-	_current_level = next_level
+	_setup_level(next_level, well.global_position)
 
 func _on_player_died(impact_velocity: Vector2, cause: int) -> void:
 	_spawn_fragments(impact_velocity, cause)
@@ -140,10 +145,10 @@ func _on_player_died(impact_velocity: Vector2, cause: int) -> void:
 	_death_overlay.show()
 	_camera_controller.shake(18.0)
 	await get_tree().create_timer(respawn_delay).timeout
-	if not is_instance_valid(_player) or not is_instance_valid(_initial_spawner):
+	if not is_instance_valid(_player):
 		return
 	
-	_initial_spawner.spawn(_player)
+	_current_level.setup(_player)
 	_death_overlay.hide()
 
 func _spawn_fragments(impact_velocity: Vector2, cause: int) -> void:
