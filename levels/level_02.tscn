@@ -5,18 +5,21 @@
 [ext_resource type="Script" uid="uid://cb0gkp4hk0j3j" path="res://gravity_well/orbit_path_settings.gd" id="4_path_settings"]
 [ext_resource type="Script" uid="uid://bvcdrc1dq5ul0" path="res://gravity_well/orbit_path.gd" id="5_gia0r"]
 [ext_resource type="PackedScene" uid="uid://cyxa45mrshep7" path="res://entities/celestial_body/celestial_body.tscn" id="6_gia0r"]
+[ext_resource type="Script" uid="uid://k3jfxh1k3u4u" path="res://gravity_well/gravity_well.gd" id="6_mihb8"]
+[ext_resource type="PackedScene" path="res://gravity_well/belt.tscn" id="7_mihb8"]
 
 [sub_resource type="Resource" id="Resource_ep8wg"]
 script = ExtResource("4_path_settings")
-shape = 2
+shape = 1
+rectangle_size = Vector2(300, 240)
 triangle_size = Vector2(480, 200)
 metadata/_custom_type_script = "uid://cb0gkp4hk0j3j"
 
 [sub_resource type="Curve2D" id="Curve2D_didps"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 0, -100, 0, 0, 0, 0, 240, 100, 0, 0, 0, 0, -240, 100, 0, 0, 0, 0, 0, -100)
+"points": PackedVector2Array(0, 0, 0, 0, -150, -120, 0, 0, 0, 0, 150, -120, 0, 0, 0, 0, 150, 120, 0, 0, 0, 0, -150, 120, 0, 0, 0, 0, -150, -120)
 }
-point_count = 4
+point_count = 5
 
 [sub_resource type="Resource" id="Resource_dxn0r"]
 script = ExtResource("4_path_settings")
@@ -30,20 +33,47 @@ _data = {
 }
 point_count = 4
 
-[node name="Level" type="Node2D" unique_id=1757078607]
+[sub_resource type="Resource" id="Resource_mihb8"]
+script = ExtResource("4_path_settings")
+shape = 1
+rectangle_size = Vector2(300, 300)
+metadata/_custom_type_script = "uid://cb0gkp4hk0j3j"
+
+[sub_resource type="Curve2D" id="Curve2D_mihb8"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -150, -150, 0, 0, 0, 0, 150, -150, 0, 0, 0, 0, 150, 150, 0, 0, 0, 0, -150, 150, 0, 0, 0, 0, -150, -150)
+}
+point_count = 5
+
+[node name="Level2" type="Node2D" unique_id=1757078607]
 script = ExtResource("1_level")
 next_level_scene = ExtResource("2_didps")
 offset_from_previous_end = Vector2(1000, 0)
+last_level = true
+
+[node name="AsteroidBelt2" parent="." unique_id=497892369 node_paths=PackedStringArray("well") instance=ExtResource("7_mihb8")]
+position = Vector2(2356, -140)
+well = NodePath("../CelestialBody2/GravityWell")
+window_width = 1135.0
+object_count = 12
+allowed_ids = Array[StringName]([&"lollipop", &"pan", &"table", &"ufo"])
 
 [node name="CelestialBody" parent="." unique_id=603614431 instance=ExtResource("6_gia0r")]
-position = Vector2(1096, -11)
+position = Vector2(1038, 2)
 art_index = 3
 
-[node name="Art" parent="CelestialBody" index="2" unique_id=99560857]
+[node name="AsteroidBelt" parent="CelestialBody" unique_id=1944291704 node_paths=PackedStringArray("well") instance=ExtResource("7_mihb8")]
+position = Vector2(-543, 336)
+well = NodePath("../GravityWell")
+window_width = 630.0
+allowed_ids = Array[StringName]([&"crab", &"knight", &"kawaiicat", &"alien"])
+
+[node name="Art" parent="CelestialBody" index="3" unique_id=99560857]
 visible = true
 frame = 3
 
-[node name="GravityWell" parent="CelestialBody" index="4" unique_id=852460256]
+[node name="GravityWell" parent="CelestialBody" index="5" unique_id=852460256]
+affects_mask = 1
 orbit_path_settings = SubResource("Resource_ep8wg")
 
 [node name="OrbitPath" type="Path2D" parent="CelestialBody/GravityWell" index="0" unique_id=674513748]
@@ -59,6 +89,7 @@ visible = true
 frame = 6
 
 [node name="GravityWell" parent="CelestialBody2" index="4" unique_id=852460256]
+affects_mask = 1
 orbit_path_settings = SubResource("Resource_dxn0r")
 pull_strength = 200.0
 
@@ -66,22 +97,56 @@ pull_strength = 200.0
 curve = SubResource("Curve2D_gia0r")
 script = ExtResource("5_gia0r")
 
-[node name="CelestialBody" parent="CelestialBody2" unique_id=1257704173 instance=ExtResource("6_gia0r")]
-position = Vector2(-1624, -1897)
+[node name="Heart" parent="CelestialBody2" unique_id=1257704173 instance=ExtResource("6_gia0r")]
+position = Vector2(-993, -1500)
 art_index = 2
 
-[node name="Art" parent="CelestialBody2/CelestialBody" index="2" unique_id=99560857]
+[node name="Art" parent="CelestialBody2/Heart" index="2" unique_id=99560857]
 visible = true
 frame = 2
 
-[node name="CelestialBody3" parent="." unique_id=326177167 instance=ExtResource("6_gia0r")]
-position = Vector2(2802, 2763)
+[node name="GravityWell" parent="CelestialBody2/Heart" index="4" unique_id=852460256]
+affects_mask = 1
+orbit_path_settings = SubResource("Resource_mihb8")
+
+[node name="OrbitPath" type="Path2D" parent="CelestialBody2/Heart/GravityWell" index="0" unique_id=2061594846]
+curve = SubResource("Curve2D_mihb8")
+script = ExtResource("5_gia0r")
+
+[node name="GravityWell2" type="Node2D" parent="CelestialBody2" unique_id=1759406111]
+position = Vector2(-388, -671)
+script = ExtResource("6_mihb8")
+affects_mask = 1
+boost_multiplier = 2.0
+boost_direction = Vector2(-0.70710677, -0.70710677)
+metadata/_custom_type_script = "uid://k3jfxh1k3u4u"
+
+[node name="AsteroidBelt" parent="CelestialBody2" unique_id=1282895990 node_paths=PackedStringArray("well") instance=ExtResource("7_mihb8")]
+position = Vector2(-2421, -674)
+well = NodePath("../Heart/GravityWell")
+window_width = 470.0
+object_count = 40
+allowed_ids = Array[StringName]([&"egg", &"rollershoe", &"ufo", &"crab"])
+
+[node name="Stop" parent="." unique_id=326177167 instance=ExtResource("6_gia0r")]
+position = Vector2(1794, 1328)
 art_index = 0
 
-[node name="Art" parent="CelestialBody3" index="2" unique_id=99560857]
+[node name="Art" parent="Stop" index="2" unique_id=99560857]
 visible = true
+
+[node name="GravityWell" parent="Stop" index="4" unique_id=852460256]
+affects_mask = 1
+end_orbit = true
+
+[node name="GravityWell" type="Node2D" parent="." unique_id=1846071214]
+position = Vector2(1778, -516)
+script = ExtResource("6_mihb8")
+boost_multiplier = 2.0
+boost_direction = Vector2(0, 1)
+metadata/_custom_type_script = "uid://k3jfxh1k3u4u"
 
 [editable path="CelestialBody"]
 [editable path="CelestialBody2"]
-[editable path="CelestialBody2/CelestialBody"]
-[editable path="CelestialBody3"]
+[editable path="CelestialBody2/Heart"]
+[editable path="Stop"]
