@@ -7,6 +7,27 @@ var _source_curve: Curve2D
 var _basis_metric := Vector4.ZERO
 var _shape_revision: int = 0
 
+func rebuild_from_settings(settings: OrbitPathSettings) -> void:
+	if settings == null:
+		curve = null
+		return
+	match settings.shape:
+		OrbitPathSettings.Shape.CIRCLE:
+			rebuild_circle(settings.radius)
+		OrbitPathSettings.Shape.RECTANGLE:
+			rebuild_rectangle(settings.rectangle_size)
+		OrbitPathSettings.Shape.TRIANGLE:
+			rebuild_triangle(settings.triangle_size)
+		OrbitPathSettings.Shape.ELLIPSE:
+			rebuild_ellipse(settings.ellipse_size)
+		OrbitPathSettings.Shape.POLYGON:
+			rebuild_regular_polygon(settings.radius, settings.polygon_sides)
+		OrbitPathSettings.Shape.LISSAJOUS:
+			rebuild_lissajous(settings.lissajous_radii)
+
+func get_world_distance_scale() -> float:
+	return maxf(global_transform.x.length(), 0.001)
+
 func rebuild_circle(radius: float, segments: int = 64) -> void:
 	curve = Curve2D.new()
 
@@ -96,8 +117,7 @@ func get_world_bounds(path_offset: float = 0.0) -> Rect2:
 
 func get_path_length(path_offset: float = 0.0) -> float:
 	var route: Curve2D = _get_curve(path_offset)
-	return route.get_baked_length() if route != null else 0.0
-
+	return route.get_baked_length() * get_world_distance_scale() if route != null else 0.0
 
 func get_path_revision(path_offset: float = 0.0) -> int:
 	_get_curve(path_offset)
@@ -107,21 +127,22 @@ func nearest_distance(world_point: Vector2, path_offset: float = 0.0) -> float:
 	var route: Curve2D = _get_curve(path_offset)
 	if route == null or route.get_baked_length() <= 0.0:
 		return 0.0
-	return route.get_closest_offset(to_local(world_point))
-
+	return route.get_closest_offset(to_local(world_point)) * get_world_distance_scale()
 
 func nearest_distance_near(world_point: Vector2, reference: float, search_distance: float, path_offset: float = 0.0) -> float:
 	var route: Curve2D = _get_curve(path_offset)
 	var path_length: float = route.get_baked_length() if route != null else 0.0
 	if path_length <= 0.0:
 		return 0.0
-	var window: float = minf(maxf(search_distance, 0.0), path_length * 0.2)
+	var distance_scale: float = get_world_distance_scale()
+	var local_reference: float = reference / distance_scale
+	var window: float = minf(maxf(search_distance / distance_scale, 0.0), path_length * 0.2)
 	if window <= 0.0:
 		return reference
 	var local_point: Vector2 = to_local(world_point)
 	var points: PackedVector2Array = route.get_baked_points()
 	var travelled: float = 0.0
-	var best_distance: float = reference
+	var best_distance: float = local_reference
 	var best_error: float = INF
 	for i in range(points.size() - 1):
 		var segment: Vector2 = points[i + 1] - points[i]
@@ -129,10 +150,10 @@ func nearest_distance_near(world_point: Vector2, reference: float, search_distan
 		if segment_length <= 0.0:
 			continue
 		var midpoint: float = travelled + segment_length * 0.5
-		var lap: float = roundf((reference - midpoint) / path_length)
+		var lap: float = roundf((local_reference - midpoint) / path_length)
 		var start: float = travelled + lap * path_length
-		var lower: float = maxf(start, reference - window)
-		var upper: float = minf(start + segment_length, reference + window)
+		var lower: float = maxf(start, local_reference - window)
+		var upper: float = minf(start + segment_length, local_reference + window)
 		travelled += segment_length
 		if lower > upper:
 			continue
@@ -145,17 +166,17 @@ func nearest_distance_near(world_point: Vector2, reference: float, search_distan
 		var candidate: float = lerpf(lower, upper, weight)
 		var error: float = local_point.distance_squared_to(first + clipped * weight)
 		var tied_error: bool = is_equal_approx(error, best_error)
-		if (not tied_error and error < best_error) or (tied_error and absf(candidate - reference) < absf(best_distance - reference)):
+		if (not tied_error and error < best_error) or (tied_error and absf(candidate - local_reference) < absf(best_distance - local_reference)):
 			best_error = error
 			best_distance = candidate
-	return best_distance
+	return best_distance * distance_scale
 
 func point_at(distance: float, path_offset: float = 0.0) -> Vector2:
 	var route: Curve2D = _get_curve(path_offset)
 	var path_length: float = route.get_baked_length() if route != null else 0.0
 	if path_length <= 0.0:
 		return global_position
-	return to_global(route.sample_baked(fposmod(distance, path_length)))
+	return to_global(route.sample_baked(fposmod(distance / get_world_distance_scale(), path_length)))
 
 func tangent_at(distance: float, path_offset: float = 0.0) -> Vector2:
 	var route: Curve2D = _get_curve(path_offset)
@@ -163,7 +184,7 @@ func tangent_at(distance: float, path_offset: float = 0.0) -> Vector2:
 	if path_length <= 0.0:
 		return Vector2.ZERO
 	var points: PackedVector2Array = route.get_baked_points()
-	var remaining: float = fposmod(distance, path_length)
+	var remaining: float = fposmod(distance / get_world_distance_scale(), path_length)
 	var segment: Vector2 = Vector2.ZERO
 	for i in range(points.size() - 1):
 		var next_segment: Vector2 = points[i + 1] - points[i]
@@ -188,8 +209,9 @@ func normal_angle_at(distance: float, path_offset: float = 0.0) -> float:
 	if path_length <= 0.0:
 		return 0.0
 	var points: PackedVector2Array = route.get_baked_points()
-	var remaining: float = fposmod(distance, path_length)
-	var completed_laps: float = floorf(distance / path_length)
+	var local_distance: float = distance / get_world_distance_scale()
+	var remaining: float = fposmod(local_distance, path_length)
+	var completed_laps: float = floorf(local_distance / path_length)
 	var first_angle: float = 0.0
 	var previous_angle: float = 0.0
 	var unwrapped_angle: float = 0.0
@@ -231,7 +253,9 @@ func smoothed_normal_angle_at(distance: float, blend_distance: float, path_offse
 		return 0.0
 	if blend_distance <= 0.0:
 		return normal_angle_at(distance, path_offset)
-	var window: float = minf(blend_distance, path_length * 0.125)
+	var distance_scale: float = get_world_distance_scale()
+	var local_distance: float = distance / distance_scale
+	var window: float = minf(blend_distance / distance_scale, path_length * 0.125)
 	var points: PackedVector2Array = route.get_baked_points()
 	var corner_distances: PackedFloat64Array = []
 	var edge_angles: PackedFloat64Array = []
@@ -248,7 +272,7 @@ func smoothed_normal_angle_at(distance: float, blend_distance: float, path_offse
 	if edge_angles.is_empty():
 		return 0.0
 
-	var phase: float = fposmod(distance, path_length)
+	var phase: float = fposmod(local_distance, path_length)
 	var angle: float = edge_angles[0]
 	var corner_turns: PackedFloat64Array = []
 	var loop_turn: float = 0.0
@@ -260,7 +284,7 @@ func smoothed_normal_angle_at(distance: float, blend_distance: float, path_offse
 		if i > 0 and phase >= corner_distances[i]:
 			angle += turn
 	loop_turn = roundf(loop_turn / TAU) * TAU
-	angle += floorf(distance / path_length) * loop_turn
+	angle += floorf(local_distance / path_length) * loop_turn
 
 	for i in range(corner_turns.size()):
 		var offset: float = phase - corner_distances[i]
@@ -302,8 +326,9 @@ func _get_curve(path_offset: float) -> Curve2D:
 	route.bake_interval = curve.bake_interval
 	var points: PackedVector2Array = curve.get_baked_points()
 	var travelled: float = 0.0
+	var distance_scale: float = get_world_distance_scale()
 	for i in range(points.size() - 1):
-		var normal_angle: float = smoothed_normal_angle_at(travelled, curve.bake_interval * 2.0)
+		var normal_angle: float = smoothed_normal_angle_at(travelled * distance_scale, curve.bake_interval * 2.0 * distance_scale)
 		var world_offset: Vector2 = Vector2.from_angle(normal_angle) * path_offset
 		var local_offset: Vector2 = to_local(global_position + world_offset)
 		route.add_point(points[i] + local_offset)
@@ -318,7 +343,7 @@ func get_bounding_radius() -> float:
 	var radius: float = 0.0
 	if curve != null:
 		for point in curve.get_baked_points():
-			radius = maxf(radius, point.length())
+			radius = maxf(radius, global_position.distance_to(to_global(point)))
 	return radius
 	
 	

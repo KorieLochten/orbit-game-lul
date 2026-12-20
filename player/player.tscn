@@ -12,6 +12,12 @@
 [ext_resource type="Texture2D" uid="uid://dhsjqgmh38se3" path="res://player/art/panel_right.png" id="6_xpsff"]
 [ext_resource type="Texture2D" uid="uid://cdeqd3itpiseq" path="res://player/art/thruster.png" id="7_pb2vj"]
 [ext_resource type="Script" uid="uid://c6l6qj72js8pc" path="res://shared/scripts/orbit_controller.gd" id="8_orbit_controller"]
+[ext_resource type="Script" uid="uid://drey1oouapa31" path="res://shared/scripts/well_controller.gd" id="9_well_controller"]
+[ext_resource type="Script" uid="uid://0rfcs3wxc2je" path="res://player/charge_audio_controller.gd" id="charge_audio_script"]
+[ext_resource type="AudioStream" uid="uid://d001juw2sre8s" path="res://shared/audio/charge.wav" id="charge_audio_stream"]
+[ext_resource type="Script" uid="uid://ck44i75wuxplq" path="res://player/free_flight_timeout_controller.gd" id="free_flight_timeout_script"]
+[ext_resource type="AudioStream" uid="uid://d3ftcviv8s1g" path="res://shared/audio/death_by_wait.wav" id="free_flight_timeout_sound"]
+[ext_resource type="AudioStream" uid="uid://2m6woe5m6dtl" path="res://shared/audio/launch.wav" id="launch_audio_stream"]
 
 [sub_resource type="Gradient" id="Gradient_ebec5"]
 offsets = PackedFloat32Array(0, 0, 0.17261904, 0.39285713, 0.66071427, 0.875)
@@ -21,6 +27,7 @@ colors = PackedColorArray(0.358, 0, 1.375, 1, 0.036, 0, 1.398, 1, 0, 0.20000005,
 size = Vector2(33, 52)
 
 [node name="Player" type="CharacterBody2D" unique_id=720939444]
+collision_mask = 5
 script = ExtResource("1_4cq66")
 gravity_layer = 1
 mass_radius = 65.0
@@ -29,11 +36,29 @@ initial_velocity = Vector2(150, 0)
 [node name="OrbitController" type="Node" parent="." unique_id=1613477097]
 script = ExtResource("8_orbit_controller")
 
+[node name="WellController" type="Node" parent="." unique_id=1868169976]
+script = ExtResource("9_well_controller")
+
 [node name="FlightController" type="Node" parent="." unique_id=1322823619]
 script = ExtResource("2_pmrbh")
 charge_amplifier_per_lap = 2.055
 max_charge_amplifier = 6.72
+launch_duration = 0.5
 debug_flight_state = true
+
+[node name="ChargeAudioController" type="AudioStreamPlayer" parent="." unique_id=219225436]
+stream = ExtResource("charge_audio_stream")
+script = ExtResource("charge_audio_script")
+
+[node name="LaunchAudio" type="AudioStreamPlayer" parent="." unique_id=1431344868]
+stream = ExtResource("launch_audio_stream")
+volume_db = -12.0
+
+[node name="FreeFlightTimeout" type="AudioStreamPlayer" parent="." unique_id=1575863169]
+stream = ExtResource("free_flight_timeout_sound")
+volume_db = -12.0
+script = ExtResource("free_flight_timeout_script")
+free_flight_seconds = 0.30000000000000004
 
 [node name="FacingController" type="Node" parent="." unique_id=882373828]
 script = ExtResource("3_o1dwe")
@@ -115,6 +140,5 @@ use_parent_material = true
 texture = ExtResource("3_xpsff")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=660204960]
-visible = false
 position = Vector2(-0.5, 0)
 shape = SubResource("RectangleShape2D_5saxn")

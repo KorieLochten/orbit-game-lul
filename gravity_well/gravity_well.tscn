@@ -1,20 +1,9 @@
 [gd_scene format=3 uid="uid://4t0xtxq0v28f"]
 
 [ext_resource type="Script" uid="uid://k3jfxh1k3u4u" path="res://gravity_well/gravity_well.gd" id="1_lm3b4"]
-[ext_resource type="Script" uid="uid://bvcdrc1dq5ul0" path="res://gravity_well/orbit_path.gd" id="4_b8fyh"]
-
-[sub_resource type="Curve2D" id="Curve2D_cg1c0"]
-_data = {
-"points": PackedVector2Array(0, 0, 0, 0, -120, -80, 0, 0, 0, 0, 120, -80, 0, 0, 0, 0, 120, 80, 0, 0, 0, 0, -120, 80, 0, 0, 0, 0, -120, -80)
-}
-point_count = 5
 
 [node name="GravityWell" type="Node2D" unique_id=852460256]
 script = ExtResource("1_lm3b4")
 affects_mask = 1
-orbit_shape = 1
-
-[node name="OrbitPath" type="Path2D" parent="." unique_id=1400331615]
-visible = false
-curve = SubResource("Curve2D_cg1c0")
-script = ExtResource("4_b8fyh")
+orbit_line_width = 0.5
+debug_show_orbit_bounds = true

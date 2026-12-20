@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://gravity_well/belt.gd" id="1_belt"]
+
+[node name="AsteroidBelt" type="Node2D"]
+z_index = 5
+script = ExtResource("1_belt")

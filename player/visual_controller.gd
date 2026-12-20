@@ -14,7 +14,6 @@ var _flap_tween: Tween
 
 var _body: OrbitalBody
 var _flight_controller: FlightController
-#TODO something
 var current_charged_start: float
 
 @export var duration = 2.0

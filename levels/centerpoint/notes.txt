@@ -1,3 +1,0 @@
-Large circle of planets.
-The checkpoint is in the centre. The map is too big to see it.
-The planets could be placed in a way that it's hard to crash out, so you can keep trying.

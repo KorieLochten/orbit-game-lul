@@ -3,8 +3,8 @@
 [ext_resource type="Script" uid="uid://bvieaa10u40w8" path="res://entities/celestial_body/celestial_body.gd" id="1_xg7jo"]
 [ext_resource type="Script" uid="uid://c6l6qj72js8pc" path="res://shared/scripts/orbit_controller.gd" id="2_q57ts"]
 [ext_resource type="PackedScene" uid="uid://4t0xtxq0v28f" path="res://gravity_well/gravity_well.tscn" id="3_mp3vi"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_mp3vi"]
+[ext_resource type="Script" uid="uid://drey1oouapa31" path="res://shared/scripts/well_controller.gd" id="4_well_controller"]
+[ext_resource type="Texture2D" uid="uid://cn8f70ofvn8d6" path="res://shared/art/sprite_sheets/celestial_spritesheet.png" id="5_celestial_sheet"]
 
 [node name="CelestialBody" type="CharacterBody2D" unique_id=603614431]
 script = ExtResource("1_xg7jo")
@@ -13,8 +13,16 @@ script = ExtResource("1_xg7jo")
 script = ExtResource("2_q57ts")
 metadata/_custom_type_script = "uid://c6l6qj72js8pc"
 
+[node name="WellController" type="Node" parent="." unique_id=1767551505]
+script = ExtResource("4_well_controller")
+
+[node name="Art" type="Sprite2D" parent="." unique_id=99560857]
+visible = false
+texture = ExtResource("5_celestial_sheet")
+hframes = 4
+vframes = 4
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=633219089]
-shape = SubResource("RectangleShape2D_mp3vi")
 metadata/_edit_lock_ = true
 
 [node name="GravityWell" parent="." unique_id=852460256 instance=ExtResource("3_mp3vi")]

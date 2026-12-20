@@ -1,12 +1,11 @@
-[gd_scene format=3 uid="uid://bdhajalo5shum"]
+[gd_scene format=4 uid="uid://dhcj1pgq5bkcd"]
 
 [ext_resource type="PackedScene" uid="uid://b2xt4etrqpkdx" path="res://player/player.tscn" id="1_f3sb7"]
 [ext_resource type="Script" uid="uid://davlybioeu8yl" path="res://world/camera_controller.gd" id="2_camera"]
-[ext_resource type="PackedScene" uid="uid://3f1vwlu77kld" path="res://levels/game_levels/game_tutorial.tscn" id="2_fn3g3"]
+[ext_resource type="PackedScene" uid="uid://c0a1w86ow0i5u" path="res://levels/level_01.tscn" id="2_level"]
 [ext_resource type="Shader" uid="uid://srd4npc8ocyg" path="res://world/space.gdshader" id="2_space"]
 [ext_resource type="Script" uid="uid://bfpabcn5oghx1" path="res://world/world.gd" id="3_orbit_world"]
-[ext_resource type="PackedScene" uid="uid://dconopt0uqrge" path="res://levels/game_levels/game_level01.tscn" id="3_sc4t8"]
-[ext_resource type="PackedScene" uid="uid://dneaqnewcghoe" path="res://ui/fader_layer.tscn" id="7_sc4t8"]
+[ext_resource type="Script" uid="uid://2y1nvaqh675j" path="res://world/indicator_manager.gd" id="4_indicator_manager"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_h5o24"]
 shader = ExtResource("2_space")
@@ -25,12 +24,15 @@ shader_parameter/pixelate_count = 1000.0
 
 [node name="World" type="Node2D" unique_id=217423258]
 script = ExtResource("3_orbit_world")
-levels = Array[PackedScene]([ExtResource("2_fn3g3"), ExtResource("3_sc4t8")])
 
 [node name="CameraController" type="Node" parent="." unique_id=2006552574]
 script = ExtResource("2_camera")
 orbit_padding = 250.0
-charging_shake_intensity = 0.0
+charging_shake_intensity = 4.0
+
+[node name="Indicators" type="CanvasLayer" parent="." unique_id=1965602471]
+layer = 5
+script = ExtResource("4_indicator_manager")
 
 [node name="SpaceBackground" type="CanvasLayer" parent="." unique_id=1584479402]
 layer = -1
@@ -45,49 +47,50 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0.003921569, 0.003921569, 0.003921569, 1)
 
-[node name="Player" parent="." unique_id=720939444 instance=ExtResource("1_f3sb7")]
+[node name="DeathFeedback" type="CanvasLayer" parent="." unique_id=1502008790]
+layer = 10
 
-[node name="DebugLevelSelect" type="CanvasLayer" parent="." unique_id=2146756572]
-
-[node name="Control" type="Control" parent="DebugLevelSelect" unique_id=1632359022]
-layout_mode = 3
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 0
-
-[node name="HBoxContainer" type="HBoxContainer" parent="DebugLevelSelect/Control" unique_id=1360096815]
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -62.0
-offset_top = -31.0
-offset_right = 62.0
-grow_horizontal = 2
-grow_vertical = 0
-
-[node name="Button" type="Button" parent="DebugLevelSelect/Control/HBoxContainer" unique_id=1249271955]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Previous"
-
-[node name="Button2" type="Button" parent="DebugLevelSelect/Control/HBoxContainer" unique_id=406054533]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Next"
-
-[node name="FaderLayer" parent="." unique_id=332976203 instance=ExtResource("7_sc4t8")]
+[node name="Overlay" type="ColorRect" parent="DeathFeedback" unique_id=1233371177]
 visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.35, 0.02, 0.05, 0.42)
 
-[connection signal="pressed" from="DebugLevelSelect/Control/HBoxContainer/Button" to="." method="_on_button_pressed"]
-[connection signal="pressed" from="DebugLevelSelect/Control/HBoxContainer/Button2" to="." method="_on_button_2_pressed"]
-[connection signal="fade_ended" from="FaderLayer" to="." method="_on_fader_layer_fade_ended"]
-[connection signal="fade_started" from="FaderLayer" to="." method="_on_fader_layer_fade_started"]
+[node name="Label" type="Label" parent="DeathFeedback/Overlay" unique_id=1779878676]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -240.0
+offset_top = -60.0
+offset_right = 240.0
+offset_bottom = 60.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.88, 1)
+theme_override_font_sizes/font_size = 40
+text = "DESTROYED"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Player" parent="." unique_id=720939444 instance=ExtResource("1_f3sb7")]
+z_index = 100
+position = Vector2(-1478, 349)
+launch_volume_variation_db = 0.0
+launch_pitch_variation = 0.0
+
+[node name="Fragments" type="Node2D" parent="." unique_id=795202268]
+z_index = 100
+
+[node name="Levels" type="Node2D" parent="." unique_id=882917734]
+
+[node name="Level" parent="Levels" unique_id=2099284221 instance=ExtResource("2_level")]
+position = Vector2(12, -13)
 
 [editable path="Player"]

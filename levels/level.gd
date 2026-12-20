@@ -1,15 +1,17 @@
 class_name OrbitLevel
 extends Node2D
 
+@export var next_level_scene: PackedScene
 
-@export var _player_spawn: PlayerSpawner
+@export var offset_from_previous_end: Vector2 = Vector2.ZERO
 
+func place_after(previous_end_position: Vector2) -> void:
+	global_position = previous_end_position + offset_from_previous_end
 
-func get_player_spawn() -> PlayerSpawner:
-	return _player_spawn
-
-func get_spawn_transform() -> Transform2D:
-	if not _player_spawn:
-		return Transform2D(0.0, Vector2.ZERO)
-
-	return _player_spawn.global_transform
+func get_gravity_wells() -> Array[GravityWell]:
+	var wells: Array[GravityWell] = []
+	for node in get_tree().get_nodes_in_group("gravity_wells"):
+		var well := node as GravityWell
+		if is_instance_valid(well) and not well.is_queued_for_deletion() and is_ancestor_of(well):
+			wells.append(well)
+	return wells

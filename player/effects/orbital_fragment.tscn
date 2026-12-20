@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://player/effects/orbital_fragment.gd" id="1_fragment"]
+[ext_resource type="Script" path="res://shared/scripts/well_controller.gd" id="2_wells"]
+[ext_resource type="Script" path="res://shared/scripts/orbit_controller.gd" id="3_orbit"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fragment"]
+radius = 8.0
+
+[node name="OrbitalFragment" type="CharacterBody2D"]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_fragment")
+gravity_layer = 1
+mass_radius = 16.0
+
+[node name="WellController" type="Node" parent="."]
+script = ExtResource("2_wells")
+
+[node name="OrbitController" type="Node" parent="."]
+script = ExtResource("3_orbit")
+orbit_guidance = 0.35
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_fragment")

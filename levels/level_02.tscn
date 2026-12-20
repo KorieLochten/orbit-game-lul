@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://cl2aij3wcydi6" path="res://levels/level.gd" id="1_level"]
+[ext_resource type="PackedScene" uid="uid://4t0xtxq0v28f" path="res://gravity_well/gravity_well.tscn" id="3_well"]
+[ext_resource type="Script" uid="uid://cb0gkp4hk0j3j" path="res://gravity_well/orbit_path_settings.gd" id="4_path_settings"]
+
+[sub_resource type="Resource" id="PathSettings_circle"]
+resource_local_to_scene = true
+script = ExtResource("4_path_settings")
+
+[node name="Level" type="Node2D"]
+script = ExtResource("1_level")
+offset_from_previous_end = Vector2(500, 0)
+
+[node name="GravityWell" parent="." instance=ExtResource("3_well")]
+position = Vector2(1100, 0)
+orbit_path_settings = SubResource("PathSettings_circle")
+end_orbit = true
