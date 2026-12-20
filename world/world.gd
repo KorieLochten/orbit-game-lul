@@ -29,6 +29,9 @@ func _ready() -> void:
 	_camera_controller.on_flight_state_updated(flight.flight_state)
 	_camera_controller.setup(_player)
 	
+	
+	_player.flight_controller.orbit_changed.connect(_on_well_changed)
+	
 
 	change_current_level(levels[_current_level])
 	
@@ -120,3 +123,9 @@ func _on_button_2_pressed() -> void:
 	_current_level = (_current_level + 1) % len(levels) 
 	change_current_level(levels[_current_level])
 	pass # Replace with function body.
+
+func _on_well_changed(_prev: GravityWell, cur: GravityWell):
+	if cur.end_orbit:
+		_current_level = (_current_level + 1) % len(levels) 
+		change_current_level(levels[_current_level])
+	pass
