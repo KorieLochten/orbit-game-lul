@@ -37,10 +37,11 @@ debug_flight_state = true
 [node name="FacingController" type="Node" parent="." unique_id=882373828]
 script = ExtResource("3_o1dwe")
 
-[node name="VisualController" type="Node2D" parent="." unique_id=1290200779]
+[node name="VisualController" type="Node2D" parent="." unique_id=1290200779 node_paths=PackedStringArray("dish")]
 material = ExtResource("4_2ieo8")
 scale = Vector2(0.025, 0.025)
 script = ExtResource("4_8t03j")
+dish = NodePath("Dish")
 metadata/_edit_group_ = true
 metadata/_edit_lock_ = true
 
@@ -52,7 +53,6 @@ texture = ExtResource("2_78o8j")
 [node name="Dish" type="Sprite2D" parent="VisualController" unique_id=1291530559]
 use_parent_material = true
 position = Vector2(1.02, -1360)
-rotation = 6.274459
 texture = ExtResource("4_pb2vj")
 offset = Vector2(289.905, -256.2)
 
@@ -74,6 +74,7 @@ position = Vector2(0, 1240)
 texture = ExtResource("7_pb2vj")
 
 [node name="Smoke" type="CPUParticles2D" parent="VisualController" unique_id=1841118198]
+unique_name_in_owner = true
 show_behind_parent = true
 position = Vector2(0, 2000)
 scale = Vector2(39.99999, 39.99999)
@@ -89,6 +90,7 @@ scale_amount_max = 13.0
 color = Color(0.80859375, 0.80859375, 0.80859375, 1)
 
 [node name="Fire" type="CPUParticles2D" parent="VisualController" unique_id=622964441]
+unique_name_in_owner = true
 show_behind_parent = true
 position = Vector2(0, 1700)
 scale = Vector2(39.99998, 39.99998)
