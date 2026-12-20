@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://dkh1kjrt0jc4p"]
 
+[ext_resource type="Script" uid="uid://dn35td0svlm3l" path="res://ui/main_menu.gd" id="1_0dkrt"]
 [ext_resource type="PackedScene" uid="uid://b2xt4etrqpkdx" path="res://player/player.tscn" id="1_oa53l"]
+[ext_resource type="PackedScene" uid="uid://dhcj1pgq5bkcd" path="res://world/world.tscn" id="2_wk0pr"]
 
 [node name="MainMenu" type="Control" unique_id=1623942865]
 layout_mode = 3
@@ -9,6 +11,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_0dkrt")
+game = ExtResource("2_wk0pr")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1116997637]
 layout_mode = 1
@@ -49,12 +53,12 @@ theme_override_constants/margin_bottom = 120
 [node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/MarginContainer/VBoxContainer/MarginContainer2" unique_id=255358307]
 layout_mode = 2
 
-[node name="Button" type="Button" parent="HBoxContainer/MarginContainer/VBoxContainer/MarginContainer2/HBoxContainer" unique_id=817264799]
+[node name="PlayButton" type="Button" parent="HBoxContainer/MarginContainer/VBoxContainer/MarginContainer2/HBoxContainer" unique_id=817264799]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "PLAY"
 
-[node name="Button2" type="Button" parent="HBoxContainer/MarginContainer/VBoxContainer/MarginContainer2/HBoxContainer" unique_id=653560335]
+[node name="ExitButton" type="Button" parent="HBoxContainer/MarginContainer/VBoxContainer/MarginContainer2/HBoxContainer" unique_id=653560335]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "EXIT"
@@ -71,6 +75,7 @@ layout_mode = 2
 size_flags_vertical = 3
 
 [node name="CenterContainer" type="CenterContainer" parent="HBoxContainer/MarginContainer2/VBoxContainer/MarginContainer" unique_id=567914480]
+visible = false
 layout_mode = 2
 
 [node name="Button" type="Button" parent="HBoxContainer/MarginContainer2/VBoxContainer/MarginContainer/CenterContainer" unique_id=1460383653]
@@ -88,3 +93,8 @@ position = Vector2(222, 152)
 rotation = 0.65449846
 scale = Vector2(2, 2)
 initial_velocity = Vector2(0, 0)
+
+[connection signal="pressed" from="HBoxContainer/MarginContainer/VBoxContainer/MarginContainer2/HBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="HBoxContainer/MarginContainer/VBoxContainer/MarginContainer2/HBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]
+
+[editable path="HBoxContainer/MarginContainer2/VBoxContainer/MarginContainer2/Player"]
