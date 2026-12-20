@@ -59,7 +59,7 @@ func rebuild_regular_polygon(radius: float, sides: int, start_angle: float = -PI
 	curve.add_point(curve.get_point_position(0))
 
 func rebuild_lissajous(
-	radii: Vector2 = Vector2(160.0, 80.0),
+	radii: Vector2,
 	a: int = 1,
 	b: int = 2,
 	phase_shift: float = 0.0,
@@ -79,6 +79,20 @@ func rebuild_lissajous(
 		curve.add_point(point)
 
 	curve.add_point(curve.get_point_position(0))
+
+func get_world_bounds(path_offset: float = 0.0) -> Rect2:
+	var route: Curve2D = _get_curve(path_offset)
+	if route == null:
+		return Rect2(global_position, Vector2.ZERO)
+
+	var points: PackedVector2Array = route.get_baked_points()
+	if points.is_empty():
+		return Rect2(global_position, Vector2.ZERO)
+
+	var bounds := Rect2(to_global(points[0]), Vector2.ZERO)
+	for point in points:
+		bounds = bounds.expand(to_global(point))
+	return bounds
 
 func get_path_length(path_offset: float = 0.0) -> float:
 	var route: Curve2D = _get_curve(path_offset)
@@ -267,7 +281,6 @@ func _clear_offset_curves() -> void:
 	_shape_revision += 1
 
 
-## Cache one continuous center route per requested offset; the source path stays unchanged.
 func _get_curve(path_offset: float) -> Curve2D:
 	if curve == null:
 		return null

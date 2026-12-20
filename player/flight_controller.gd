@@ -112,7 +112,7 @@ func is_following_orbit() -> bool:
 func record_orbit_travel(forward_distance: float) -> void:
 	if flight_state != FlightState.CHARGING or not is_instance_valid(active_well):
 		return
-	if active_well.get_distance_to_orbit(_body.global_position) <= settle_path_tolerance:
+	if active_well.get_distance_to_orbit(_body.global_position, _body.orbit_path_offset) <= settle_path_tolerance:
 		_charged_distance += forward_distance
 
 func _on_well_changed(previous_well: GravityWell, well: GravityWell) -> void:
@@ -215,7 +215,7 @@ func _begin_charging() -> void:
 
 
 func _update_charging() -> void:
-	var laps_charged: float = maxf(_charged_distance, 0.0) / active_well.get_orbit_length()
+	var laps_charged: float = maxf(_charged_distance, 0.0) / active_well.get_orbit_length(_body.orbit_path_offset)
 	var charge_amplifier: float = minf(1.0 + charge_amplifier_per_lap * laps_charged, max_charge_amplifier)
 	_orbit_controller.target_speed = _charge_base_orbit_speed * charge_amplifier
 
@@ -229,9 +229,9 @@ func _release_orbit() -> void:
 func _is_orbiting() -> bool:
 	if not is_instance_valid(active_well) or not active_well.has_orbit_path():
 		return false
-	var distance: float = active_well.get_nearest_orbit_distance(_body.global_position)
-	var point: Vector2 = active_well.get_orbit_point(distance)
-	var tangent: Vector2 = active_well.get_orbit_forward(distance) * _body.current_direction
+	var distance: float = active_well.get_nearest_orbit_distance(_body.global_position, _body.orbit_path_offset)
+	var point: Vector2 = active_well.get_orbit_point(distance, _body.orbit_path_offset)
+	var tangent: Vector2 = active_well.get_orbit_forward(distance, _body.orbit_path_offset) * _body.current_direction
 	var relative_velocity: Vector2 = _body.velocity - active_well.get_source_velocity()
 	var alignment: float = relative_velocity.normalized().dot(tangent)
 

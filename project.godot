@@ -15,10 +15,6 @@ run/main_scene="uid://dhcj1pgq5bkcd"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
 
-[autoload]
-
-CameraManager="*uid://dskmp6yjosy1c"
-
 [display]
 
 window/size/viewport_width=1280

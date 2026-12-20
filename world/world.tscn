@@ -1,13 +1,21 @@
 [gd_scene format=3 uid="uid://dhcj1pgq5bkcd"]
 
 [ext_resource type="PackedScene" uid="uid://b2xt4etrqpkdx" path="res://player/player.tscn" id="1_f3sb7"]
-[ext_resource type="PackedScene" path="res://levels/level_01.tscn" id="2_level"]
+[ext_resource type="Script" uid="uid://davlybioeu8yl" path="res://world/camera_controller.gd" id="2_h5o24"]
+[ext_resource type="PackedScene" uid="uid://c0a1w86ow0i5u" path="res://levels/level_01.tscn" id="2_level"]
 [ext_resource type="Script" uid="uid://bfpabcn5oghx1" path="res://world/world.gd" id="3_orbit_world"]
 
 [node name="World" type="Node2D" unique_id=217423258]
 script = ExtResource("3_orbit_world")
 
+[node name="CameraController" type="Node" parent="." unique_id=2006552574]
+script = ExtResource("2_h5o24")
+orbit_padding = 250.0
+charging_shake_intensity = 4.0
+
 [node name="Player" parent="." unique_id=720939444 instance=ExtResource("1_f3sb7")]
-position = Vector2(-666, -38)
+position = Vector2(-1557, 348)
 
 [node name="Level" parent="." unique_id=2099284221 instance=ExtResource("2_level")]
+
+[editable path="Player"]
