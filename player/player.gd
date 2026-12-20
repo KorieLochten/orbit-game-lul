@@ -4,7 +4,11 @@ extends OrbitalBody
 
 @onready var flight_controller: FlightController = $FlightController
 @onready var visual_controller: VisualController = $VisualController
-@onready var _camera: Camera2D = $Camera2D
+#@onready var _camera: Camera2D = $Camera2D
+
+#TODO Panel Collision
+#TODO Destruct
+#TODO orbital controller directional weight offset
 
 func _ready() -> void:
 	super._ready()
@@ -18,7 +22,7 @@ func _ready() -> void:
 func reset_for_level(spawn_transform: Transform2D) -> void:
 	super.reset_for_level(spawn_transform)
 	flight_controller.reset()
-	_camera.reset_smoothing()
+	#_camera.reset_smoothing()
 
 func _update_orbit(wells: Array[GravityWell], delta: float) -> void:
 	flight_controller.update_flight(wells, Input.is_action_pressed("thrust"), delta)

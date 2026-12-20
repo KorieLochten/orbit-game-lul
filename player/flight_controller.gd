@@ -169,6 +169,17 @@ func _change_flight_state(next_state: FlightState) -> void:
 	flight_state = next_state
 	if next_state == FlightState.LIFT_OFF:
 		_orbit_controller.set_well(null)
+		
+		var curr_dir_norm = _body.velocity.normalized()
+		
+		if (curr_dir_norm.x < 0 and curr_dir_norm.y < 0) or (curr_dir_norm.x > 0 and curr_dir_norm.y > 0):
+			_body.current_direction = -1.0
+			print("Yay counter clockwise")
+		else:
+			_body.current_direction = 1.0
+			print("Yay clockwise")
+			
+		
 	if debug_flight_state:
 		var well_name: String = str(active_well.name) if is_instance_valid(active_well) else "none"
 		print("Flight: %s -> %s | well=%s" % [FlightState.keys()[previous_state], FlightState.keys()[next_state], well_name])
@@ -205,7 +216,7 @@ func _is_orbiting() -> bool:
 		return false
 	var distance: float = active_well.get_nearest_orbit_distance(_body.global_position)
 	var point: Vector2 = active_well.get_orbit_point(distance)
-	var tangent: Vector2 = active_well.get_orbit_forward(distance) * active_well.orbit_dir
+	var tangent: Vector2 = active_well.get_orbit_forward(distance) * _body.current_direction
 	var relative_velocity: Vector2 = _body.velocity - active_well.get_source_velocity()
 	var alignment: float = relative_velocity.normalized().dot(tangent)
 
@@ -215,23 +226,7 @@ func _is_orbiting() -> bool:
 		and relative_velocity.dot(tangent) > settle_min_orbit_speed
 	)
 
-
 func _log_flight_state(delta: float) -> void:
 	if not debug_flight_state:
 		return
-	_debug_state_log_time += delta
-	if _debug_state_log_time < 1.0:
-		return
-	_debug_state_log_time = 0.0
-	var source_name: String = str(launched_from.name) if is_instance_valid(launched_from) else "none"
-	if not is_instance_valid(active_well) or not active_well.has_orbit_path():
-		print("Flight: %s | well=none | blocked_source=%s | launch_time_left=%s" % [FlightState.keys()[flight_state], source_name, launch_time_left])
-		return
-	var distance: float = active_well.get_nearest_orbit_distance(_body.global_position)
-	var point: Vector2 = active_well.get_orbit_point(distance)
-	var tangent: Vector2 = active_well.get_orbit_forward(distance) * active_well.orbit_dir
-	var relative_velocity: Vector2 = _body.velocity - active_well.get_source_velocity()
-	var alignment: float = clampf(relative_velocity.normalized().dot(tangent), -1.0, 1.0)
-	var drift_angle: float = rad_to_deg(acos(alignment))
-	var forward_speed: float = relative_velocity.dot(tangent)
-	print("Flight: %s | well=%s | path=%.1f/%.1f px | drift=%.1f/%.1f deg | forward=%.1f/%.1f px/s | settling=%.2f/%.2f s | blocked_source=%s | angle=%s" % [FlightState.keys()[flight_state], active_well.name, _body.global_position.distance_to(point), settle_path_tolerance, drift_angle, settle_max_drift_angle, forward_speed, settle_min_orbit_speed, _settled_time, settle_duration, source_name, _body.global_rotation])
+	
