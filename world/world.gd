@@ -3,9 +3,23 @@ extends Node2D
 
 @onready var _player: Player = $Player
 @onready var _level: Node2D = $Level
+@onready var _camera_controller: CameraController = $CameraController
+
+var cached_wells = null
 
 func _ready() -> void:
 	_setup_orbital_bodies()
+	var flight: FlightController = _player.flight_controller
+
+	flight.flight_state_updated.connect(
+		_camera_controller.on_flight_state_updated
+	)
+	flight.orbit_changed.connect(
+		_camera_controller.on_orbit_changed
+	)
+
+	_camera_controller.on_flight_state_updated(flight.flight_state)
+	_camera_controller.setup(_player)
 	var spawners: Array[PlayerSpawner] = _get_player_spawners(_level)
 	assert(spawners.size() == 1, "A level needs exactly one PlayerSpawner.")
 	spawners[0].spawn(_player)
@@ -13,41 +27,19 @@ func _ready() -> void:
 func get_player() -> Player:
 	return _player
 
-
 func get_current_level() -> Node2D:
 	return _level
 
-
 func get_gravity_wells() -> Array[GravityWell]:
+	if cached_wells != null:
+		return cached_wells
 	var wells: Array[GravityWell] = []
 	for node in get_tree().get_nodes_in_group("gravity_wells"):
 		var well := node as GravityWell
 		if is_instance_valid(well) and not well.is_queued_for_deletion() and _level.is_ancestor_of(well):
 			wells.append(well)
+	cached_wells = wells
 	return wells
-
-
-func load_level(scene: PackedScene) -> bool:
-	if scene == null or not scene.can_instantiate():
-		return false
-	var instance: Node = scene.instantiate()
-	var next_level := instance as Node2D
-	if next_level == null or next_level is OrbitWorld:
-		instance.free()
-		return false
-	var spawners: Array[PlayerSpawner] = _get_player_spawners(next_level)
-	if spawners.size() != 1:
-		next_level.free()
-		return false
-
-	remove_child(_level)
-	_level.queue_free()
-	_level = next_level
-	_level.name = "Level"
-	add_child(_level)
-	_setup_orbital_bodies()
-	spawners[0].spawn(_player)
-	return true
 
 func _get_player_spawners(level: Node2D) -> Array[PlayerSpawner]:
 	var spawners: Array[PlayerSpawner] = []
@@ -65,3 +57,5 @@ func _setup_orbital_bodies() -> void:
 			
 		if body == _player or _level.is_ancestor_of(body):
 			body.setup(self)
+			
+	
