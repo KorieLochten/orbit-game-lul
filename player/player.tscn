@@ -22,6 +22,7 @@ colors = PackedColorArray(0.358, 0, 1.375, 1, 0.036, 0, 1.398, 1, 0, 0.20000005,
 size = Vector2(33, 52)
 
 [node name="Player" type="CharacterBody2D" unique_id=720939444]
+collision_mask = 5
 script = ExtResource("1_4cq66")
 gravity_layer = 1
 mass_radius = 65.0

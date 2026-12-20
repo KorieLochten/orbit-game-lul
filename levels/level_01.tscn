@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://cb0gkp4hk0j3j" path="res://gravity_well/orbit_path_settings.gd" id="2_path_settings"]
 [ext_resource type="PackedScene" uid="uid://4t0xtxq0v28f" path="res://gravity_well/gravity_well.tscn" id="2_well"]
 [ext_resource type="PackedScene" uid="uid://cyxa45mrshep7" path="res://entities/celestial_body/celestial_body.tscn" id="3_81a5f"]
+[ext_resource type="PackedScene" path="res://gravity_well/belt.tscn" id="main_belt"]
 
 [sub_resource type="Resource" id="PathSettings_goal"]
 resource_local_to_scene = true
@@ -124,6 +125,12 @@ orbit_path_settings = SubResource("PathSettings_large_circle")
 base_orbit_speed = 157.95
 attraction_range = 112.71
 pull_strength = 50.27
+
+[node name="AsteroidBelt" parent="CelestialBody2" unique_id=1232062340 node_paths=PackedStringArray("well") instance=ExtResource("main_belt")]
+well = NodePath("../GravityWell")
+window_width = 350.0
+random_seed = 12
+object_scale = 0.65
 
 [editable path="CelestialBody"]
 [editable path="CelestialBody3"]

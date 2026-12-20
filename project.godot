@@ -63,6 +63,11 @@ thrust={
 )]
 }
 
+[layer_names]
+
+2d_physics/layer_1="Bodies"
+2d_physics/layer_3="Solid hazards"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"
