@@ -2,8 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://b2xt4etrqpkdx" path="res://player/player.tscn" id="1_f3sb7"]
 [ext_resource type="Script" uid="uid://davlybioeu8yl" path="res://world/camera_controller.gd" id="2_camera"]
-[ext_resource type="Shader" uid="uid://srd4npc8ocyg" path="res://world/space.gdshader" id="2_space"]
 [ext_resource type="PackedScene" uid="uid://c0a1w86ow0i5u" path="res://levels/level_01.tscn" id="2_level"]
+[ext_resource type="Shader" uid="uid://srd4npc8ocyg" path="res://world/space.gdshader" id="2_space"]
 [ext_resource type="Script" uid="uid://bfpabcn5oghx1" path="res://world/world.gd" id="3_orbit_world"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_h5o24"]
