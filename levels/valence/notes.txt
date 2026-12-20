@@ -1,0 +1,5 @@
+Some elements with electrons orbiting it
+
+There could be gaps for the missing valence electron.
+
+Thinking we could use a gradient for the electron ball.

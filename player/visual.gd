@@ -1,0 +1,2 @@
+class_name PlayerVisual
+extends Node2D

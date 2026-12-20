@@ -8,6 +8,13 @@
 script = ExtResource("1_tlwt5")
 
 [node name="Player" parent="." unique_id=720939444 instance=ExtResource("1_f3sb7")]
-position = Vector2(-666, -38)
+position = Vector2(-1328, -266)
+
+[node name="FlightController" parent="Player" index="1" unique_id=1322823619]
+charge_amplifier_per_lap = 2.0
+debug_flight_state = false
 
 [node name="Level" parent="." unique_id=2099284221 instance=ExtResource("2_level")]
+position = Vector2(-378, -197)
+
+[editable path="Player"]

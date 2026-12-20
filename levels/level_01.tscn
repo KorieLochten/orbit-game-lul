@@ -2,7 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://douihspa40nwp" path="res://player/player_spawner.tscn" id="1_spawner"]
 [ext_resource type="PackedScene" uid="uid://4t0xtxq0v28f" path="res://gravity_well/gravity_well.tscn" id="2_well"]
-[ext_resource type="PackedScene" uid="uid://bhiwbtkfms5xk" path="res://gravity_well/art/obstacle_sprite.tscn" id="3_81a5f"]
+[ext_resource type="PackedScene" uid="uid://cyxa45mrshep7" path="res://entities/celestial_body/celestial_body.tscn" id="3_81a5f"]
+[ext_resource type="PackedScene" uid="uid://bhiwbtkfms5xk" path="res://gravity_well/art/obstacle_sprite.tscn" id="main_obstacle"]
 
 [sub_resource type="Gradient" id="Gradient_81a5f"]
 offsets = PackedFloat32Array(0, 0.51321584, 1)
@@ -21,33 +22,34 @@ gradient = SubResource("Gradient_mllcm")
 [node name="Level" type="Node2D" unique_id=1430632377]
 
 [node name="PlayerSpawner" parent="." unique_id=55352057 instance=ExtResource("1_spawner")]
-position = Vector2(-666, -38)
+position = Vector2(612, -83)
 
 [node name="GravityWell" parent="." unique_id=852460256 instance=ExtResource("2_well")]
-position = Vector2(-47.00009, -506.00003)
+position = Vector2(-175.00002, -511.99997)
 rotation = 0.6981317
 orbit_shape = 2
 triangle_size = Vector2(108.61, 200)
 
-[node name="ObstacleSprite2" parent="GravityWell" unique_id=20039636 instance=ExtResource("3_81a5f")]
-position = Vector2(2.2544775, 22.911049)
+[node name="ObstacleSprite2" parent="GravityWell" unique_id=20039636 instance=ExtResource("main_obstacle")]
+position = Vector2(1.162323, 2.9408875)
 rotation = -0.6981316
 scale = Vector2(1.0000001, 1.0000001)
 color_ramp = SubResource("GradientTexture1D_mllcm")
 planet_radius = 0.03
 
 [node name="GravityWell2" parent="." unique_id=380268391 instance=ExtResource("2_well")]
-position = Vector2(-382, 30)
+position = Vector2(1175, -49)
 orbit_shape = 0
 tint = Color(0.8563883, 0.5912046, 0.55884856, 1)
 
-[node name="ObstacleSprite" parent="GravityWell2" unique_id=869193628 instance=ExtResource("3_81a5f")]
+[node name="ObstacleSprite" parent="GravityWell2" unique_id=869193628 instance=ExtResource("main_obstacle")]
 color_ramp = SubResource("GradientTexture1D_gg43x")
 planet_radius = 0.08
 
 [node name="GravityWell3" parent="." unique_id=1614220586 instance=ExtResource("2_well")]
-position = Vector2(571, 323)
+position = Vector2(713, -121)
 orbit_shape = 4
+attraction_range = 1.0
 tint = Color(0.8563883, 0.5912046, 0.55884856, 1)
 
 [node name="GravityWell4" parent="." unique_id=1806564841 instance=ExtResource("2_well")]
@@ -59,3 +61,58 @@ tint = Color(0.8563883, 0.5912046, 0.55884856, 1)
 position = Vector2(452, 49)
 enabled = false
 zoom = Vector2(0.5, 0.5)
+
+[node name="CelestialBody" parent="." unique_id=603614431 instance=ExtResource("3_81a5f")]
+position = Vector2(-1467, -854)
+motion_mode = 1
+mass_radius = 301.0
+orbit_path_offset = 300.0
+
+[node name="CollisionShape2D" parent="CelestialBody" index="1" unique_id=633219089]
+disabled = true
+
+[node name="GravityWell" parent="CelestialBody" index="2" unique_id=852460256]
+affects_mask = 4
+orbit_shape = 5
+attraction_range = 310.785
+orbit_radius = 200.0
+rectangle_size = Vector2(500, 400)
+orbit_dir = -1
+tint = Color(0.5521383, 0.69079936, 0.76769894, 1)
+
+[node name="CelestialBody3" parent="." unique_id=2074534189 instance=ExtResource("3_81a5f")]
+position = Vector2(856, 801)
+motion_mode = 1
+gravity_layer = 8
+mass_radius = 119.0
+orbit_path_offset = 200.0
+
+[node name="CollisionShape2D" parent="CelestialBody3" index="1" unique_id=633219089]
+disabled = true
+
+[node name="GravityWell" parent="CelestialBody3" index="2" unique_id=852460256]
+affects_mask = 4
+orbit_shape = 0
+attraction_range = 310.785
+orbit_radius = 200.0
+rectangle_size = Vector2(500, 400)
+tint = Color(0.96847934, 0.5208985, 0.47733504, 1)
+
+[node name="CelestialBody2" parent="." unique_id=2070091333 instance=ExtResource("3_81a5f")]
+position = Vector2(300, 406)
+motion_mode = 1
+mass_radius = 174.0
+orbit_path_offset = 165.0
+
+[node name="CollisionShape2D" parent="CelestialBody2" index="1" unique_id=633219089]
+disabled = true
+
+[node name="GravityWell" parent="CelestialBody2" index="2" unique_id=852460256]
+affects_mask = 1
+orbit_shape = 5
+rectangle_size = Vector2(500, 500)
+orbit_dir = -1
+
+[editable path="CelestialBody"]
+[editable path="CelestialBody3"]
+[editable path="CelestialBody2"]
