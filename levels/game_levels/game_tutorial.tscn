@@ -1,14 +1,30 @@
 [gd_scene format=3 uid="uid://3f1vwlu77kld"]
 
 [ext_resource type="PackedScene" uid="uid://c306gx4d4e58l" path="res://levels/game_levels/level.tscn" id="1_n0qhl"]
-[ext_resource type="PackedScene" uid="uid://douihspa40nwp" path="res://player/player_spawner.tscn" id="2_bhah4"]
-[ext_resource type="PackedScene" uid="uid://4t0xtxq0v28f" path="res://gravity_well/gravity_well.tscn" id="3_s320s"]
+[ext_resource type="PackedScene" uid="uid://douihspa40nwp" path="res://player/player_spawner.tscn" id="3_chemo"]
+[ext_resource type="Texture2D" uid="uid://dapdjke6xrwxt" path="res://levels/tutorial/sun.png" id="3_s320s"]
+[ext_resource type="Texture2D" uid="uid://dhq82yeqfej28" path="res://levels/tutorial/sunbase.png" id="4_7651u"]
+[ext_resource type="Texture2D" uid="uid://bw380kn0rako4" path="res://levels/tutorial/spring.png" id="5_3v0v0"]
+[ext_resource type="Texture2D" uid="uid://sgxnl24n6ai4" path="res://levels/tutorial/planetbase.png" id="6_1ou2q"]
 
 [node name="Level" unique_id=574488648 node_paths=PackedStringArray("_player_spawn") instance=ExtResource("1_n0qhl")]
 _player_spawn = NodePath("PlayerSpawner")
 
-[node name="PlayerSpawner" parent="." index="0" unique_id=916073081 instance=ExtResource("2_bhah4")]
-position = Vector2(86, 369)
+[node name="PlayerSpawner" parent="." index="0" unique_id=916073081 instance=ExtResource("3_chemo")]
+position = Vector2(-599, 520)
 
-[node name="GravityWell" parent="." index="1" unique_id=852460256 instance=ExtResource("3_s320s")]
-position = Vector2(617, 356)
+[node name="Sprite2D" type="Sprite2D" parent="." index="1" unique_id=860051430]
+position = Vector2(537, -223)
+texture = ExtResource("3_s320s")
+
+[node name="Sunbase" type="Sprite2D" parent="." index="2" unique_id=1483102567]
+position = Vector2(636, 574)
+texture = ExtResource("4_7651u")
+
+[node name="Spring" type="Sprite2D" parent="." index="3" unique_id=443114728]
+position = Vector2(-118, 563)
+texture = ExtResource("5_3v0v0")
+
+[node name="Planetbase" type="Sprite2D" parent="." index="4" unique_id=1420972168]
+position = Vector2(-1166, 113)
+texture = ExtResource("6_1ou2q")
