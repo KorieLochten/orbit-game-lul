@@ -19,6 +19,13 @@ colors = PackedColorArray(0.28190723, 0.084432624, 0.058392808, 1, 0.8340681, 0.
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_gg43x"]
 gradient = SubResource("Gradient_mllcm")
 
+[sub_resource type="Gradient" id="Gradient_gg43x"]
+offsets = PackedFloat32Array(0.0091743115, 0.5114679, 0.57798165)
+colors = PackedColorArray(0.033643324, 0, 0.6237968, 1, 0.6237968, 0, 0.07218148, 1, 0.06338024, 0, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ebec5"]
+gradient = SubResource("Gradient_gg43x")
+
 [node name="Level" type="Node2D" unique_id=1430632377]
 
 [node name="PlayerSpawner" parent="." unique_id=55352057 instance=ExtResource("1_spawner")]
@@ -51,6 +58,10 @@ position = Vector2(713, -121)
 orbit_shape = 4
 attraction_range = 1.0
 tint = Color(0.8563883, 0.5912046, 0.55884856, 1)
+
+[node name="ObstacleSprite" parent="GravityWell3" unique_id=1875492971 instance=ExtResource("main_obstacle")]
+color_ramp = SubResource("GradientTexture1D_ebec5")
+planet_radius = 0.04
 
 [node name="GravityWell4" parent="." unique_id=1806564841 instance=ExtResource("2_well")]
 position = Vector2(590, -787)

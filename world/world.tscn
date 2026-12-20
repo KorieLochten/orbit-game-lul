@@ -1,11 +1,39 @@
 [gd_scene format=3 uid="uid://dhcj1pgq5bkcd"]
 
 [ext_resource type="PackedScene" uid="uid://b2xt4etrqpkdx" path="res://player/player.tscn" id="1_f3sb7"]
-[ext_resource type="PackedScene" path="res://levels/level_01.tscn" id="2_level"]
+[ext_resource type="Shader" uid="uid://srd4npc8ocyg" path="res://world/space.gdshader" id="2_h5o24"]
+[ext_resource type="PackedScene" uid="uid://c0a1w86ow0i5u" path="res://levels/level_01.tscn" id="2_level"]
 [ext_resource type="Script" uid="uid://bfpabcn5oghx1" path="res://world/world.gd" id="3_orbit_world"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h5o24"]
+shader = ExtResource("2_h5o24")
+shader_parameter/background_color = Color(0.02, 0.04, 0.12, 1)
+shader_parameter/aspect_ratio = 1.0
+shader_parameter/density = 0.27439999305768
+shader_parameter/layer_parascale = 4
+shader_parameter/star_speed = Vector2(0, 0)
+shader_parameter/star_wave = Vector2(0, 0)
+shader_parameter/star_size = 3.0
+shader_parameter/star_rotate_speed = 0.5
+shader_parameter/twinkle_effect = 0.6
+shader_parameter/twinkle_speed = 0.3
+shader_parameter/pixelate_enabled = false
+shader_parameter/pixelate_count = 1000.0
 
 [node name="World" type="Node2D" unique_id=217423258]
 script = ExtResource("3_orbit_world")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1584479402]
+layer = -1
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1680478084]
+material = SubResource("ShaderMaterial_h5o24")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.003921569, 0.003921569, 0.003921569, 1)
 
 [node name="Player" parent="." unique_id=720939444 instance=ExtResource("1_f3sb7")]
 position = Vector2(-666, -38)
