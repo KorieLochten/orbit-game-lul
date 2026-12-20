@@ -115,8 +115,8 @@ func _on_orbit_changed(_previous_well: GravityWell, well: GravityWell) -> void:
 	_setup_orbital_bodies(next_level)
 	_current_level = next_level
 
-func _on_player_died(impact_velocity: Vector2) -> void:
-	_spawn_fragments(impact_velocity)
+func _on_player_died(impact_velocity: Vector2, cause: int) -> void:
+	_spawn_fragments(impact_velocity, cause)
 	Sound.play_sfx(EXPLOSION_SFX)
 	_death_label.text = "DESTROYED"
 	_death_overlay.show()
@@ -127,7 +127,7 @@ func _on_player_died(impact_velocity: Vector2) -> void:
 	_initial_spawner.spawn(_player)
 	_death_overlay.hide()
 
-func _spawn_fragments(impact_velocity: Vector2) -> void:
+func _spawn_fragments(impact_velocity: Vector2, cause: int) -> void:
 	while _fragments.get_child_count() >= max_death_bodies:
 		var oldest: Node = _fragments.get_child(0)
 		_fragments.remove_child(oldest)
@@ -142,15 +142,18 @@ func _spawn_fragments(impact_velocity: Vector2) -> void:
 		if not is_instance_valid(source) or source.texture == null:
 			continue
 		var center: Vector2 = source.to_global(source.get_rect().get_center())
-		var outward: Vector2 = center - _player.global_position
-		if outward.is_zero_approx():
-			outward = Vector2.from_angle(_player.global_rotation + TAU * float(index) / float(count))
-		else:
-			outward = outward.normalized()
-		outward = outward.rotated(randf_range(-0.25, 0.25))
 
 		var fragment := FRAGMENT_SCENE.instantiate() as OrbitalFragment
-		fragment.initial_velocity = impact_velocity + outward * fragment_burst_speed
+		if cause == Player.DeathCause.FREE_FLIGHT_TIMEOUT:
+			fragment.initial_velocity = Vector2.from_angle(randf_range(0.0, TAU)) * randf_range(fragment_burst_speed * 0.5, fragment_burst_speed * 1.5)
+		else:
+			var outward: Vector2 = center - _player.global_position
+			if outward.is_zero_approx():
+				outward = Vector2.from_angle(_player.global_rotation + TAU * float(index) / float(count))
+			else:
+				outward = outward.normalized()
+			outward = outward.rotated(randf_range(-0.25, 0.25))
+			fragment.initial_velocity = impact_velocity + outward * fragment_burst_speed
 		fragment.gravity_layer = _player.gravity_layer
 		fragment.orbit_path_offset = _player.orbit_path_offset
 		fragment.angular_velocity = randf_range(-fragment_spin_speed, fragment_spin_speed)

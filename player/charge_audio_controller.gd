@@ -40,7 +40,7 @@ func _on_flight_state_updated(state: FlightController.FlightState) -> void:
 	volume_db = start_volume_db
 	play()
 
-func _on_player_died(_impact_velocity: Vector2) -> void:
+func _on_player_died(_impact_velocity: Vector2, _cause: int) -> void:
 	_stop_charge_sound()
 
 func _stop_charge_sound() -> void:

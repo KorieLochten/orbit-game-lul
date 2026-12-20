@@ -2,11 +2,21 @@
 class_name Player
 extends OrbitalBody
 
-signal died(impact_velocity: Vector2)
+enum DeathCause { IMPACT, FREE_FLIGHT_TIMEOUT }
+
+signal died(impact_velocity: Vector2, cause: DeathCause)
+
+@export_group("Launch audio")
+
+@export_range(0.0, 6.0, 0.1) var launch_volume_variation_db: float = 2.0
+
+@export_range(0.0, 0.25, 0.01) var launch_pitch_variation: float = 0.08
 
 @onready var flight_controller: FlightController = $FlightController
 @onready var charge_audio_controller: ChargeAudioController = $ChargeAudioController
 @onready var _launch_audio: AudioStreamPlayer = $LaunchAudio
+@onready var _launch_base_volume_db: float = _launch_audio.volume_db
+@onready var free_flight_timeout: FreeFlightTimeoutController = $FreeFlightTimeout
 @onready var visual_controller: VisualController = $VisualController
 @onready var _collision_shape: CollisionShape2D = $CollisionShape2D
 
@@ -18,6 +28,7 @@ func _ready() -> void:
 		return
 
 	flight_controller.setup(self, well_controller, orbit_controller)
+	free_flight_timeout.setup(self)
 	charge_audio_controller.setup(self, flight_controller)
 	visual_controller.setup(self, flight_controller)
 	flight_controller.flight_state_updated.connect(visual_controller._on_flight_state_updated)
@@ -27,6 +38,7 @@ func _ready() -> void:
 func reset_for_level(spawn_transform: Transform2D) -> void:
 	super.reset_for_level(spawn_transform)
 	_launch_audio.stop()
+	free_flight_timeout.reset()
 	flight_controller.reset()
 	if is_dead:
 		is_dead = false
@@ -34,7 +46,7 @@ func reset_for_level(spawn_transform: Transform2D) -> void:
 		show()
 		set_physics_process(true)
 
-func die(impact_velocity: Vector2 = Vector2.ZERO) -> void:
+func die(impact_velocity: Vector2 = Vector2.ZERO, cause: DeathCause = DeathCause.IMPACT) -> void:
 	if is_dead:
 		return
 	if impact_velocity.is_zero_approx():
@@ -42,13 +54,16 @@ func die(impact_velocity: Vector2 = Vector2.ZERO) -> void:
 	is_dead = true
 	velocity = Vector2.ZERO
 	_launch_audio.stop()
+	free_flight_timeout.reset()
 	set_physics_process(false)
 	_collision_shape.set_deferred("disabled", true)
 	hide()
-	died.emit(impact_velocity)
+	died.emit(impact_velocity, cause)
 
 func _on_flight_state_updated(state: FlightController.FlightState) -> void:
 	if state == FlightController.FlightState.LIFT_OFF and not is_dead:
+		_launch_audio.volume_db = _launch_base_volume_db + randf_range(-launch_volume_variation_db, launch_volume_variation_db)
+		_launch_audio.pitch_scale = 1.0 + randf_range(-launch_pitch_variation, launch_pitch_variation)
 		_launch_audio.play()
 
 func set_orbit_direction(direction: float) -> void:

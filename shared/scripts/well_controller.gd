@@ -57,6 +57,9 @@ func can_affect_body(well: GravityWell) -> bool:
 		and (well.affects_mask & _body.gravity_layer) != 0
 	)
 
+func is_inside_any_well() -> bool:
+	return not _inside_wells.is_empty()
+
 func calculate_pull(wells: Array[GravityWell], ignored_well: GravityWell = null, tracked_well: GravityWell = null, tracked_distance: float = NAN) -> Vector2:
 	var acceleration := Vector2.ZERO
 	for well in wells:
