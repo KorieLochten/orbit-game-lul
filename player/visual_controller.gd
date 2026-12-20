@@ -5,6 +5,7 @@ extends Node2D
 @onready var panel_right: Node2D = %PanelRight
 @onready var smoke_particles: CPUParticles2D = $Smoke
 @onready var fire_particles: CPUParticles2D = $Fire
+@export var dish: Sprite2D
 var sprite_segments: Array[Sprite2D]
 var _flap_tween: Tween
 
@@ -28,7 +29,6 @@ func _ready() -> void:
 
 func close_flaps() -> void:
 	_tween_flaps(deg_to_rad(-40), deg_to_rad(70.0))
-
 func open_flaps() -> void:
 	_tween_flaps(0.0, 0.0)
 

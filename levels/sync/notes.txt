@@ -1,0 +1,4 @@
+There is a planet orbiting a sun that you need to ride.
+
+Every time it comes around, you are on the wrong side of your planet.
+You need to bounce between planets to lose tempi
