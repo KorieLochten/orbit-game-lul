@@ -1,0 +1,24 @@
+{
+  "cell_size": [
+    400,
+    400
+  ],
+  "columns": 4,
+  "frames": {
+    "8ball": 3,
+    "blackhole": 4,
+    "cereal_box": 5,
+    "creepyeye": 6,
+    "earth": 10,
+    "itanimulli": 13,
+    "orange_triangle": 9,
+    "pluto": 12,
+    "spacemouth": 7,
+    "spacemouth_clean": 8,
+    "stopsign": 0,
+    "sun": 11,
+    "watermelon": 1,
+    "white_heart": 2
+  },
+  "rows": 4
+}

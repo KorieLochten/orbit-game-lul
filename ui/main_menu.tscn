@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dn35td0svlm3l" path="res://ui/main_menu.gd" id="1_0dkrt"]
 [ext_resource type="PackedScene" uid="uid://b2xt4etrqpkdx" path="res://player/player.tscn" id="1_oa53l"]
-[ext_resource type="PackedScene" path="res://levels/tutorial/tutorial.tscn" id="2_wk0pr"]
+[ext_resource type="PackedScene" uid="uid://cwv38gq7h3qwm" path="res://levels/tutorial/tutorial.tscn" id="2_wk0pr"]
 [ext_resource type="Shader" uid="uid://srd4npc8ocyg" path="res://world/space.gdshader" id="4_rmr83"]
 
 [sub_resource type="Theme" id="Theme_rmr83"]
@@ -86,15 +86,6 @@ size_flags_horizontal = 3
 theme = SubResource("Theme_rmr83")
 text = "PLAY"
 
-[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer/HBoxContainer" unique_id=224173969]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="ExitButton" type="Button" parent="HBoxContainer/MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer/HBoxContainer" unique_id=653560335]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "EXIT"
-
 [node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer" unique_id=97139850]
 layout_mode = 2
 size_flags_vertical = 3
@@ -129,6 +120,8 @@ size_flags_vertical = 3
 position = Vector2(222, 152)
 rotation = 0.65449846
 scale = Vector2(2, 2)
+launch_volume_variation_db = 0.0
+launch_pitch_variation = 0.0
 initial_velocity = Vector2(0, 0)
 
 [node name="SpaceBackground" type="CanvasLayer" parent="." unique_id=557693108]
@@ -145,6 +138,5 @@ mouse_filter = 2
 color = Color(0.003921569, 0.003921569, 0.003921569, 1)
 
 [connection signal="pressed" from="HBoxContainer/MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer/HBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
-[connection signal="pressed" from="HBoxContainer/MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer/HBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]
 
 [editable path="HBoxContainer/MarginContainer2/VBoxContainer/MarginContainer2/Player"]

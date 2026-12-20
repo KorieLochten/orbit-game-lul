@@ -44,6 +44,8 @@ triangle_size = Vector2(500, 500)
 polygon_sides = 9
 lissajous_radii = Vector2(150, 125)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cg8v6"]
+
 [sub_resource type="Resource" id="PathSettings_large_circle"]
 resource_local_to_scene = true
 script = ExtResource("2_path_settings")
@@ -86,13 +88,17 @@ boost_multiplier = 4.0
 [node name="CelestialBody" parent="." unique_id=603614431 instance=ExtResource("3_81a5f")]
 position = Vector2(1492, 638)
 motion_mode = 1
+art_index = 0
 mass_radius = 100.0
 orbit_path_offset = 300.0
 
-[node name="CollisionShape2D" parent="CelestialBody" index="2" unique_id=633219089]
+[node name="Art" parent="CelestialBody" index="2" unique_id=99560857]
+visible = true
+
+[node name="CollisionShape2D" parent="CelestialBody" index="3" unique_id=633219089]
 disabled = true
 
-[node name="GravityWell" parent="CelestialBody" index="3" unique_id=852460256]
+[node name="GravityWell" parent="CelestialBody" index="4" unique_id=852460256]
 affects_mask = 1
 orbit_path_settings = SubResource("PathSettings_lissajous_1")
 attraction_range = 10.0
@@ -101,14 +107,18 @@ tint = Color(0.5521383, 0.69079936, 0.76769894, 1)
 [node name="CelestialBody3" parent="." unique_id=2074534189 instance=ExtResource("3_81a5f")]
 position = Vector2(-3678, -1468)
 motion_mode = 1
+art_index = 0
 gravity_layer = 8
 mass_radius = 237.0
 orbit_path_offset = 200.0
 
-[node name="CollisionShape2D" parent="CelestialBody3" index="2" unique_id=633219089]
+[node name="Art" parent="CelestialBody3" index="2" unique_id=99560857]
+visible = true
+
+[node name="CollisionShape2D" parent="CelestialBody3" index="3" unique_id=633219089]
 disabled = true
 
-[node name="GravityWell" parent="CelestialBody3" index="3" unique_id=852460256]
+[node name="GravityWell" parent="CelestialBody3" index="4" unique_id=852460256]
 affects_mask = 1
 orbit_path_settings = SubResource("PathSettings_lissajous_2")
 attraction_range = 702.0
@@ -117,12 +127,19 @@ tint = Color(0.96847934, 0.5208985, 0.47733504, 1)
 [node name="CelestialBody2" parent="." unique_id=2070091333 instance=ExtResource("3_81a5f")]
 position = Vector2(-3673, 630)
 motion_mode = 1
+art_index = 11
 mass_radius = 174.0
 
-[node name="CollisionShape2D" parent="CelestialBody2" index="2" unique_id=633219089]
+[node name="Art" parent="CelestialBody2" index="2" unique_id=99560857]
+visible = true
+position = Vector2(0, 8)
+frame = 11
+
+[node name="CollisionShape2D" parent="CelestialBody2" index="3" unique_id=633219089]
+shape = SubResource("RectangleShape2D_cg8v6")
 disabled = true
 
-[node name="GravityWell" parent="CelestialBody2" index="3" unique_id=852460256]
+[node name="GravityWell" parent="CelestialBody2" index="4" unique_id=852460256]
 scale = Vector2(3, 3)
 affects_mask = 1
 orbit_path_settings = SubResource("PathSettings_large_circle")
@@ -131,10 +148,11 @@ attraction_range = 112.71
 pull_strength = 50.27
 
 [node name="AsteroidBelt" parent="CelestialBody2" unique_id=1232062340 node_paths=PackedStringArray("well") instance=ExtResource("main_belt")]
+position = Vector2(-13, 10)
 well = NodePath("../GravityWell")
 window_width = 1739.0
 object_count = 12
-random_seed = 12
+random_seed = 23
 object_scale = 0.75
 
 [editable path="CelestialBody"]
