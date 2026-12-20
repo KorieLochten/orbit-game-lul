@@ -4,35 +4,10 @@
 [ext_resource type="Script" uid="uid://cb0gkp4hk0j3j" path="res://gravity_well/orbit_path_settings.gd" id="2_path_settings"]
 [ext_resource type="PackedScene" uid="uid://4t0xtxq0v28f" path="res://gravity_well/gravity_well.tscn" id="2_well"]
 [ext_resource type="PackedScene" uid="uid://cyxa45mrshep7" path="res://entities/celestial_body/celestial_body.tscn" id="3_81a5f"]
+[ext_resource type="Script" uid="uid://dudt3dmrn7aso" path="res://gravity_well/belt.gd" id="8_j0sdw"]
 [ext_resource type="Script" uid="uid://cl2aij3wcydi6" path="res://levels/level.gd" id="level_script"]
 [ext_resource type="PackedScene" path="res://gravity_well/belt.tscn" id="main_belt"]
 [ext_resource type="PackedScene" path="res://levels/level_02.tscn" id="next_level"]
-
-[sub_resource type="Resource" id="PathSettings_goal"]
-resource_local_to_scene = true
-script = ExtResource("2_path_settings")
-shape = 2
-triangle_size = Vector2(108.61, 200)
-lissajous_radii = Vector2(1, 1)
-
-[sub_resource type="Resource" id="PathSettings_circle"]
-resource_local_to_scene = true
-script = ExtResource("2_path_settings")
-lissajous_radii = Vector2(1, 1)
-
-[sub_resource type="Resource" id="PathSettings_polygon_1"]
-resource_local_to_scene = true
-script = ExtResource("2_path_settings")
-shape = 4
-lissajous_radii = Vector2(1, 1)
-
-[sub_resource type="Resource" id="PathSettings_lissajous_1"]
-resource_local_to_scene = true
-script = ExtResource("2_path_settings")
-shape = 5
-radius = 200.0
-rectangle_size = Vector2(500, 400)
-lissajous_radii = Vector2(75, 50)
 
 [sub_resource type="Resource" id="PathSettings_lissajous_2"]
 resource_local_to_scene = true
@@ -53,6 +28,12 @@ radius = 130.64
 rectangle_size = Vector2(500, 500)
 lissajous_radii = Vector2(1, 1)
 
+[sub_resource type="Resource" id="Resource_jy02f"]
+script = ExtResource("2_path_settings")
+shape = 3
+ellipse_size = Vector2(1500, 20)
+metadata/_custom_type_script = "uid://cb0gkp4hk0j3j"
+
 [node name="Level" type="Node2D" unique_id=1430632377]
 script = ExtResource("level_script")
 next_level_scene = ExtResource("next_level")
@@ -61,48 +42,13 @@ next_level_scene = ExtResource("next_level")
 position = Vector2(-3910, 638)
 initial_velocity = Vector2(300, 0)
 
-[node name="GravityWell" parent="." unique_id=852460256 instance=ExtResource("2_well")]
-position = Vector2(5632.9995, 728.99976)
-rotation = 0.6981317
-orbit_path_settings = SubResource("PathSettings_goal")
-end_orbit = true
-
-[node name="GravityWell2" parent="." unique_id=380268391 instance=ExtResource("2_well")]
-position = Vector2(3041, 1068)
-orbit_path_settings = SubResource("PathSettings_circle")
-tint = Color(0.8563883, 0.5912046, 0.55884856, 1)
-
-[node name="GravityWell3" parent="." unique_id=1614220586 instance=ExtResource("2_well")]
-position = Vector2(4679, -279)
-orbit_path_settings = SubResource("PathSettings_polygon_1")
-attraction_range = 1.0
-tint = Color(0.8563883, 0.5912046, 0.55884856, 1)
-
 [node name="GravityWell4" parent="." unique_id=1806564841 instance=ExtResource("2_well")]
 position = Vector2(-1966, 664.99994)
 scale = Vector2(0.885, 0.885)
 attraction_range = 300.0
 tint = Color(0.7636799, 0.5499978, 1, 1)
-boost_multiplier = 4.0
-
-[node name="CelestialBody" parent="." unique_id=603614431 instance=ExtResource("3_81a5f")]
-position = Vector2(1492, 638)
-motion_mode = 1
-art_index = 0
-mass_radius = 100.0
-orbit_path_offset = 300.0
-
-[node name="Art" parent="CelestialBody" index="2" unique_id=99560857]
-visible = true
-
-[node name="CollisionShape2D" parent="CelestialBody" index="3" unique_id=633219089]
-disabled = true
-
-[node name="GravityWell" parent="CelestialBody" index="4" unique_id=852460256]
-affects_mask = 1
-orbit_path_settings = SubResource("PathSettings_lissajous_1")
-attraction_range = 10.0
-tint = Color(0.5521383, 0.69079936, 0.76769894, 1)
+boost_multiplier = 1.2
+boost_direction = Vector2(-0.6608175, -0.7505466)
 
 [node name="CelestialBody3" parent="." unique_id=2074534189 instance=ExtResource("3_81a5f")]
 position = Vector2(-3678, -1468)
@@ -155,6 +101,20 @@ object_count = 12
 random_seed = 23
 object_scale = 0.75
 
-[editable path="CelestialBody"]
+[node name="CelestialBody" parent="." unique_id=603614431 instance=ExtResource("3_81a5f")]
+position = Vector2(-3795, -280)
+
+[node name="GravityWell" parent="CelestialBody" index="4" unique_id=852460256]
+orbit_path_settings = SubResource("Resource_jy02f")
+
+[node name="AsteroidBelt" type="Node2D" parent="CelestialBody" unique_id=1946010081 node_paths=PackedStringArray("well")]
+script = ExtResource("8_j0sdw")
+well = NodePath("../GravityWell")
+path_offset = 0.0
+belt_speed = 160.0
+metadata/_custom_type_script = "uid://dudt3dmrn7aso"
+
+[editable path="GravityWell4"]
 [editable path="CelestialBody3"]
 [editable path="CelestialBody2"]
+[editable path="CelestialBody"]
