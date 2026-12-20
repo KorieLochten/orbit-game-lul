@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://dhcj1pgq5bkcd"]
+[gd_scene format=3 uid="uid://bdhajalo5shum"]
 
 [ext_resource type="PackedScene" uid="uid://b2xt4etrqpkdx" path="res://player/player.tscn" id="1_f3sb7"]
 [ext_resource type="Script" uid="uid://davlybioeu8yl" path="res://world/camera_controller.gd" id="2_camera"]
