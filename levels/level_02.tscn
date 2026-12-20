@@ -1,18 +1,31 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://com7y7o74ts7h"]
 
 [ext_resource type="Script" uid="uid://cl2aij3wcydi6" path="res://levels/level.gd" id="1_level"]
+[ext_resource type="PackedScene" uid="uid://dxe6fa315ratj" path="res://levels/level_03.tscn" id="2_didps"]
 [ext_resource type="PackedScene" uid="uid://4t0xtxq0v28f" path="res://gravity_well/gravity_well.tscn" id="3_well"]
 [ext_resource type="Script" uid="uid://cb0gkp4hk0j3j" path="res://gravity_well/orbit_path_settings.gd" id="4_path_settings"]
+[ext_resource type="Script" uid="uid://bvcdrc1dq5ul0" path="res://gravity_well/orbit_path.gd" id="5_gia0r"]
 
 [sub_resource type="Resource" id="PathSettings_circle"]
 resource_local_to_scene = true
 script = ExtResource("4_path_settings")
 
-[node name="Level" type="Node2D"]
+[sub_resource type="Curve2D" id="Curve2D_mihb8"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 120, 0, 0, 0, 0, 0, 119.422165, 11.762057, 0, 0, 0, 0, 117.69423, 23.41084, 0, 0, 0, 0, 114.83284, 34.83416, 0, 0, 0, 0, 110.86554, 45.922016, 0, 0, 0, 0, 105.83055, 56.567604, 0, 0, 0, 0, 99.77635, 66.66843, 0, 0, 0, 0, 92.76126, 76.12719, 0, 0, 0, 0, 84.85281, 84.85281, 0, 0, 0, 0, 76.12719, 92.76125, 0, 0, 0, 0, 66.66843, 99.77635, 0, 0, 0, 0, 56.56761, 105.83055, 0, 0, 0, 0, 45.922012, 110.86554, 0, 0, 0, 0, 34.834156, 114.83284, 0, 0, 0, 0, 23.410843, 117.69423, 0, 0, 0, 0, 11.762056, 119.422165, 0, 0, 0, 0, -5.2453665e-06, 120, 0, 0, 0, 0, -11.762053, 119.422165, 0, 0, 0, 0, -23.41084, 117.69423, 0, 0, 0, 0, -34.834167, 114.83283, 0, 0, 0, 0, -45.92201, 110.86555, 0, 0, 0, 0, -56.567596, 105.83055, 0, 0, 0, 0, -66.66842, 99.77636, 0, 0, 0, 0, -76.12719, 92.76126, 0, 0, 0, 0, -84.85281, 84.85281, 0, 0, 0, 0, -92.76126, 76.12719, 0, 0, 0, 0, -99.77636, 66.66842, 0, 0, 0, 0, -105.83055, 56.56762, 0, 0, 0, 0, -110.86554, 45.92202, 0, 0, 0, 0, -114.83284, 34.834167, 0, 0, 0, 0, -117.69424, 23.410837, 0, 0, 0, 0, -119.422165, 11.762052, 0, 0, 0, 0, -120, -1.0490733e-05, 0, 0, 0, 0, -119.422165, -11.762044, 0, 0, 0, 0, -117.69424, -23.41083, 0, 0, 0, 0, -114.83284, -34.834156, 0, 0, 0, 0, -110.86554, -45.922012, 0, 0, 0, 0, -105.83055, -56.56761, 0, 0, 0, 0, -99.776344, -66.668434, 0, 0, 0, 0, -92.76127, -76.12718, 0, 0, 0, 0, -84.85282, -84.852806, 0, 0, 0, 0, -76.1272, -92.76125, 0, 0, 0, 0, -66.66845, -99.77634, 0, 0, 0, 0, -56.567604, -105.83055, 0, 0, 0, 0, -45.922028, -110.86554, 0, 0, 0, 0, -34.834145, -114.83284, 0, 0, 0, 0, -23.410847, -117.69423, 0, 0, 0, 0, -11.762032, -119.422165, 0, 0, 0, 0, 1.4309857e-06, -120, 0, 0, 0, 0, 11.762034, -119.422165, 0, 0, 0, 0, 23.41085, -117.69423, 0, 0, 0, 0, 34.83415, -114.83284, 0, 0, 0, 0, 45.92203, -110.86553, 0, 0, 0, 0, 56.567604, -105.83055, 0, 0, 0, 0, 66.66841, -99.77637, 0, 0, 0, 0, 76.1272, -92.76125, 0, 0, 0, 0, 84.8528, -84.85283, 0, 0, 0, 0, 92.76127, -76.12718, 0, 0, 0, 0, 99.77635, -66.668434, 0, 0, 0, 0, 105.83056, -56.567585, 0, 0, 0, 0, 110.86555, -45.922012, 0, 0, 0, 0, 114.83283, -34.834183, 0, 0, 0, 0, 117.69424, -23.410828, 0, 0, 0, 0, 119.422165, -11.76207, 0, 0, 0, 0, 120, 0)
+}
+point_count = 65
+
+[node name="Level" type="Node2D" unique_id=1757078607]
 script = ExtResource("1_level")
+next_level_scene = ExtResource("2_didps")
 offset_from_previous_end = Vector2(500, 0)
 
-[node name="GravityWell" parent="." instance=ExtResource("3_well")]
+[node name="GravityWell" parent="." unique_id=723835664 instance=ExtResource("3_well")]
 position = Vector2(1100, 0)
 orbit_path_settings = SubResource("PathSettings_circle")
 end_orbit = true
+
+[node name="OrbitPath" type="Path2D" parent="GravityWell" unique_id=1482153777]
+curve = SubResource("Curve2D_mihb8")
+script = ExtResource("5_gia0r")

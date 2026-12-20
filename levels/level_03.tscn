@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dxe6fa315ratj"]
+
+[ext_resource type="Script" uid="uid://cl2aij3wcydi6" path="res://levels/level.gd" id="1_0mo0b"]
+[ext_resource type="PackedScene" uid="uid://ci5yr6jha56e1" path="res://levels/level_04.tscn" id="2_lear0"]
+
+[node name="Level03" type="Node2D" unique_id=1485322445]
+script = ExtResource("1_0mo0b")
+next_level_scene = ExtResource("2_lear0")
